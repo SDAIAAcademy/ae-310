@@ -60,22 +60,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Sort the failures | [`D1_1_failure_sort.ipynb`](labs/D1_1_failure_sort.ipynb) |
-| 1.2 | Day 1 · Session 2 | Freeze the baseline | [`D1_2_prompt_baseline.ipynb`](labs/D1_2_prompt_baseline.ipynb) |
-| 1.3 | Day 1 · Session 3 | Three licences | [`D1_3_licences.ipynb`](labs/D1_3_licences.ipynb) |
-| 1.4 | Day 1 · Session 4 | Cost of two options | [`D1_4_cost_placement.ipynb`](labs/D1_4_cost_placement.ipynb) |
-| 2.1 | Day 2 · Session 1 | Traces to examples | [`D2_1_traces_corrections.ipynb`](labs/D2_1_traces_corrections.ipynb) |
-| 2.2 | Day 2 · Session 2 | Teacher and verifier | [`D2_2_teacher_filter.ipynb`](labs/D2_2_teacher_filter.ipynb) |
-| 2.3 | Day 2 · Session 3 | Three formatting faults | [`D2_3_chat_templates.ipynb`](labs/D2_3_chat_templates.ipynb) |
-| 2.4 | Day 2 · Session 4 | Clean the set | [`D2_4_dedup_pii.ipynb`](labs/D2_4_dedup_pii.ipynb) |
-| 3.1 | Day 3 · Session 1 | Train an adapter, read the curves | [`D3_1_lora_adapter.ipynb`](labs/D3_1_lora_adapter.ipynb) |
-| 3.2 | Day 3 · Session 2 | The same adapter on a 4-bit base | [`D3_2_four_bit.ipynb`](labs/D3_2_four_bit.ipynb) |
-| 3.3 | Day 3 · Session 3 | Read a sweep, add a run | [`D3_3_sweep.ipynb`](labs/D3_3_sweep.ipynb) |
-| 3.4 | Day 3 · Session 4 | Distil a behaviour | [`D3_4_distil.ipynb`](labs/D3_4_distil.ipynb) |
-| 4.1 | Day 4 · Session 1 | Three systems, two languages | [`D4_1_paired_eval.ipynb`](labs/D4_1_paired_eval.ipynb) |
-| 4.2 | Day 4 · Session 2 | What got worse | [`D4_2_regressions.ipynb`](labs/D4_2_regressions.ipynb) |
-| 4.3 | Day 4 · Session 3 | Two adapters, one base, under load | [`D4_3_serve_adapters.ipynb`](labs/D4_3_serve_adapters.ipynb) |
-| 4.4 | Day 4 · Session 4 | Cards, memo and capstone task | [`D4_4_cards_memo.ipynb`](labs/D4_4_cards_memo.ipynb) |
+| 1.1 | Day 1 · Session 1 | Sort the failures | [`D1_1_failure_sort.ipynb`](labs/D1_1_failure_sort.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb) |
+| 1.2 | Day 1 · Session 2 | Freeze the baseline | [`D1_2_prompt_baseline.ipynb`](labs/D1_2_prompt_baseline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb) |
+| 1.3 | Day 1 · Session 3 | Three licences | [`D1_3_licences.ipynb`](labs/D1_3_licences.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_licences.ipynb) |
+| 1.4 | Day 1 · Session 4 | Cost of two options | [`D1_4_cost_placement.ipynb`](labs/D1_4_cost_placement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb) |
+| 2.1 | Day 2 · Session 1 | Traces to examples | [`D2_1_traces_corrections.ipynb`](labs/D2_1_traces_corrections.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb) |
+| 2.2 | Day 2 · Session 2 | Teacher and verifier | [`D2_2_teacher_filter.ipynb`](labs/D2_2_teacher_filter.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb) |
+| 2.3 | Day 2 · Session 3 | Three formatting faults | [`D2_3_chat_templates.ipynb`](labs/D2_3_chat_templates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_3_chat_templates.ipynb) |
+| 2.4 | Day 2 · Session 4 | Clean the set | [`D2_4_dedup_pii.ipynb`](labs/D2_4_dedup_pii.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_4_dedup_pii.ipynb) |
+| 3.1 | Day 3 · Session 1 | Train an adapter, read the curves | [`D3_1_lora_adapter.ipynb`](labs/D3_1_lora_adapter.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_1_lora_adapter.ipynb) |
+| 3.2 | Day 3 · Session 2 | The same adapter on a 4-bit base | [`D3_2_four_bit.ipynb`](labs/D3_2_four_bit.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_2_four_bit.ipynb) |
+| 3.3 | Day 3 · Session 3 | Read a sweep, add a run | [`D3_3_sweep.ipynb`](labs/D3_3_sweep.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_3_sweep.ipynb) |
+| 3.4 | Day 3 · Session 4 | Distil a behaviour | [`D3_4_distil.ipynb`](labs/D3_4_distil.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_4_distil.ipynb) |
+| 4.1 | Day 4 · Session 1 | Three systems, two languages | [`D4_1_paired_eval.ipynb`](labs/D4_1_paired_eval.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_1_paired_eval.ipynb) |
+| 4.2 | Day 4 · Session 2 | What got worse | [`D4_2_regressions.ipynb`](labs/D4_2_regressions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_2_regressions.ipynb) |
+| 4.3 | Day 4 · Session 3 | Two adapters, one base, under load | [`D4_3_serve_adapters.ipynb`](labs/D4_3_serve_adapters.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_3_serve_adapters.ipynb) |
+| 4.4 | Day 4 · Session 4 | Cards, memo and capstone task | [`D4_4_cards_memo.ipynb`](labs/D4_4_cards_memo.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_4_cards_memo.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
