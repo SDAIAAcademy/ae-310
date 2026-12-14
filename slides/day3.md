@@ -189,7 +189,7 @@ Lab 3.1 · 25 min
 
 Train a low-rank adapter on the supplied tuning set, read its training and validation loss, score it against the base on validation requests, and save the adapter with its run log.
 
-[D3_1_lora_adapter.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D3_1_lora_adapter.ipynb)
+[D3_1_lora_adapter.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_1_lora_adapter.ipynb)
 
 - [ ] Load the base and count what trains (4 min)
 - [ ] Score the base on validation requests (4 min)
@@ -285,7 +285,7 @@ Lab 3.2 · 25 min
 
 Do the memory arithmetic for 16 and 4 bits, train the same adapter on a 4-bit base, and compare memory, time and score with the supplied 16-bit run.
 
-[D3_2_four_bit.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D3_2_four_bit.ipynb)
+[D3_2_four_bit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_2_four_bit.ipynb)
 
 - [ ] Memory arithmetic for 16 and 4 bits (6 min)
 - [ ] Load the 4-bit base and score it untrained (4 min)
@@ -387,7 +387,7 @@ Lab 3.3 · 25 min
 
 Read the supplied sweep of rank and learning rate, predict and run the one setting it lacks, and choose a setting on the validation set with a reason.
 
-[D3_3_sweep.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D3_3_sweep.ipynb)
+[D3_3_sweep.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_3_sweep.ipynb)
 
 - [ ] Read the supplied sweep (6 min)
 - [ ] Predict the missing setting (3 min)
@@ -491,7 +491,7 @@ Lab 3.4 · 25 min
 
 Train the student on the larger model's filtered tool calls with a short schedule and compare it, slice by slice, with the supplied adapter trained on staff corrections alone.
 
-[D3_4_distil.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D3_4_distil.ipynb)
+[D3_4_distil.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_4_distil.ipynb)
 
 - [ ] Compare the two tuning sets (4 min)
 - [ ] Train the student on the teacher's filtered calls (9 min)

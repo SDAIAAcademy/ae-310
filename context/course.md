@@ -195,7 +195,7 @@ Lab 1.1 · 25 min
 
 Run the small model and the larger reference model on 100 requests, grade every answer by code, sort the failures into knowledge, format and behaviour, and fill the decision table. Assistants are off in this lab.
 
-[D1_1_failure_sort.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D1_1_failure_sort.ipynb)
+[D1_1_failure_sort.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb)
 
 - [ ] Run both models on 100 requests (4 min)
 - [ ] Grade by code and read ten failures (6 min)
@@ -320,7 +320,7 @@ Lab 1.2 · 25 min
 
 Score five versions of the instructions on the same 100 requests, one change at a time, and freeze the best with its hash, its score and its interval as the baseline that tuning must beat.
 
-[D1_2_prompt_baseline.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D1_2_prompt_baseline.ipynb)
+[D1_2_prompt_baseline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb)
 
 - [ ] Score version 0 with an interval (4 min)
 - [ ] Add schema hints (5 min)
@@ -414,7 +414,7 @@ Lab 1.3 · 25 min
 
 Read the licence sheets of three small models, check the chamber's facts against each condition, and record which models may be adapted and deployed, with the clause that decides.
 
-[D1_3_licences.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D1_3_licences.ipynb)
+[D1_3_licences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_licences.ipynb)
 
 - [ ] Read three licence sheets (6 min)
 - [ ] Record adapt, deploy and distribute for each (8 min)
@@ -507,7 +507,7 @@ Lab 1.4 · 25 min
 
 Estimate tuning, serving and per-request cost for a large hosted model and for a tuned small model on the chamber's own accelerator, and find the volume at which they break even.
 
-[D1_4_cost_placement.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D1_4_cost_placement.ipynb)
+[D1_4_cost_placement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb)
 
 - [ ] Measure tokens per request (5 min)
 - [ ] Cost per thousand requests on a hosted model (5 min)
@@ -695,7 +695,7 @@ Lab 2.1 · 25 min
 
 Turn 500 pilot traces and the registry desk's corrections into chat-format examples: keep accepted calls, apply corrections, validate every label against the tool interface and count what was dropped.
 
-[D2_1_traces_corrections.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D2_1_traces_corrections.ipynb)
+[D2_1_traces_corrections.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb)
 
 - [ ] Read the traces and their statuses (4 min)
 - [ ] Join the corrections to the traces (5 min)
@@ -799,7 +799,7 @@ Lab 2.2 · 25 min
 
 Label 300 unlabelled requests with the larger model, filter the outputs with schema and rule checks, and measure the yield and the errors that still pass.
 
-[D2_2_teacher_filter.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D2_2_teacher_filter.ipynb)
+[D2_2_teacher_filter.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb)
 
 - [ ] Label 300 requests with the larger model (4 min)
 - [ ] Schema checks (5 min)
@@ -928,7 +928,7 @@ Lab 2.3 · 25 min
 
 Render examples with the model's chat template, then find and fix three faults in a hand-written renderer that would harm training.
 
-[D2_3_chat_templates.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D2_3_chat_templates.ipynb)
+[D2_3_chat_templates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_3_chat_templates.ipynb)
 
 - [ ] Render one example with the model's template (5 min)
 - [ ] Fault 1: the turn that never ends (5 min)
@@ -1061,7 +1061,7 @@ Lab 2.4 · 25 min
 
 Remove near-duplicates from the raw examples, find and remove overlap with the test set, scan for personal data, mask it and write the overlap report.
 
-[D2_4_dedup_pii.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D2_4_dedup_pii.ipynb)
+[D2_4_dedup_pii.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_4_dedup_pii.ipynb)
 
 - [ ] Remove near-duplicates (6 min)
 - [ ] Find overlap with the test set (7 min)
@@ -1265,7 +1265,7 @@ Lab 3.1 · 25 min
 
 Train a low-rank adapter on the supplied tuning set, read its training and validation loss, score it against the base on validation requests, and save the adapter with its run log.
 
-[D3_1_lora_adapter.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D3_1_lora_adapter.ipynb)
+[D3_1_lora_adapter.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_1_lora_adapter.ipynb)
 
 - [ ] Load the base and count what trains (4 min)
 - [ ] Score the base on validation requests (4 min)
@@ -1361,7 +1361,7 @@ Lab 3.2 · 25 min
 
 Do the memory arithmetic for 16 and 4 bits, train the same adapter on a 4-bit base, and compare memory, time and score with the supplied 16-bit run.
 
-[D3_2_four_bit.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D3_2_four_bit.ipynb)
+[D3_2_four_bit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_2_four_bit.ipynb)
 
 - [ ] Memory arithmetic for 16 and 4 bits (6 min)
 - [ ] Load the 4-bit base and score it untrained (4 min)
@@ -1463,7 +1463,7 @@ Lab 3.3 · 25 min
 
 Read the supplied sweep of rank and learning rate, predict and run the one setting it lacks, and choose a setting on the validation set with a reason.
 
-[D3_3_sweep.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D3_3_sweep.ipynb)
+[D3_3_sweep.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_3_sweep.ipynb)
 
 - [ ] Read the supplied sweep (6 min)
 - [ ] Predict the missing setting (3 min)
@@ -1567,7 +1567,7 @@ Lab 3.4 · 25 min
 
 Train the student on the larger model's filtered tool calls with a short schedule and compare it, slice by slice, with the supplied adapter trained on staff corrections alone.
 
-[D3_4_distil.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D3_4_distil.ipynb)
+[D3_4_distil.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_4_distil.ipynb)
 
 - [ ] Compare the two tuning sets (4 min)
 - [ ] Train the student on the teacher's filtered calls (9 min)
@@ -1724,7 +1724,7 @@ Lab 4.1 · 25 min
 
 Compare the tuned model, its base and the larger prompted model on the held-out test set, overall and on the Arabic and English slices, with a paired bootstrap.
 
-[D4_1_paired_eval.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D4_1_paired_eval.ipynb)
+[D4_1_paired_eval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_1_paired_eval.ipynb)
 
 - [ ] Grade the three sets of outputs (4 min)
 - [ ] Paired differences with a bootstrap interval (8 min)
@@ -1838,7 +1838,7 @@ Lab 4.2 · 25 min
 
 Run the general-ability and refusal checks on the base and on a supplied adapter, list what got worse by task, and compare with an adapter trained with replay examples.
 
-[D4_2_regressions.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D4_2_regressions.ipynb)
+[D4_2_regressions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_2_regressions.ipynb)
 
 - [ ] Run the general-ability check on base and adapter (6 min)
 - [ ] Run the refusal check (6 min)
@@ -1947,7 +1947,7 @@ Lab 4.3 · 25 min
 
 Serve a quantised base with two adapters behind one endpoint, load-test it at three levels of concurrency, and turn throughput into cost per thousand requests.
 
-[D4_3_serve_adapters.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D4_3_serve_adapters.ipynb)
+[D4_3_serve_adapters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_3_serve_adapters.ipynb)
 
 - [ ] Start the server and call each adapter (5 min)
 - [ ] Load-test at three levels of concurrency (9 min)
@@ -2055,7 +2055,7 @@ Lab 4.4 · 25 min
 
 Draft the dataset card, the model card and the decision memo from the course's measured results, check them against the numbers, and choose the capstone task.
 
-[D4_4_cards_memo.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D4_4_cards_memo.ipynb)
+[D4_4_cards_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_4_cards_memo.ipynb)
 
 - [ ] Fill the dataset card from the Day 2 reports (6 min)
 - [ ] Fill the model card from the evaluation (6 min)

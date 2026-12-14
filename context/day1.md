@@ -179,7 +179,7 @@ Lab 1.1 · 25 min
 
 Run the small model and the larger reference model on 100 requests, grade every answer by code, sort the failures into knowledge, format and behaviour, and fill the decision table. Assistants are off in this lab.
 
-[D1_1_failure_sort.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D1_1_failure_sort.ipynb)
+[D1_1_failure_sort.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb)
 
 - [ ] Run both models on 100 requests (4 min)
 - [ ] Grade by code and read ten failures (6 min)
@@ -304,7 +304,7 @@ Lab 1.2 · 25 min
 
 Score five versions of the instructions on the same 100 requests, one change at a time, and freeze the best with its hash, its score and its interval as the baseline that tuning must beat.
 
-[D1_2_prompt_baseline.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D1_2_prompt_baseline.ipynb)
+[D1_2_prompt_baseline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb)
 
 - [ ] Score version 0 with an interval (4 min)
 - [ ] Add schema hints (5 min)
@@ -398,7 +398,7 @@ Lab 1.3 · 25 min
 
 Read the licence sheets of three small models, check the chamber's facts against each condition, and record which models may be adapted and deployed, with the clause that decides.
 
-[D1_3_licences.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D1_3_licences.ipynb)
+[D1_3_licences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_licences.ipynb)
 
 - [ ] Read three licence sheets (6 min)
 - [ ] Record adapt, deploy and distribute for each (8 min)
@@ -491,7 +491,7 @@ Lab 1.4 · 25 min
 
 Estimate tuning, serving and per-request cost for a large hosted model and for a tuned small model on the chamber's own accelerator, and find the volume at which they break even.
 
-[D1_4_cost_placement.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D1_4_cost_placement.ipynb)
+[D1_4_cost_placement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb)
 
 - [ ] Measure tokens per request (5 min)
 - [ ] Cost per thousand requests on a hosted model (5 min)

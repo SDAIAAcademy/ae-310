@@ -174,7 +174,7 @@ Lab 2.1 · 25 min
 
 Turn 500 pilot traces and the registry desk's corrections into chat-format examples: keep accepted calls, apply corrections, validate every label against the tool interface and count what was dropped.
 
-[D2_1_traces_corrections.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D2_1_traces_corrections.ipynb)
+[D2_1_traces_corrections.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb)
 
 - [ ] Read the traces and their statuses (4 min)
 - [ ] Join the corrections to the traces (5 min)
@@ -278,7 +278,7 @@ Lab 2.2 · 25 min
 
 Label 300 unlabelled requests with the larger model, filter the outputs with schema and rule checks, and measure the yield and the errors that still pass.
 
-[D2_2_teacher_filter.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D2_2_teacher_filter.ipynb)
+[D2_2_teacher_filter.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb)
 
 - [ ] Label 300 requests with the larger model (4 min)
 - [ ] Schema checks (5 min)
@@ -407,7 +407,7 @@ Lab 2.3 · 25 min
 
 Render examples with the model's chat template, then find and fix three faults in a hand-written renderer that would harm training.
 
-[D2_3_chat_templates.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D2_3_chat_templates.ipynb)
+[D2_3_chat_templates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_3_chat_templates.ipynb)
 
 - [ ] Render one example with the model's template (5 min)
 - [ ] Fault 1: the turn that never ends (5 min)
@@ -540,7 +540,7 @@ Lab 2.4 · 25 min
 
 Remove near-duplicates from the raw examples, find and remove overlap with the test set, scan for personal data, mask it and write the overlap report.
 
-[D2_4_dedup_pii.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D2_4_dedup_pii.ipynb)
+[D2_4_dedup_pii.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_4_dedup_pii.ipynb)
 
 - [ ] Remove near-duplicates (6 min)
 - [ ] Find overlap with the test set (7 min)

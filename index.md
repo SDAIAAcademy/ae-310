@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-310/slides/day1.md
   - Name what prompting, retrieval, tuning and distillation each change in a system
   - Sort the failures of a prompted model into knowledge, format and behaviour
   - Assign each failure class to an approach, with counts
-  - [Lab 1.1: Sort the failures (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D1_1_failure_sort.ipynb)
+  - [Lab 1.1: Sort the failures (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb)
 - **Session 2: The baseline tuning must beat**
   - Improve a prompt with schema hints, context and examples, one change at a time
   - Report a score on 100 requests with an interval
   - Freeze a baseline: the prompt, the set and the score
-  - [Lab 1.2: Freeze the baseline (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D1_2_prompt_baseline.ipynb)
+  - [Lab 1.2: Freeze the baseline (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb)
 - **Session 3: Licences and terms of open-weight models**
   - Distinguish permission to adapt, to deploy and to distribute in a model licence
   - Find conditions that depend on who deploys and for what
   - Record which candidate models the chamber may adapt and deploy
-  - [Lab 1.3: Three licences (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D1_3_licences.ipynb)
+  - [Lab 1.3: Three licences (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_licences.ipynb)
 - **Session 4: Cost and placement of the options**
   - Estimate tokens and cost per request from measured requests
   - Compare a per-token price with an owned accelerator at a given volume
   - State where the data is processed under each option
-  - [Lab 1.4: Cost of two options (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D1_4_cost_placement.ipynb)
+  - [Lab 1.4: Cost of two options (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb)
 
 ### Day 2: Data for tuning
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-310/slides/day2.md
   - Read a trace and say which label, if any, it carries
   - Join staff corrections to traces and reject corrections the interface refuses
   - Write tuning examples in chat format with a tool call
-  - [Lab 2.1: Traces to examples (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D2_1_traces_corrections.ipynb)
+  - [Lab 2.1: Traces to examples (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb)
 - **Session 2: Teacher generation and verifier filtering**
   - Generate labels with a larger model under frozen instructions
   - Filter teacher outputs with schema checks and rule checks
   - Measure yield and estimate the errors a verifier lets through
-  - [Lab 2.2: Teacher and verifier (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D2_2_teacher_filter.ipynb)
+  - [Lab 2.2: Teacher and verifier (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb)
 - **Session 3: Chat templates and tool-call formats**
   - Render a conversation with a model's own chat template
   - Find formatting faults that harm training: a turn that never ends, a foreign tool-call format, unmasked labels
   - Check rendered examples token by token before training
-  - [Lab 2.3: Three formatting faults (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D2_3_chat_templates.ipynb)
+  - [Lab 2.3: Three formatting faults (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_3_chat_templates.ipynb)
 - **Session 4: Deduplication, decontamination and personal data**
   - Remove near-duplicates with a stated rule and threshold
   - Report overlap with the test set, separating leaks from template collisions
   - Scan a tuning set for personal data and mask it
-  - [Lab 2.4: Clean the set (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D2_4_dedup_pii.ipynb)
+  - [Lab 2.4: Clean the set (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_4_dedup_pii.ipynb)
 
 ### Day 3: Train adapters and distil
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-310/slides/day3.md
   - Configure a low-rank adapter: rank, scaling and target modules
   - Train an adapter with a short schedule and log the run
   - Read training and validation loss curves and name what they show
-  - [Lab 3.1: Train an adapter, read the curves (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D3_1_lora_adapter.ipynb)
+  - [Lab 3.1: Train an adapter, read the curves (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_1_lora_adapter.ipynb)
 - **Session 2: Quantised adapters and memory**
   - Estimate memory from parameter counts and precision
   - Train an adapter on a 4-bit base
   - Compare memory, time and score of a 16-bit and a 4-bit run
-  - [Lab 3.2: The same adapter on a 4-bit base (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D3_2_four_bit.ipynb)
+  - [Lab 3.2: The same adapter on a 4-bit base (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_2_four_bit.ipynb)
 - **Session 3: Settings that matter**
   - Explain what rank, scaling, learning rate and schedule each control
   - Read a sweep and separate a real difference from noise
   - Choose a setting on the validation set, never on the test set
-  - [Lab 3.3: Read a sweep, add a run (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D3_3_sweep.ipynb)
+  - [Lab 3.3: Read a sweep, add a run (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_3_sweep.ipynb)
 - **Session 4: Distilling a behaviour**
   - Distinguish distilling outputs from distilling logits
   - Distil a larger model's tool-call behaviour into a small student
   - Compare a distilled adapter with a corrections-only adapter on behaviour slices
-  - [Lab 3.4: Distil a behaviour (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D3_4_distil.ipynb)
+  - [Lab 3.4: Distil a behaviour (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_4_distil.ipynb)
 
 ### Day 4: Evaluate and serve
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-310/slides/day4.md
   - Compare a tuned model with its base and with a larger prompted model on the same requests
   - Report paired differences with a bootstrap interval, overall and by language
   - State what an interval that includes zero allows you to claim
-  - [Lab 4.1: Three systems, two languages (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D4_1_paired_eval.ipynb)
+  - [Lab 4.1: Three systems, two languages (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_1_paired_eval.ipynb)
 - **Session 2: Regressions and safety after tuning**
   - Measure forgetting with a general-ability check before and after tuning
   - Check refusal behaviour after tuning
   - List regressions and name a mitigation for each
-  - [Lab 4.2: What got worse (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D4_2_regressions.ipynb)
+  - [Lab 4.2: What got worse (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_2_regressions.ipynb)
 - **Session 3: One base, several adapters**
   - Serve one quantised base with several adapters chosen per request
   - Load-test a model server and read throughput and latency percentiles
   - Compute cost per thousand requests at a target rate
-  - [Lab 4.3: Two adapters, one base, under load (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D4_3_serve_adapters.ipynb)
+  - [Lab 4.3: Two adapters, one base, under load (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_3_serve_adapters.ipynb)
 - **Session 4: Cards and the decision memo**
   - Write a dataset card and a model card from measured results
   - Write a one-page decision memo that weighs quality, cost, licence terms and data placement
   - Choose a capstone task with a baseline and a test set
-  - [Lab 4.4: Cards, memo and capstone task (25 min)](https://sdaiaacademy.github.io/ae-310/labs/D4_4_cards_memo.ipynb)
+  - [Lab 4.4: Cards, memo and capstone task (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_4_cards_memo.ipynb)
 
 ### Capstone: Capstone: an adapted small model and its defence
 
@@ -224,4 +224,4 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 SDAIA Academy · AI Engineering Track · Model Adaptation: Fine-Tuning, Distillation and Small Models
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit efa8f6f
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 0e55256

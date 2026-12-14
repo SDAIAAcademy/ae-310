@@ -143,7 +143,7 @@ Lab 4.1 · 25 min
 
 Compare the tuned model, its base and the larger prompted model on the held-out test set, overall and on the Arabic and English slices, with a paired bootstrap.
 
-[D4_1_paired_eval.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D4_1_paired_eval.ipynb)
+[D4_1_paired_eval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_1_paired_eval.ipynb)
 
 - [ ] Grade the three sets of outputs (4 min)
 - [ ] Paired differences with a bootstrap interval (8 min)
@@ -257,7 +257,7 @@ Lab 4.2 · 25 min
 
 Run the general-ability and refusal checks on the base and on a supplied adapter, list what got worse by task, and compare with an adapter trained with replay examples.
 
-[D4_2_regressions.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D4_2_regressions.ipynb)
+[D4_2_regressions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_2_regressions.ipynb)
 
 - [ ] Run the general-ability check on base and adapter (6 min)
 - [ ] Run the refusal check (6 min)
@@ -366,7 +366,7 @@ Lab 4.3 · 25 min
 
 Serve a quantised base with two adapters behind one endpoint, load-test it at three levels of concurrency, and turn throughput into cost per thousand requests.
 
-[D4_3_serve_adapters.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D4_3_serve_adapters.ipynb)
+[D4_3_serve_adapters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_3_serve_adapters.ipynb)
 
 - [ ] Start the server and call each adapter (5 min)
 - [ ] Load-test at three levels of concurrency (9 min)
@@ -474,7 +474,7 @@ Lab 4.4 · 25 min
 
 Draft the dataset card, the model card and the decision memo from the course's measured results, check them against the numbers, and choose the capstone task.
 
-[D4_4_cards_memo.ipynb](https://sdaiaacademy.github.io/ae-310/labs/D4_4_cards_memo.ipynb)
+[D4_4_cards_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_4_cards_memo.ipynb)
 
 - [ ] Fill the dataset card from the Day 2 reports (6 min)
 - [ ] Fill the model card from the evaluation (6 min)
