@@ -39,10 +39,9 @@
     <ul class="bullets">
       <li>Open <code>labs/00_setup_check.ipynb</code>, in Colab or locally with <code>uv</code></li>
       <li>It imports every library, reads one data file and loads the course model</li>
-      <li>With a key, it asks each hosted model one question</li>
-      <li>Without a key, a <b>scripted stand-in</b> answers, and every lab says so on its first line</li>
+      <li>Without a key, a <b>scripted stand-in</b> answers, and every lab says so</li>
     </ul>
-    <div class="card c-coral flat"><h4>Two kinds of model in this course</h4><p class="small mb0">Days 1 and 2 <b>call</b> free hosted models. Days 3 and 4 <b>train</b>: the course's own small model on any processor, or an open-weight model on a notebook GPU.</p></div>
+    <div class="card c-coral flat"><h4>Two kinds of model in this course</h4><p class="small mb0">Days 1 and 2 <b>call</b> free hosted models. Days 3 and 4 <b>train</b> the course model on a processor, or an open-weight model on a GPU.</p></div>
   </div>
   <aside class="notes"><p>Run it on the projector. Typical problems: no key in the Colab Secrets panel (the stand-in takes over, which is fine for today); a long folder path on Windows (set UV_PROJECT_ENVIRONMENT to a short folder, as the labs README says). The stand-in is a script, not a model: its numbers let every cell run and say nothing about a real model. The numbers on today's slides come from it, because the course was built without a working key; replace them with your room's.</p></aside>
 </section>
@@ -59,7 +58,7 @@
     <div class="card c-coral"><h4>Tune</h4><p class="small mb0">Changes the <b>weights</b>, from your examples. Days of work, then no extra tokens.</p></div>
     <div class="card c-purple"><h4>Distil</h4><p class="small mb0">Tuning whose examples come from a <b>larger model</b>.</p></div>
   </div>
-  <div class="callout tip mt"><b>Order of cost.</b> Try them left to right. Each one you skip is a cheaper fix you never tested.</div>
+  <div class="callout tip mt"><b>Order of cost:</b> try them left to right; each one skipped is a cheaper fix never tested.</div>
   <aside class="notes"><p>The durable idea of the day: adapt only after a stronger prompt fails. Ask who has seen a team fine-tune a model to fix something a schema hint would have fixed. Distillation is a kind of tuning; it gets its own card because where the examples come from changes the licence question and the errors you inherit (Day 3).</p></aside>
 </section>
 
@@ -177,7 +176,7 @@
       <li>Half of that gain may be available in an afternoon, with no training at all</li>
       <li>The honest comparison is against the <b>best prompt you could write</b></li>
     </ul>
-    <div class="card c-coral"><h4>What the baseline is for</h4><p class="small mb0">It is the number the adapter must beat on Day 4. If the adapter cannot beat a good prompt on the same model, the project ends here, cheaply.</p></div>
+    <div class="card c-coral"><h4>What the baseline is for</h4><p class="small mb0">The number the adapter must beat on Day 4. If it cannot, the project ends here, cheaply.</p></div>
   </div>
   <aside class="notes"><p>This is the first durable idea in the entry: adapt only after a stronger prompt fails. Ask: who decides that the prompt is "the best you could write"? Nobody can prove it. What you can do is show the steps you took, one change at a time, with scores. That record is what a reviewer accepts.</p></aside>
 </section>
@@ -395,7 +394,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <div class="card c-teal"><h4>The baseline</h4><p class="small mb0">Has weights only for words in the 369 labelled requests. A new word has <b>no weight</b>.</p></div>
     <div class="card c-coral"><h4>The encoder</h4><p class="small mb0">Learnt from the archive which words appear in the same places, in <b>all three varieties</b>, before any label.</p></div>
   </div>
-  <div class="callout note mt small"><b>Measured here:</b> the archive helped most in Gulf dialect, which has only 40 labels (0.940 against 0.897). On new phrasings both stay near 0.75: unlabelled text does not replace labels.</div>
+  <div class="callout note mt small"><b>Measured:</b> most help in Gulf dialect, with only 40 labels (0.940 against 0.897); little on new phrasings (0.767 against 0.748).</div>
   <aside class="notes"><p>The archive must be lawful to use for training: the chamber's own requests, processed on its own servers, under the purpose it told members. The archive never contains a test request; the lab's generator checks it. If your archive is small or from another domain, the encoder's advantage shrinks. Continuing the pretraining of a published model on your own text is a topic of AE-406.</p><p>Sources: Gururangan et al., Don't Stop Pretraining (2020).</p></aside>
 </section>
 
@@ -422,7 +421,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <div class="arrow">→</div>
     <div class="step c-coral"><b>3 · Cost</b>the cheapest of what is left</div>
   </div>
-  <div class="callout tip mt small"><b>The chamber's result:</b> the baseline misses the floor (0.828 in English), the prompted model misses it in Gulf dialect and the budget (p95 610 ms). The encoder meets both, so cost is not even needed.</div>
+  <div class="callout tip mt small"><b>Here:</b> the baseline misses the floor in English, the prompted model in Gulf dialect and on latency. Only the encoder passes.</div>
   <aside class="notes"><p>The floor is on every variety, not on the average: an average can hide a variety that fails, and Gulf-dialect members are members. The order matters: a cheap approach that misses the floor is not cheap, it is wrong. Writing the rule first stops the team from choosing the approach it built and then finding a rule that fits.</p></aside>
 </section>
 
@@ -435,7 +434,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <tr><td>Prompted model</td><td>There are no labels yet, the list of classes changes often, or volume is low</td></tr>
     <tr><td>Fine-tuned encoder</td><td>The classes are fixed, a few hundred labels exist, volume is high and latency is tight</td></tr>
   </table>
-  <div class="callout note mt small"><b>A choice is not permanent:</b> start prompted, collect corrected answers, fine-tune once labels exist.</div>
+  <div class="callout note mt small"><b>Not permanent:</b> start prompted, fine-tune once corrected labels exist.</div>
   <aside class="notes"><p>A new desk next month is the test of this table: the prompted model routes to it on day one by adding a line to its description; the baseline and the encoder need labelled examples of the new desk and a new run. That is a cost of the encoder that does not show in a cost-per-request column.</p></aside>
 </section>
 
@@ -462,7 +461,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
       <div class="opt" data-ok>The encoder: it meets the floor and the budget</div>
       <div class="opt" data-why="Treats a single miss as a failure of the method; one approach meets both conditions">None: collect more labels first</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The baseline misses the floor (0.81). The prompted model misses the budget (600 ms). Only the encoder passes both, so cost is not even needed to decide.</div>
+    <div class="callout tip why"><b>Why.</b> The baseline misses the floor (0.81); the prompted model misses the budget (600 ms). Only the encoder passes both.</div>
   </div>
   <aside class="notes"><p>Answer: C. Follow-up: the budget is raised to 1 second. Now two approaches pass, and cost decides: the encoder on a processor is far cheaper per thousand requests than the accelerator. Ask what would make the prompted model the right answer: a new desk with no labels.</p></aside>
 </section>
