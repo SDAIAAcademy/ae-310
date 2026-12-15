@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-310/slides/day1.html"
 
 ## Day 1: Decide whether to adapt
 
-Sort the failures, freeze the baseline, read the licences and count the cost before any training
+Sort the failures, freeze the baseline, choose how to route requests and count the cost before any training
 
 #### [day1#title] Decide whether to adapt
 
 *SDAIA Academy · Model Adaptation: Fine-Tuning, Distillation and Small Models*
 
-Day 1: Sort the failures, freeze the baseline, read the licences and count the cost before any training
+Day 1: Sort the failures, freeze the baseline, choose how to route requests and count the cost before any training
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-310
 
@@ -29,29 +29,29 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · Prompt, retrieve, tune or distil**: Four ways to change what a model does, and which failures each one can fix
 - **Session 2 · The baseline tuning must beat**: A weak prompt flatters tuning: improve the prompt first, then freeze it with its score
-- **Session 3 · Licences and terms of open-weight models**: Open weights are not one licence: what you may adapt, deploy and distribute depends on the text
-- **Session 4 · Cost and placement of the options**: What each option costs per thousand requests, and where the data is processed
+- **Session 3 · Fine-tuning an encoder for classification**: A small encoder that read the archive without labels, a head on top, and one table that weighs it against a classical baseline and a prompted model
+- **Session 4 · Cost and placement of the options**: What tuning adds and saves per thousand requests, beside the two options and where each processes the data
 
 #### [day1#five-days] Decide, build the data, train, prove it, then defend the decision
 
 *The course in one line per day*
 
-1. **Day 1**: Decide whether to adapt (failures, baseline, licence, cost)
+1. **Day 1**: Decide whether to adapt (failures, baseline, routing, cost)
 2. **Day 2**: Data for tuning (traces, teacher, templates, cleaning)
 3. **Day 3**: Train adapters and distil (16-bit, 4-bit, settings, a behaviour)
 4. **Day 4**: Evaluate and serve (paired tests, regressions, load)
 5. **Day 5**: Capstone (your own adapted model, defended)
 
-#### [day1#case-al-bayraq] Al-Bayraq Chamber of Commerce and its assistant, Qayd
+#### [day1#case-chamber] A regional chamber of commerce and its registration assistant
 
 *The case study · fictional, synthetic data*
 
 - Members write in **Arabic and English**: new memberships, renewals, record changes, certificates
-- **Qayd** turns each request into one call to the registry
+- **The registration assistant** turns each request into one call to the registry
 - Requests carry personal data and are classified **Restricted**: they stay on the chamber's own servers
-- So Qayd runs on a **small open-weight model**, and prompted alone it fails too often
+- So the assistant runs on a **small open-weight model**, and prompted alone it fails too often
 
-- **The people you work for.** **The director of member services** signs the decision. **The registry desk supervisor**'s team corrects Qayd. **The infrastructure engineer** owns the one accelerator. **The data protection officer** protects the data, **the legal counsel** reads the licences. You are **the machine learning engineer**.
+- **The people you work for.** **The director of member services** signs the decision. **The registry desk supervisor**'s team corrects the assistant. **The infrastructure engineer** owns the one accelerator. **The data protection officer** protects the data, **the legal counsel** reads the licences. You are **the machine learning engineer**.
 
 #### [day1#setup-check] Setup check: one notebook proves your environment
 
@@ -59,10 +59,9 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - Open `labs/00_setup_check.ipynb`, in Colab or locally with `uv`
 - It imports every library, reads one data file and loads the course model
-- With a key, it asks each hosted model one question
-- Without a key, a **scripted stand-in** answers, and every lab says so on its first line
+- Without a key, a **scripted stand-in** answers, and every lab says so
 
-- **Two kinds of model in this course.** Days 1 and 2 **call** free hosted models. Days 3 and 4 **train**: the course's own small model on any processor, or an open-weight model on a notebook GPU.
+- **Two kinds of model in this course.** Days 1 and 2 **call** free hosted models. Days 3 and 4 **train** the course model on a processor, or an open-weight model on a GPU.
 
 ### Session 1: Prompt, retrieve, tune or distil
 
@@ -83,7 +82,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Tune.** Changes the **weights**, from your examples. Days of work, then no extra tokens.
 - **Distil.** Tuning whose examples come from a **larger model**.
 
-> **Order of cost.** Try them left to right. Each one you skip is a cheaper fix you never tested.
+> **Order of cost:** try them left to right; each one skipped is a cheaper fix never tested.
 
 #### [day1#behaviour-not-knowledge] Tuning changes behaviour more than knowledge
 
@@ -112,14 +111,14 @@ A fact in the weights cannot be edited, cited or dated. A fact in the context ca
 | Thousands of similar requests | Rare requests that each need judgement |
 | An answer a program can check | An answer only an expert can check |
 
-> **Qayd is on the left.** One request, one of five tools, fields a schema can verify. The rare and the odd go to the registry desk through `escalate_to_staff`.
+> **The assistant is on the left.** One request, one of five tools, fields a schema can verify. The rare and the odd go to the registry desk through `escalate_to_staff`.
 
 #### [day1#request-to-call] One request in, exactly one tool call out
 
 *The task, once*
 
-- member: We moved our head office to Abha. Please update the record of CR 4064749760. Our partner company holds CR 4071506418; do not change their record.
-- tool call: `{"name": "update_record", "arguments": {"cr_number": "4064749760", "field": "city", "value": "Abha"}}`
+- member: We moved our head office to City C5. Please update the record of CR 4064749760. Our partner company holds CR 4071506418; do not change their record.
+- tool call: `{"name": "update_record", "arguments": {"cr_number": "4064749760", "field": "city", "value": "City C5"}}`
 - graded by code: the same tool and the same arguments as the correct call, or it is wrong
 
 Five tools: `create_membership`, `renew_membership`, `update_record`, `issue_certificate`, `escalate_to_staff`.
@@ -128,7 +127,7 @@ Five tools: `create_membership`, `renew_membership`, `update_record`, `issue_cer
 
 *Sorting failures*
 
-| Class | What you see | Example in Qayd's answers |
+| Class | What you see | Example in the assistant's answers |
 | --- | --- | --- |
 | **Knowledge** | Right call, wrong fact the model was never given | `"activity_code": "4711"` for information technology |
 | **Format** | No call that parses, or one the interface rejects | a sentence, a code fence, a Python dictionary, digits left as ٤٠… |
@@ -148,7 +147,6 @@ Lab 1.1, 100 requests, instructions version 0. Stand-in run.
 
 - Where the larger model **also fails**, capability is not the problem: give the model the fact
 - Where it **succeeds**, the behaviour exists and can be taught to the small model
-- Where both fail on behaviour, look at the task before the model
 
 #### [day1#class-to-lever] The decision table assigns each class to a lever, with counts
 
@@ -166,7 +164,7 @@ Lab 1.1, 100 requests, instructions version 0. Stand-in run.
 
 *Checkpoint*
 
-**Question:** Qayd writes valid calls, but for "building materials" it answers with activity code `G-46`. The larger model, with the same instructions, makes the same mistake. What do you try first?
+**Question:** The assistant writes valid calls, but for "building materials" it answers with activity code `G-46`. The larger model, with the same instructions, makes the same mistake. What do you try first?
 
 - A. Tune the small model on examples that contain the codes
 - B. Replace the small model with a larger one
@@ -179,7 +177,7 @@ Lab 1.1 · 25 min
 
 Run the small model and the larger reference model on 100 requests, grade every answer by code, sort the failures into knowledge, format and behaviour, and fill the decision table. Assistants are off in this lab.
 
-[D1_1_failure_sort.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb)
 
 - [ ] Run both models on 100 requests (4 min)
 - [ ] Grade by code and read ten failures (6 min)
@@ -205,7 +203,7 @@ Run the small model and the larger reference model on 100 requests, grade every 
 - Half of that gain may be available in an afternoon, with no training at all
 - The honest comparison is against the **best prompt you could write**
 
-- **What the baseline is for.** It is the number the adapter must beat on Day 4. If the adapter cannot beat a good prompt on the same model, the project ends here, cheaply.
+- **What the baseline is for.** The number the adapter must beat on Day 4. If it cannot, the project ends here, cheaply.
 
 #### [day1#one-change-at-a-time] One change at a time, each scored on the same 100 requests
 
@@ -237,7 +235,7 @@ The wrapper · The interface · How to write each field
 - **The 100 requests.** Analysis and the baseline score. An example taken from here is an answer shown in advance.
 - **Test set.** 400 requests from companies no other set contains. Opened on Day 4, once.
 
-> **No personal data in an example.** An example is sent with every request, for as long as the prompt lives.
+> **No personal data in an example:** it is sent with every request.
 
 #### [day1#prompt-scores] Words alone took the small model from 27 to 67 in 100
 
@@ -304,7 +302,7 @@ Lab 1.2 · 25 min
 
 Score five versions of the instructions on the same 100 requests, one change at a time, and freeze the best with its hash, its score and its interval as the baseline that tuning must beat.
 
-[D1_2_prompt_baseline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb)
 
 - [ ] Score version 0 with an interval (4 min)
 - [ ] Add schema hints (5 min)
@@ -313,98 +311,166 @@ Score five versions of the instructions on the same 100 requests, one change at 
 - [ ] Freeze the baseline and list what remains (5 min)
 - [ ] ✱ Stretch: Run the frozen instructions on the larger model: how much room is left above the baseline?
 
-### Session 3: Licences and terms of open-weight models
+### Session 3: Fine-tuning an encoder for classification
 
-#### [day1#s3] Licences and terms of open-weight models
+#### [day1#s3] Fine-tuning an encoder for classification
 
 *Session 3*
 
-- Distinguish permission to adapt, to deploy and to distribute in a model licence
-- Find conditions that depend on who deploys and for what
-- Record which candidate models the chamber may adapt and deploy
+- Add a classification head to a pretrained encoder and fine-tune it, choosing the epoch on validation
+- Compare a classical baseline, a prompted model and a fine-tuned encoder by macro F1 on every language variety
+- Choose an approach by a stated rule: a quality floor, a latency budget, then cost per thousand requests
 
-#### [day1#open-weights-not-one-licence] "Open weights" means you can download it, not what you may do with it
+#### [day1#second-task-desks] Before the assistant calls a tool, every request goes to one of five desks
 
-*Before any training*
+*The chamber's second task*
 
-- Every model on the Hub has a licence file. The **tag** on the card is a label someone typed
-- Licences differ on purpose, on revenue, on field of use and on what you pass on
-- The check costs an hour **before** training and a project **after** deployment
+| Desk | What reaches it |
+| --- | --- |
+| **membership** | A company asks to join the chamber |
+| **renewals** | A member extends its membership by one, two or three years |
+| **records** | A member changes its city or its activity |
+| **certificates** | A membership certificate or a certificate of origin |
+| **other** | Anything the registry does not handle: visas, complaints, the exhibition hall |
 
-- **Who decides.** You find the clause and the fact it depends on. **The chamber's legal counsel** decides. "Ask counsel" is a valid entry in your table.
+> **Routing is classification:** one label of five, in English, Modern Standard Arabic (MSA) or Gulf dialect.
 
-#### [day1#three-permissions] Adapt, deploy and distribute are three separate permissions
+#### [day1#three-ways-to-route] Count words, ask a model, or fine-tune an encoder
 
-*Read a licence with three questions*
+*Three candidates, one test set*
 
-- **Adapt.** Fine-tune it. The result is a **derivative work** in most licences.
-- **Deploy.** Run it in a service. Here licences ask **for what purpose** and **by whom**.
-- **Distribute.** Give the weights or the adapter to someone else. Conditions travel with it.
+- **Classical baseline.** Word counts and a linear classifier. **Needs labels.** Milliseconds on a processor.
+- **Prompted small model.** A paragraph describes the desks. **Needs no labels.** Runs on the accelerator.
+- **Fine-tuned encoder.** A pretrained encoder plus a small head. **Needs a few hundred labels.** Runs on a processor.
 
-> **The chamber's plan needs all three:** tune on its requests, run inside a service members pay fees for, give the adapter to two sister chambers.
+> **Build the cheapest first:** every other candidate must beat it on the same test requests.
 
-#### [day1#three-licence-families] Three candidate models, three kinds of licence
+#### [day1#encoder-recall] An encoder reads the whole request at once
 
-*Lab 1.3 · read on 15 November 2026*
+*Recap from AE-202, then one step further*
 
-| Model | Licence | The clause that decides |
-| --- | --- | --- |
-| Qwen3-0.6B | Apache License 2.0 | Grants derivative works and redistribution; no clause on purpose or revenue |
-| LFM3-1.7B | LFM Open License v1.0 | Commercial use is licensed only below USD 10 million of annual revenue |
-| Command R7B Arabic | CC BY-NC 4.0, gated | Every right is for non-commercial purposes; more conditions may sit behind the gate |
+- Every token looks at every other token, both ways
+- The output is **one vector per token**, not a next word
+- Pretraining hides 15% of the tokens and predicts them: it needs **text, not labels**
 
-Names are examples, not endorsements. The slot matters: a permissive licence, one that depends on who you are, one that depends on what for.
+- **The course encoder.** 2 layers, 64 numbers per token, 186,048 parameters. It read **12,000 unlabelled requests** of earlier years, in all three varieties.
 
-#### [day1#conditions-need-facts] Two conditions turn on facts about the chamber
+#### [day1#classification-head] A head turns one vector per request into five scores
 
-*A licence table without facts is an opinion*
+*From token vectors to a desk*
 
-- **The revenue threshold.** The chamber's annual revenue is SAR 62 million, which is USD 16.5 million: **above** the threshold. Its use is licensed only if it is not "commercial use".
-- **The purpose.** The chamber is a non-profit body, and its service charges fees. Is that "primarily intended for commercial advantage or monetary compensation"? The text does not say.
+1. **Tokens** the request, padded
+2. **Encoder** one vector per token
+3. **Mean** of the real tokens only
+4. **Linear** 64 → 5 scores
 
-> **Write the question down now.** "Ask" in the table, with the clause and the fact, is a result. Finding out after deployment is not.
+```python
+# file: Lab 1.3, task 2
+mask = ids != 0                                   # padding is id 0
+h = self.encoder(ids, mask)                       # (batch, tokens, 64)
+pooled = (h * mask[..., None]).sum(1) / mask.sum(1, keepdim=True)
+return self.head(self.drop(pooled))               # (batch, 5): one score per desk
+```
 
-#### [day1#tag-is-not-text] Read the text, record the day, look for a second document
+#### [day1#fine-tune-together] Fine-tuning trains the head and the encoder together, gently
 
-*Three habits*
+*Lab 1.3 · task 2*
 
-- **The text, not the tag.** Open the licence file in the repository; a card can say "other" and hide everything
-- **The day you read it.** A later release of the same family can carry different terms
-- **A second document.** An acceptable-use policy, or conditions on a gated page, bind you as well
-- **The teacher too.** On Day 3 a larger model writes your training labels: its terms on using outputs to train another model belong in the same table
+- **Every weight trains:** the head from scratch, the encoder from its pretrained values
+- **A small learning rate:** 0.001 here, about 0.00002 for a published encoder
+- **Hide 15% of the input tokens** each epoch, so that a few labels are not learnt word by word
+- **Keep the best validation epoch.** The test set is read once, at the end
 
-#### [day1#licence-line] The decision memo carries one licence line
+#### [day1#macro-f1-by-variety] Only the encoder clears 0.85 on every variety
 
-*What the director reads*
+*Measured: Lab 1.3, 294 test requests*
 
-**Weak (weak example):** All three models are open source, so licensing is not a concern.
+| Approach | All | English | MSA | Gulf | New phrasing |
+| --- | --- | --- | --- | --- | --- |
+| Classical baseline | 0.903 | 0.819 | 0.902 | 0.942 | 0.823 |
+| Prompted small model (stand-in) | 0.908 | 0.930 | 0.947 | 0.836 | 0.928 |
+| Fine-tuned encoder | 0.951 | 0.943 | 0.912 | 0.991 | 0.893 |
 
-**Usable (good example):** Take Qwen3-0.6B forward: Apache License 2.0, sections 2 and 4, allows adapting, deploying and passing on the adapter with the licence text and a notice of changes. LFM3-1.7B needs counsel's answer on section 5: the chamber is above the revenue threshold.
+Macro F1 averages the F1 of each desk, so the small "other" desk counts fully. Half the test requests use phrasings no label uses.
 
-#### [day1#check-licence] May we deploy it?
+#### [day1#archive-advantage] The encoder read 12,000 requests without labels; the baseline knows 369
+
+*Why the encoder holds up*
+
+- **The baseline.** Has weights only for words in the 369 labelled requests. A new word has **no weight**.
+- **The encoder.** Learnt from the archive which words appear in the same places, in **all three varieties**, before any label.
+
+> **Measured:** Gulf dialect (40 labels) 0.991 against 0.942; new phrasings 0.893 against 0.823. Both gaps are near the noise.
+
+#### [day1#latency-and-cost] The encoder is slower than the baseline, and far faster than the prompted model
+
+*Measured: Lab 1.3, one request at a time*
+
+| Approach | p50 ms | p95 ms | Requests per second | SAR per 1,000 |
+| --- | --- | --- | --- | --- |
+| Classical baseline (processor) | 0.9 | 1.3 | 2,019 | 0.0001 |
+| Fine-tuned encoder (processor) | 3.6 | 5.2 | 1,318 | 0.0001 |
+| Prompted small model (accelerator) | 320 | 610 | 6 | 0.36 |
+
+p50, p95: median and 95th-percentile time for one request. Cost per 1,000 at full load = SAR per hour ÷ requests per hour × 1,000. A machine reserved all month is paid even when idle.
+
+#### [day1#rule-before-numbers] Choose by a rule written before the numbers
+
+*Lab 1.3 · task 5*
+
+1. **1 · Quality** macro F1 ≥ 0.85 on every variety
+2. **2 · Latency** p95 ≤ 150 ms
+3. **3 · Cost** the cheapest of what is left
+
+> **Here:** the baseline misses the floor in English, the prompted model in Gulf dialect and on latency. Only the encoder passes.
+
+#### [day1#when-each-wins] Each approach wins somewhere
+
+*The same three, other tasks*
+
+| Approach | It wins when |
+| --- | --- |
+| Classical baseline | Labels exist, the words are stable, and a decision must be fast, cheap or easy to explain |
+| Prompted model | There are no labels yet, the list of classes changes often, or volume is low |
+| Fine-tuned encoder | The classes are fixed, a few hundred labels exist, volume is high and latency is tight |
+
+> **Not permanent:** start prompted; fine-tune once labels exist.
+
+#### [day1#licence-one-line] Every model you adapt carries a licence: record one line for it
+
+*Recap from AE-207, before any training*
+
+- Three permissions in the text: to **adapt**, to **deploy**, to **distribute**
+- The teacher of Day 2 too: may its outputs train another model?
+- Record model, licence, clause and date read; counsel decides open questions
+
+> **Lab 4.4's decision memo carries this line.**
+
+#### [day1#check-route-choice] Which approach meets the rule?
 
 *Checkpoint*
 
-**Question:** A model's licence allows commercial use only to organisations with annual revenue under USD 10 million. The chamber's revenue is above that, and its registration service charges fees. What goes in the "deploy" column?
+**Question:** Floor: macro F1 0.85 on every variety. Budget: p95 150 ms. Baseline: worst variety 0.81, p95 4 ms. Prompted model: worst 0.88, p95 600 ms. Encoder: worst 0.87, p95 9 ms. Which approach do you choose?
 
-- A. Yes: the weights are open, so use is free
-- B. Yes: a chamber is a non-profit body, so the limit cannot apply
-- C. Yes, once the model is fine-tuned, because the adapter is ours
-- D. Ask: counsel must decide whether a fee-charging service is commercial use
+- A. The baseline: it is the fastest and the cheapest
+- B. The prompted model: its worst variety is the best
+- C. The encoder: it meets the floor and the budget
+- D. None: collect more labels first
 
-#### [day1#lab-1-3] Three licences
+#### [day1#lab-1-3] Baseline, prompted model or fine-tuned encoder
 
 Lab 1.3 · 25 min
 
-Read the licence sheets of three small models, check the chamber's facts against each condition, and record which models may be adapted and deployed, with the clause that decides.
+Route 294 test requests to five desks three ways: score a supplied classical baseline and a prompted small model, fine-tune the course encoder with a classification head, measure latency and cost per thousand requests, and choose by the chamber's rule.
 
-[D1_3_licences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_licences.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_encoder_choice.ipynb)
 
-- [ ] Read three licence sheets (6 min)
-- [ ] Record adapt, deploy and distribute for each (8 min)
-- [ ] Check the chamber's facts against each condition (6 min)
-- [ ] Write the licence line of the memo (5 min)
-- [ ] ✱ Stretch: Fill a sheet for a fourth model of your choice from its licence text on the Hub
+- [ ] Two ways to route, scored on the test set (4 min)
+- [ ] A classification head and a training loop (8 min)
+- [ ] Quality by variety and by phrasing (4 min)
+- [ ] Latency and cost per thousand requests (5 min)
+- [ ] Choose, and write the decision (4 min)
+- [ ] ✱ Stretch: Train the encoder and the baseline on 50 labels and on 150: where does the baseline stop being worse?
 
 ### Session 4: Cost and placement of the options
 
@@ -413,44 +479,52 @@ Read the licence sheets of three small models, check the chamber's facts against
 *Session 4*
 
 - Estimate tokens and cost per request from measured requests
-- Compare a per-token price with an owned accelerator at a given volume
+- Spread the one-off cost of tuning over the requests one version serves, and price what the shorter request saves
 - State where the data is processed under each option
 
-#### [day1#two-cost-shapes] A hosted model costs per token; an owned accelerator costs per month
+#### [day1#cost-recall] At the chamber's volume the hosted model is far cheaper than an owned accelerator
 
-*Two ways to pay for a model*
+*In brief; AE-312 teaches the method*
 
-- **Hosted.**
-  - a price per million input and output tokens
-  - cost grows with volume, starts at zero
-  - the request leaves your servers
-- **Owned.**
-  - purchase over its useful life, power, an engineer's hours
-  - the same cost at one request or a million
-  - the request stays where you put the machine
+| Option | SAR per 1,000 requests | Where a request is processed |
+| --- | --- | --- |
+| Large hosted model, prompted | 0.51 | The provider's servers |
+| Tuned small model, own accelerator | 141.38 | The chamber's own servers |
 
-> **Cost per thousand requests** is the unit that makes them comparable, and for the owned machine it depends entirely on volume.
+> **Do not soften this.** The machine costs SAR 5,655 a month; it matches the hosted price only at about 11 million requests a month, 276 times the chamber's volume.
 
 #### [day1#tokens-per-request] A prompted request is mostly instructions
 
 *Lab 1.4 · measured on the 100 requests*
 
-- **623** input tokens, prompted: instructions, table, rules, examples and the request
+- **618** input tokens, prompted: instructions, table, rules, examples and the request
 - **30** input tokens, tuned: the request alone
-- **33** output tokens: one tool call
+- **32** output tokens: one tool call
 
 Counts are the lab's rough estimate (four characters of English, two and a half of Arabic to a token). A provider's own count replaces them.
 
-#### [day1#cost-two-options] At the chamber's volume the hosted model is far cheaper
+#### [day1#token-saving] The shorter request saves money only where tokens are paid
 
-*Lab 1.4 · prices read on 15 November 2026*
+*Lab 1.4 · task 2*
 
-| Option | SAR per 1,000 requests | Where a request is processed |
-| --- | --- | --- |
-| Large hosted model | 0.52 | The provider's servers |
-| Tuned small model, own accelerator | 141.38 | The chamber's own servers |
+- **0.210** SAR per 1,000, small model prompted
+- **0.033** SAR per 1,000, same model tuned
+- **75 million** requests before that saving repays SAR 13,260 of tuning
 
-> **Do not soften this.** SAR 5,655 a month for the machine, 40,000 requests a month. Break-even is about 11 million requests a month: 274 times the chamber's volume.
+> **That is 1,879 months at the chamber's volume.** On its own accelerator a token costs nothing extra: the shorter request buys capacity.
+
+#### [day1#tuning-amortised] Tuning is paid once per version: spread it over the requests that version serves
+
+*Lab 1.4 · task 3 and stretch*
+
+| A new adapter version every | Requests it serves | Tuning, SAR per 1,000 | Share of serving |
+| --- | --- | --- | --- |
+| 1 month | 40,000 | 331.50 | 234% |
+| 3 months | 120,000 | 110.50 | 78% |
+| 6 months | 240,000 | 55.25 | 39% |
+| 12 months | 480,000 | 27.62 | 20% |
+
+> **Tuning is paid back in quality, not in tokens.** Each version pays the SAR 13,260 again, mostly for the engineer's 60 hours.
 
 #### [day1#placement-decides] Cost argues for the hosted model; placement rules it out
 
@@ -460,44 +534,32 @@ Counts are the lab's rough estimate (four characters of English, two and a half 
 - The chamber classifies registration requests as **Restricted**
 - Its requirement: they are processed on its **own servers**
 
-- **The honest sentence for the memo.** "The chamber pays a premium of about SAR 141 per thousand requests to keep members' data on its own servers. This is the premium, and this is why it is worth paying."
+- **The honest sentence for the memo.** "The chamber pays about SAR 197 per thousand requests, machine and tuning, to keep members' data on its own servers. This is the premium, and this is why it is worth paying."
 
-#### [day1#tuning-is-one-off] Tuning is paid once; serving is paid every month
-
-*Three costs, three shapes*
-
-| Cost | Shape | In the case |
-| --- | --- | --- |
-| Tuning | Once per version of the adapter | SAR 13,260: 60 engineer hours and 10 GPU hours |
-| Serving | Every month, whatever the volume | SAR 5,655 |
-| Per request | Serving divided by volume | SAR 0.14 at 40,000 requests a month |
-
-> **Tuning is paid back in quality, not money.** A prompted and a tuned small model cost the same to serve on the same machine. And the engineer costs more than the GPU.
-
-#### [day1#check-cost] The volume doubles
+#### [day1#check-amortise] What does one version add?
 
 *Checkpoint*
 
-**Question:** The chamber's requests double to 80,000 a month. The accelerator still has spare capacity. What happens to the cost per thousand requests?
+**Question:** An adapter version costs SAR 12,000 to build: data, training and evaluation. It serves 30,000 requests a month and is replaced every four months. What does tuning add to each 1,000 requests?
 
-- A. Both options stay the same
-- B. Hosted stays the same; the owned accelerator's halves
-- C. Hosted halves; the owned accelerator's stays the same
-- D. Both double
+- A. SAR 400
+- B. SAR 100
+- C. SAR 33
+- D. Nothing: it is paid once
 
 #### [day1#lab-1-4] Cost of two options
 
 Lab 1.4 · 25 min
 
-Estimate tuning, serving and per-request cost for a large hosted model and for a tuned small model on the chamber's own accelerator, and find the volume at which they break even.
+Measure what a tuned model no longer sends with each request, price that saving, spread the one-off cost of tuning over the requests one version serves, and set both beside the two options and where each processes a request.
 
-[D1_4_cost_placement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb)
 
 - [ ] Measure tokens per request (5 min)
-- [ ] Cost per thousand requests on a hosted model (5 min)
-- [ ] Cost per thousand on an owned accelerator (7 min)
-- [ ] Break-even volume and placement (8 min)
-- [ ] ✱ Stretch: Add the one-off cost of tuning and find the month in which it is paid back
+- [ ] What the shorter request saves where tokens are paid (6 min)
+- [ ] Spread the one-off cost of tuning over the requests it serves (7 min)
+- [ ] Placement against cost (7 min)
+- [ ] ✱ Stretch: How often can the chamber afford to retrain? Tuning per thousand requests for a new version every 1, 3, 6 and 12 months
 
 #### [day1#wrap-up] Three things to keep
 
@@ -505,7 +567,7 @@ Estimate tuning, serving and per-request cost for a large hosted model and for a
 
 - **Sort before you train.** Knowledge goes to the context, format to the prompt first, behaviour to tuning or distillation. With counts.
 - **Freeze a strong baseline.** The adapter is compared with the best prompt on the same model, never with the first one.
-- **Licence and cost come first.** Read the text before training. State what the option costs and why it is chosen anyway.
+- **Choose by a rule.** A quality floor on every variety, a latency budget, then cost, and the price of the choice stated.
 
 #### [day1#next] Day 2 · Data for tuning
 
@@ -514,4 +576,4 @@ Estimate tuning, serving and per-request cost for a large hosted model and for a
 500 pilot traces, the registry desk's corrections and a larger model's labels become one clean tuning set.
 
 - Guided self-study before tomorrow: read your model's chat template on its model card, and find where a tool call goes
-- Keep today's four files in `labs/artifacts/`; tomorrow's labs start from supplied files either way
+- Keep today's files in `labs/artifacts/`; tomorrow starts from supplied files anyway

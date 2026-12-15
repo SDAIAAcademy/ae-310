@@ -1,4 +1,4 @@
-# Model card · Qayd registry adapter
+# Model card · Registry adapter
 
 **What it is.** A low-rank adapter for {base_name}. {precision}.
 

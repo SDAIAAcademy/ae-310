@@ -1,4 +1,4 @@
-# Dataset card · Qayd registration tuning set
+# Dataset card · Registration tuning set
 
 **What it is.** {rows} tuning examples for one task: a member's registration request, in Arabic or
 English, answered by exactly one call to the registry's tool interface. All requests are synthetic,

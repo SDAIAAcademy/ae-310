@@ -2,7 +2,7 @@
 
 One code path, two tiers of base model:
 
-- "tiny": the course's own small decoder in models/qayd-tiny (about 1 million parameters, the
+- "tiny": the course's own small decoder in models/course-tiny (about 1 million parameters, the
   Llama layout, its own tokeniser and chat template). It trains on a laptop processor in a few
   minutes, so every lab runs anywhere.
 - "hub": a small open-weight model from the Hugging Face Hub (ADAPT_BASE), for a free notebook
@@ -25,10 +25,10 @@ import torch
 import chamber as C
 
 LABS = Path(__file__).resolve().parent
-TINY_DIR = LABS / "models" / "qayd-tiny"
+TINY_DIR = LABS / "models" / "course-tiny"
 HUB_BASE = os.environ.get("ADAPT_BASE", "Qwen/Qwen3-0.6B")
 
-SYSTEM = "You are Qayd, the registration assistant of Al-Bayraq Chamber of Commerce."
+SYSTEM = "You are the registration assistant of a chamber of commerce."
 TARGETS = ["q_proj", "v_proj"]
 
 if not torch.cuda.is_available():  # a small model on a processor gains nothing from many threads
@@ -372,7 +372,7 @@ def save_adapter(model, folder: Path, log: dict | None = None) -> None:
     config_file = folder / "adapter_config.json"
     config = json.loads(config_file.read_text(encoding="utf-8"))
     if str(TINY_DIR) in str(config.get("base_model_name_or_path", "")) or Path(str(config.get("base_model_name_or_path", ""))).is_absolute():
-        config["base_model_name_or_path"] = "models/qayd-tiny"  # the name of the base, not a path on the machine that trained it
+        config["base_model_name_or_path"] = "models/course-tiny"  # the name of the base, not a path on the machine that trained it
         config_file.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8", newline="\n")
     if log is not None:
         (folder / "run_log.json").write_text(json.dumps(log, indent=1) + "\n", encoding="utf-8", newline="\n")

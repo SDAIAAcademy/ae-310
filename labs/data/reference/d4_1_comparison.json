@@ -1,21 +1,21 @@
 {
  "scores": {
-  "base": 2,
-  "tuned": 295,
+  "base": 10,
+  "tuned": 207,
   "large": 378
  },
  "of": 400,
  "by_lang": {
   "ar": {
    "n": 200,
-   "base": 2,
-   "tuned": 148,
+   "base": 4,
+   "tuned": 100,
    "large": 184
   },
   "en": {
    "n": 200,
-   "base": 0,
-   "tuned": 147,
+   "base": 6,
+   "tuned": 107,
    "large": 194
   }
  },
@@ -25,10 +25,10 @@
    "a": "tuned",
    "b": "base",
    "n": 400,
-   "difference": 0.7325,
-   "low": 0.69,
-   "high": 0.7725,
-   "only_a": 293,
+   "difference": 0.4925,
+   "low": 0.445,
+   "high": 0.5425,
+   "only_a": 197,
    "only_b": 0,
    "reading": "tuned is better than base"
   },
@@ -37,35 +37,35 @@
    "a": "tuned",
    "b": "large",
    "n": 400,
-   "difference": -0.2075,
-   "low": -0.2575,
-   "high": -0.16,
-   "only_a": 13,
-   "only_b": 96,
-   "reading": "large is better than tuned"
-  },
-  {
-   "scope": "Arabic",
-   "a": "tuned",
-   "b": "base",
-   "n": 200,
-   "difference": 0.73,
-   "low": 0.67,
-   "high": 0.79,
-   "only_a": 146,
-   "only_b": 0,
-   "reading": "tuned is better than base"
-  },
-  {
-   "scope": "Arabic",
-   "a": "tuned",
-   "b": "large",
-   "n": 200,
-   "difference": -0.18,
-   "low": -0.245,
-   "high": -0.115,
+   "difference": -0.4275,
+   "low": -0.48,
+   "high": -0.375,
    "only_a": 9,
-   "only_b": 45,
+   "only_b": 180,
+   "reading": "large is better than tuned"
+  },
+  {
+   "scope": "Arabic",
+   "a": "tuned",
+   "b": "base",
+   "n": 200,
+   "difference": 0.48,
+   "low": 0.415,
+   "high": 0.55,
+   "only_a": 96,
+   "only_b": 0,
+   "reading": "tuned is better than base"
+  },
+  {
+   "scope": "Arabic",
+   "a": "tuned",
+   "b": "large",
+   "n": 200,
+   "difference": -0.42,
+   "low": -0.495,
+   "high": -0.335,
+   "only_a": 7,
+   "only_b": 91,
    "reading": "large is better than tuned"
   },
   {
@@ -73,10 +73,10 @@
    "a": "tuned",
    "b": "base",
    "n": 200,
-   "difference": 0.735,
-   "low": 0.675,
-   "high": 0.79,
-   "only_a": 147,
+   "difference": 0.505,
+   "low": 0.44,
+   "high": 0.57,
+   "only_a": 101,
    "only_b": 0,
    "reading": "tuned is better than base"
   },
@@ -85,11 +85,11 @@
    "a": "tuned",
    "b": "large",
    "n": 200,
-   "difference": -0.235,
-   "low": -0.295,
-   "high": -0.17,
-   "only_a": 4,
-   "only_b": 51,
+   "difference": -0.435,
+   "low": -0.505,
+   "high": -0.365,
+   "only_a": 2,
+   "only_b": 89,
    "reading": "large is better than tuned"
   }
  ]

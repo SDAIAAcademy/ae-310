@@ -1,4 +1,4 @@
-# Decision memo · Qayd tuned model
+# Decision memo · Tuned registration model
 
 To: the director of member services · From: the adaptation team · One page
 

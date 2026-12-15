@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-310/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Decide when a small model is worth adapting, then tune, distil, evaluate and serve it with numbers you can defend
 
-Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. AE-301 introduces adapters on an encoder; post-training at scale is AE-406.
+Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, fine-tune a small encoder to route requests and weigh it against a classical baseline and a prompted model, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. Post-training at scale is AE-406.
 
 **Who it is for:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 
@@ -23,7 +23,7 @@ Participants decide when adapting a model is worth it and then do it well. For a
 
 ## The case study
 
-**Al-Bayraq Chamber of Commerce.** Al-Bayraq Chamber of Commerce is a fictional regional chamber whose members send registration requests in Arabic and English: new memberships, renewals, record changes and certificates. The requests must stay on the chamber's own servers, and Qayd, its assistant on a small open-weight model, fails at field extraction and registry tool calls when it is only prompted. Participants sort the failures, freeze a prompted baseline, build a tuning set from 500 pilot traces, staff corrections and filtered teacher outputs, train low-rank adapters on 16-bit and 4-bit bases, distil a larger model's tool-call behaviour, evaluate with paired statistics by language, check for regressions, and serve two adapters on one quantised base under load. All data is synthetic and generated with a fixed seed.
+**A regional chamber of commerce.** The case organisation is a fictional regional chamber of commerce whose members send registration requests in Arabic and English: new memberships, renewals, record changes and certificates. The requests must stay on the chamber's own servers, and its registration assistant, on a small open-weight model, fails at field extraction and registry tool calls when it is only prompted. Participants sort the failures, freeze a prompted baseline, build a tuning set from 500 pilot traces, staff corrections and filtered teacher outputs, train low-rank adapters on 16-bit and 4-bit bases, distil a larger model's tool-call behaviour, evaluate with paired statistics by language, check for regressions, and serve two adapters on one quantised base under load. All data is synthetic and generated with a fixed seed.
 
 ## The course
 
@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-310/slides/day1.md
   - Name what prompting, retrieval, tuning and distillation each change in a system
   - Sort the failures of a prompted model into knowledge, format and behaviour
   - Assign each failure class to an approach, with counts
-  - [Lab 1.1: Sort the failures (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb)
+  - [Lab 1.1: Sort the failures](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb)
 - **Session 2: The baseline tuning must beat**
   - Improve a prompt with schema hints, context and examples, one change at a time
   - Report a score on 100 requests with an interval
   - Freeze a baseline: the prompt, the set and the score
-  - [Lab 1.2: Freeze the baseline (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb)
-- **Session 3: Licences and terms of open-weight models**
-  - Distinguish permission to adapt, to deploy and to distribute in a model licence
-  - Find conditions that depend on who deploys and for what
-  - Record which candidate models the chamber may adapt and deploy
-  - [Lab 1.3: Three licences (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_licences.ipynb)
+  - [Lab 1.2: Freeze the baseline](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb)
+- **Session 3: Fine-tuning an encoder for classification**
+  - Add a classification head to a pretrained encoder and fine-tune it, choosing the epoch on validation
+  - Compare a classical baseline, a prompted model and a fine-tuned encoder by macro F1 on every language variety
+  - Choose an approach by a stated rule: a quality floor, a latency budget, then cost per thousand requests
+  - [Lab 1.3: Baseline, prompted model or fine-tuned encoder](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_encoder_choice.ipynb)
 - **Session 4: Cost and placement of the options**
   - Estimate tokens and cost per request from measured requests
-  - Compare a per-token price with an owned accelerator at a given volume
+  - Spread the one-off cost of tuning over the requests one version serves, and price what the shorter request saves
   - State where the data is processed under each option
-  - [Lab 1.4: Cost of two options (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb)
+  - [Lab 1.4: Cost of two options](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb)
 
 ### Day 2: Data for tuning
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-310/slides/day2.md
   - Read a trace and say which label, if any, it carries
   - Join staff corrections to traces and reject corrections the interface refuses
   - Write tuning examples in chat format with a tool call
-  - [Lab 2.1: Traces to examples (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb)
+  - [Lab 2.1: Traces to examples](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb)
 - **Session 2: Teacher generation and verifier filtering**
   - Generate labels with a larger model under frozen instructions
   - Filter teacher outputs with schema checks and rule checks
   - Measure yield and estimate the errors a verifier lets through
-  - [Lab 2.2: Teacher and verifier (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb)
+  - [Lab 2.2: Teacher and verifier](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb)
 - **Session 3: Chat templates and tool-call formats**
   - Render a conversation with a model's own chat template
   - Find formatting faults that harm training: a turn that never ends, a foreign tool-call format, unmasked labels
   - Check rendered examples token by token before training
-  - [Lab 2.3: Three formatting faults (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_3_chat_templates.ipynb)
+  - [Lab 2.3: Three formatting faults](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_3_chat_templates.ipynb)
 - **Session 4: Deduplication, decontamination and personal data**
   - Remove near-duplicates with a stated rule and threshold
   - Report overlap with the test set, separating leaks from template collisions
   - Scan a tuning set for personal data and mask it
-  - [Lab 2.4: Clean the set (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_4_dedup_pii.ipynb)
+  - [Lab 2.4: Clean the set](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_4_dedup_pii.ipynb)
 
 ### Day 3: Train adapters and distil
 
@@ -83,24 +83,25 @@ Slides: https://sdaiaacademy.github.io/ae-310/slides/day3.md
 
 - **Session 1: Low-rank adapters**
   - Configure a low-rank adapter: rank, scaling and target modules
+  - Measure catastrophic forgetting after narrow fine-tuning, full or with an adapter, on checks the tuning set does not cover
   - Train an adapter with a short schedule and log the run
   - Read training and validation loss curves and name what they show
-  - [Lab 3.1: Train an adapter, read the curves (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_1_lora_adapter.ipynb)
+  - [Lab 3.1: Train an adapter, read the curves](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_1_lora_adapter.ipynb)
 - **Session 2: Quantised adapters and memory**
   - Estimate memory from parameter counts and precision
   - Train an adapter on a 4-bit base
   - Compare memory, time and score of a 16-bit and a 4-bit run
-  - [Lab 3.2: The same adapter on a 4-bit base (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_2_four_bit.ipynb)
+  - [Lab 3.2: The same adapter on a 4-bit base](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_2_four_bit.ipynb)
 - **Session 3: Settings that matter**
   - Explain what rank, scaling, learning rate and schedule each control
   - Read a sweep and separate a real difference from noise
   - Choose a setting on the validation set, never on the test set
-  - [Lab 3.3: Read a sweep, add a run (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_3_sweep.ipynb)
+  - [Lab 3.3: Read a sweep, add a run](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_3_sweep.ipynb)
 - **Session 4: Distilling a behaviour**
   - Distinguish distilling outputs from distilling logits
   - Distil a larger model's tool-call behaviour into a small student
   - Compare a distilled adapter with a corrections-only adapter on behaviour slices
-  - [Lab 3.4: Distil a behaviour (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_4_distil.ipynb)
+  - [Lab 3.4: Distil a behaviour](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_4_distil.ipynb)
 
 ### Day 4: Evaluate and serve
 
@@ -110,22 +111,22 @@ Slides: https://sdaiaacademy.github.io/ae-310/slides/day4.md
   - Compare a tuned model with its base and with a larger prompted model on the same requests
   - Report paired differences with a bootstrap interval, overall and by language
   - State what an interval that includes zero allows you to claim
-  - [Lab 4.1: Three systems, two languages (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_1_paired_eval.ipynb)
+  - [Lab 4.1: Three systems, two languages](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_1_paired_eval.ipynb)
 - **Session 2: Regressions and safety after tuning**
   - Measure forgetting with a general-ability check before and after tuning
   - Check refusal behaviour after tuning
   - List regressions and name a mitigation for each
-  - [Lab 4.2: What got worse (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_2_regressions.ipynb)
+  - [Lab 4.2: What got worse](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_2_regressions.ipynb)
 - **Session 3: One base, several adapters**
   - Serve one quantised base with several adapters chosen per request
   - Load-test a model server and read throughput and latency percentiles
   - Compute cost per thousand requests at a target rate
-  - [Lab 4.3: Two adapters, one base, under load (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_3_serve_adapters.ipynb)
+  - [Lab 4.3: Two adapters, one base, under load](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_3_serve_adapters.ipynb)
 - **Session 4: Cards and the decision memo**
   - Write a dataset card and a model card from measured results
   - Write a one-page decision memo that weighs quality, cost, licence terms and data placement
   - Choose a capstone task with a baseline and a test set
-  - [Lab 4.4: Cards, memo and capstone task (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_4_cards_memo.ipynb)
+  - [Lab 4.4: Cards, memo and capstone task](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D4_4_cards_memo.ipynb)
 
 ### Capstone: Capstone: an adapted small model and its defence
 
@@ -153,6 +154,7 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 - **LO4** Evaluate the adapted model against the base and a larger prompted model with paired statistics, language slices, regression and safety checks, given a held-out bilingual test set and a general-ability check (Performance) Evidence: an evaluation report with intervals and the regressions found
 - **LO5** Deploy a quantised small model with several adapters and measure throughput, latency and cost per thousand requests, given one accelerator and a target request rate (Performance) Evidence: a load-test report with the serving configuration
 - **LO6** Decide whether to ship the adapted model, weighing quality, cost, licence terms and data placement, given the evaluation and load-test results (Performance) Evidence: a one-page decision memo defended live
+- **LO7** Fine-tune a pretrained encoder with a classification head and choose between a classical baseline, a prompted model and the fine-tuned encoder by quality on every language variety, latency and cost per thousand requests, given 369 labelled requests, an encoder pretrained without labels and a latency budget (Applied) Evidence: a three-row comparison table by variety, latency and cost, and a routing decision with its rule
 
 ## Tools
 
@@ -168,6 +170,8 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 - AE-202 Deep Learning and Generative AI Fundamentals
 - AE-203 Building Applications on Language Models
+- AE-205 Deploying AI Services: Containers, Serving and Monitoring
+- AE-207 Responsible and Secure AI Engineering Practice
 - Fine-tunes a pretrained model with a training loop or a training library
 - Compares two systems on an evaluation set with a paired test
 
@@ -180,6 +184,12 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 - [Hinton, Vinyals and Dean: Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
 - [Biderman et al.: LoRA Learns Less and Forgets Less](https://arxiv.org/abs/2405.09673)
 - [Qi et al.: Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To](https://arxiv.org/abs/2310.03693)
+
+### Encoders for classification
+
+- [Devlin et al.: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805)
+- [Gururangan et al.: Don't Stop Pretraining: Adapt Language Models to Domains and Tasks](https://arxiv.org/abs/2004.10964)
+- [Kirkpatrick et al.: Overcoming Catastrophic Forgetting in Neural Networks](https://arxiv.org/abs/1612.00796)
 
 ### Libraries and servers
 
@@ -224,4 +234,4 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 SDAIA Academy · AI Engineering Track · Model Adaptation: Fine-Tuning, Distillation and Small Models
 
-Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit 0e55256
+Course version 2027.2.0 · engine 1.0.6 · built 2026-12-15 · commit 74a533e

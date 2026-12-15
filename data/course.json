@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.6",
   "build": {
-    "at": "2026-12-14T17:16:07Z",
-    "version": "2027.1.0",
-    "commit": "0e55256"
+    "at": "2026-12-15T16:41:37Z",
+    "version": "2027.2.0",
+    "commit": "74a533e"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ae-310",
     "code": "AE-310",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Model Adaptation: Fine-Tuning, Distillation and Small Models",
     "tagline": "Decide when a small model is worth adapting, then tune, distil, evaluate and serve it with numbers you can defend",
-    "description": "Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. AE-301 introduces adapters on an encoder; post-training at scale is AE-406.",
+    "description": "Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, fine-tune a small encoder to route requests and weigh it against a classical baseline and a prompted model, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. Post-training at scale is AE-406.",
     "track": "ai-engineering",
     "track_name": "AI Engineering Track",
     "level": 300,
@@ -30,6 +30,8 @@
     "prerequisites": [
       "AE-202 Deep Learning and Generative AI Fundamentals",
       "AE-203 Building Applications on Language Models",
+      "AE-205 Deploying AI Services: Containers, Serving and Monitoring",
+      "AE-207 Responsible and Secure AI Engineering Practice",
       "Fine-tunes a pretrained model with a training loop or a training library",
       "Compares two systems on an evaluation set with a paired test"
     ],
@@ -84,11 +86,17 @@
         "text": "Decide whether to ship the adapted model, weighing quality, cost, licence terms and data placement, given the evaluation and load-test results",
         "level": "Performance",
         "evidence": "a one-page decision memo defended live"
+      },
+      {
+        "id": "LO7",
+        "text": "Fine-tune a pretrained encoder with a classification head and choose between a classical baseline, a prompted model and the fine-tuned encoder by quality on every language variety, latency and cost per thousand requests, given 369 labelled requests, an encoder pretrained without labels and a latency budget",
+        "level": "Applied",
+        "evidence": "a three-row comparison table by variety, latency and cost, and a routing decision with its rule"
       }
     ],
     "case_study": {
-      "name": "Al-Bayraq Chamber of Commerce",
-      "summary": "Al-Bayraq Chamber of Commerce is a fictional regional chamber whose members send registration requests in Arabic and English: new memberships, renewals, record changes and certificates. The requests must stay on the chamber's own servers, and Qayd, its assistant on a small open-weight model, fails at field extraction and registry tool calls when it is only prompted. Participants sort the failures, freeze a prompted baseline, build a tuning set from 500 pilot traces, staff corrections and filtered teacher outputs, train low-rank adapters on 16-bit and 4-bit bases, distil a larger model's tool-call behaviour, evaluate with paired statistics by language, check for regressions, and serve two adapters on one quantised base under load. All data is synthetic and generated with a fixed seed."
+      "name": "A regional chamber of commerce",
+      "summary": "The case organisation is a fictional regional chamber of commerce whose members send registration requests in Arabic and English: new memberships, renewals, record changes and certificates. The requests must stay on the chamber's own servers, and its registration assistant, on a small open-weight model, fails at field extraction and registry tool calls when it is only prompted. Participants sort the failures, freeze a prompted baseline, build a tuning set from 500 pilot traces, staff corrections and filtered teacher outputs, train low-rank adapters on 16-bit and 4-bit bases, distil a larger model's tool-call behaviour, evaluate with paired statistics by language, check for regressions, and serve two adapters on one quantised base under load. All data is synthetic and generated with a fixed seed."
     },
     "days": [
       {
@@ -98,7 +106,7 @@
         "number": 1,
         "label": "Day 1",
         "title": "Decide whether to adapt",
-        "subtitle": "Sort the failures, freeze the baseline, read the licences and count the cost before any training",
+        "subtitle": "Sort the failures, freeze the baseline, choose how to route requests and count the cost before any training",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day1.html",
         "md": "../slides/day1.md",
@@ -193,52 +201,56 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Licences and terms of open-weight models",
-            "summary": "Open weights are not one licence: what you may adapt, deploy and distribute depends on the text",
+            "title": "Fine-tuning an encoder for classification",
+            "summary": "A small encoder that read the archive without labels, a head on top, and one table that weighs it against a classical baseline and a prompted model",
             "outcomes": [
-              "Distinguish permission to adapt, to deploy and to distribute in a model licence",
-              "Find conditions that depend on who deploys and for what",
-              "Record which candidate models the chamber may adapt and deploy"
+              "Add a classification head to a pretrained encoder and fine-tune it, choosing the epoch on validation",
+              "Compare a classical baseline, a prompted model and a fine-tuned encoder by macro F1 on every language variety",
+              "Choose an approach by a stated rule: a quality floor, a latency budget, then cost per thousand requests"
             ],
             "lo": [
-              "LO6"
+              "LO7"
             ],
             "minutes": 50,
             "lab": {
               "id": "1.3",
-              "title": "Three licences",
-              "summary": "Read the licence sheets of three small models, check the chamber's facts against each condition, and record which models may be adapted and deployed, with the clause that decides.",
+              "title": "Baseline, prompted model or fine-tuned encoder",
+              "summary": "Route 294 test requests to five desks three ways: score a supplied classical baseline and a prompted small model, fine-tune the course encoder with a classification head, measure latency and cost per thousand requests, and choose by the chamber's rule.",
               "minutes": 25,
-              "href": "../labs/D1_3_licences.ipynb",
+              "href": "../labs/D1_3_encoder_choice.ipynb",
               "steps": [
                 {
-                  "text": "Read three licence sheets",
-                  "minutes": 6
+                  "text": "Two ways to route, scored on the test set",
+                  "minutes": 4
                 },
                 {
-                  "text": "Record adapt, deploy and distribute for each",
+                  "text": "A classification head and a training loop",
                   "minutes": 8
                 },
                 {
-                  "text": "Check the chamber's facts against each condition",
-                  "minutes": 6
+                  "text": "Quality by variety and by phrasing",
+                  "minutes": 4
                 },
                 {
-                  "text": "Write the licence line of the memo",
+                  "text": "Latency and cost per thousand requests",
                   "minutes": 5
+                },
+                {
+                  "text": "Choose, and write the decision",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Fill a sheet for a fourth model of your choice from its licence text on the Hub"
+              "stretch": "Train the encoder and the baseline on 50 labels and on 150: where does the baseline stop being worse?"
             }
           },
           {
             "n": 4,
             "label": "Session 4",
             "title": "Cost and placement of the options",
-            "summary": "What each option costs per thousand requests, and where the data is processed",
+            "summary": "What tuning adds and saves per thousand requests, beside the two options and where each processes the data",
             "outcomes": [
               "Estimate tokens and cost per request from measured requests",
-              "Compare a per-token price with an owned accelerator at a given volume",
+              "Spread the one-off cost of tuning over the requests one version serves, and price what the shorter request saves",
               "State where the data is processed under each option"
             ],
             "lo": [
@@ -248,7 +260,7 @@
             "lab": {
               "id": "1.4",
               "title": "Cost of two options",
-              "summary": "Estimate tuning, serving and per-request cost for a large hosted model and for a tuned small model on the chamber's own accelerator, and find the volume at which they break even.",
+              "summary": "Measure what a tuned model no longer sends with each request, price that saving, spread the one-off cost of tuning over the requests one version serves, and set both beside the two options and where each processes a request.",
               "minutes": 25,
               "href": "../labs/D1_4_cost_placement.ipynb",
               "steps": [
@@ -257,19 +269,19 @@
                   "minutes": 5
                 },
                 {
-                  "text": "Cost per thousand requests on a hosted model",
-                  "minutes": 5
+                  "text": "What the shorter request saves where tokens are paid",
+                  "minutes": 6
                 },
                 {
-                  "text": "Cost per thousand on an owned accelerator",
+                  "text": "Spread the one-off cost of tuning over the requests it serves",
                   "minutes": 7
                 },
                 {
-                  "text": "Break-even volume and placement",
-                  "minutes": 8
+                  "text": "Placement against cost",
+                  "minutes": 7
                 }
               ],
-              "stretch": "Add the one-off cost of tuning and find the month in which it is paid back"
+              "stretch": "How often can the chamber afford to retrain? Tuning per thousand requests for a new version every 1, 3, 6 and 12 months"
             }
           }
         ]
@@ -489,6 +501,7 @@
             "summary": "A library adapter on a decoder: what trains, what stays frozen and what the curves say",
             "outcomes": [
               "Configure a low-rank adapter: rank, scaling and target modules",
+              "Measure catastrophic forgetting after narrow fine-tuning, full or with an adapter, on checks the tuning set does not cover",
               "Train an adapter with a short schedule and log the run",
               "Read training and validation loss curves and name what they show"
             ],
@@ -954,6 +967,23 @@
           {
             "title": "Qi et al.: Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To",
             "url": "https://arxiv.org/abs/2310.03693"
+          }
+        ]
+      },
+      {
+        "group": "Encoders for classification",
+        "items": [
+          {
+            "title": "Devlin et al.: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+            "url": "https://arxiv.org/abs/1810.04805"
+          },
+          {
+            "title": "Gururangan et al.: Don't Stop Pretraining: Adapt Language Models to Domains and Tasks",
+            "url": "https://arxiv.org/abs/2004.10964"
+          },
+          {
+            "title": "Kirkpatrick et al.: Overcoming Catastrophic Forgetting in Neural Networks",
+            "url": "https://arxiv.org/abs/1612.00796"
           }
         ]
       },

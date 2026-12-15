@@ -14,7 +14,7 @@ from pathlib import Path
 from locust import HttpUser, constant, task
 
 ROWS = [json.loads(line) for line in (Path(__file__).parent / "data" / "requests_val.jsonl").read_text(encoding="utf-8").splitlines()]
-MODELS = os.environ.get("LOAD_MODELS", "qayd-registry,qayd-replay").split(",")
+MODELS = os.environ.get("LOAD_MODELS", "registry,replay").split(",")
 
 
 class Member(HttpUser):

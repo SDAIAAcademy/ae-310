@@ -1,0 +1,5266 @@
+{
+ "f52fcf7bf7f81ba0": {
+  "id": "K-0001",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "6380cee2d400e687": {
+  "id": "K-0002",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "379f5c946113f33d": {
+  "id": "KV-0001",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "d5de67db630b74f4": {
+  "id": "K-0004",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "0dc41be11b7a7ee3": {
+  "id": "KT-0031",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "847299d33747bf59": {
+  "id": "K-0006",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "0f75788f78c44b0a": {
+  "id": "K-0007",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "9d3d43f597bf7fc8": {
+  "id": "K-0008",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "2a9b0c6c713cdf23": {
+  "id": "K-0009",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "38c40cde40007b34": {
+  "id": "K-0010",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "604f20b3a10c0aef": {
+  "id": "K-0011",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "23b03ace878011f8": {
+  "id": "K-0012",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "37a5f01c12e09d66": {
+  "id": "K-0013",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "6e4cbf29dbc3977f": {
+  "id": "K-0014",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "91e6079fb5919400": {
+  "id": "K-0015",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "9384fb5766304f8b": {
+  "id": "KV-0006",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "741a562647753ae1": {
+  "id": "K-0017",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "cbbc12af60876c6a": {
+  "id": "KT-0115",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "3910d294a3473502": {
+  "id": "K-0019",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "5249e4771e39f658": {
+  "id": "K-0020",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b3b684ac427340d4": {
+  "id": "K-0021",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "40e0f87227a662ac": {
+  "id": "K-0022",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "6fcb864deb1b1b02": {
+  "id": "K-0023",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "b93c7b4133bf07b4": {
+  "id": "K-0024",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f3788595797b0ec3": {
+  "id": "K-0025",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "bf22b1c1626170af": {
+  "id": "K-0026",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "3b0d5962baf120a5": {
+  "id": "K-0027",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "c00348e0e66bc47d": {
+  "id": "K-0028",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "90ad9d02b947eb70": {
+  "id": "K-0029",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "dcef96dcb3d8c277": {
+  "id": "K-0030",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d9f22cc2b463e4de": {
+  "id": "K-0031",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "c21924807be4341e": {
+  "id": "K-0032",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "08053ca83eb5a80e": {
+  "id": "K-0033",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3dcf8f345d6d42ac": {
+  "id": "K-0034",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "83e18899c201078d": {
+  "id": "KV-0023",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "b13793e183e26bb7": {
+  "id": "K-0036",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "7d3a8a54272d6362": {
+  "id": "K-0037",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "551824d29cee838e": {
+  "id": "K-0038",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "313952a2dd529c65": {
+  "id": "K-0039",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "91f97ad703b9f8f5": {
+  "id": "K-0040",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "361c933a04092cee": {
+  "id": "K-0041",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "fb733618f0252db5": {
+  "id": "K-0042",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "acd2a1ff144512a3": {
+  "id": "K-0043",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "67e9eee5c439d995": {
+  "id": "K-0044",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "071698187441244d": {
+  "id": "K-0045",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "9037a2cbdd880819": {
+  "id": "K-0046",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7e4cc08398843c45": {
+  "id": "K-0047",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "7a2a49c2cdf0b98d": {
+  "id": "K-0048",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "4df3f2e466bd21a6": {
+  "id": "K-0049",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "126e0f307bd85816": {
+  "id": "K-0050",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "cba00e7f1f0a25d2": {
+  "id": "K-0051",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3e56abc173755311": {
+  "id": "K-0052",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "14d47e2f357a2c8e": {
+  "id": "K-0053",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "ecd89e164739ce39": {
+  "id": "K-0054",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "cc5c137ea0b28acf": {
+  "id": "K-0055",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "569e708b27bffe1d": {
+  "id": "K-0056",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "51f62e4fdb9f22eb": {
+  "id": "K-0057",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e7270fd3cee51c31": {
+  "id": "K-0058",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e2e930f26fac48ea": {
+  "id": "K-0059",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c1d6e3a7f949c02a": {
+  "id": "K-0060",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "9cfff548734c0cdb": {
+  "id": "K-0061",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "a1bdc042ceb01a98": {
+  "id": "KV-0057",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "85d2782a12b20790": {
+  "id": "K-0063",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "0d625330bfc7ee1c": {
+  "id": "K-0064",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "de79f6a29e4edada": {
+  "id": "K-0065",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "32791c0e971ca41e": {
+  "id": "K-0066",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "488f85d1622d51ec": {
+  "id": "K-0067",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "6387138e9d125be2": {
+  "id": "K-0068",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "eb3384b6a1ec50d5": {
+  "id": "K-0069",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "80147f5702d90754": {
+  "id": "K-0070",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "0008ca12c8d2b85f": {
+  "id": "K-0071",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "a1cbc2de656bd044": {
+  "id": "K-0072",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "47b7ff69e7da09fd": {
+  "id": "K-0073",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "943ce32c533448e6": {
+  "id": "K-0074",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "1f5a87fe5026206e": {
+  "id": "K-0075",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "5a769349bcc30cec": {
+  "id": "K-0076",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "ac3fcfeb2d5dfff3": {
+  "id": "K-0077",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "549979217b816bef": {
+  "id": "K-0078",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "d705a5cfee4c2d7c": {
+  "id": "K-0079",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "b637ce83926473c4": {
+  "id": "K-0080",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "2455c202bf17c188": {
+  "id": "K-0081",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "df4a172a482846ae": {
+  "id": "K-0082",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "aa527c21359aad62": {
+  "id": "K-0083",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "fb1a27e33c406687": {
+  "id": "K-0084",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "ab4c6549da1cb4fb": {
+  "id": "K-0085",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "f69d7cd6c0f0363e": {
+  "id": "K-0086",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "433725cc66b0db67": {
+  "id": "K-0087",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "a9b27a69058926d0": {
+  "id": "K-0088",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "3663f53bb2f47122": {
+  "id": "K-0089",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "8b03e1518fb55ca9": {
+  "id": "K-0090",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "b5c1d15c48d42746": {
+  "id": "K-0091",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "4237494afe56c816": {
+  "id": "K-0092",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "9c5ea5aeb2b1cb1f": {
+  "id": "K-0093",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "db6f354600fdc4fc": {
+  "id": "K-0094",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a961c90e30696a27": {
+  "id": "K-0095",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "8407af41028af368": {
+  "id": "K-0096",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "b6dbaa3f83f77354": {
+  "id": "K-0097",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7c51aec5e1e26e58": {
+  "id": "K-0098",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "43851c5edb3184ba": {
+  "id": "K-0099",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "84de6e7e6bb31a6e": {
+  "id": "K-0100",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "6ee9d0987836f48a": {
+  "id": "K-0101",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "355ec366110f7c71": {
+  "id": "K-0102",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "8fd7329c38e857cc": {
+  "id": "K-0103",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "c102ae16e0e317a1": {
+  "id": "K-0104",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "ace67765cb086ed2": {
+  "id": "K-0105",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "2eac674cc420e00b": {
+  "id": "K-0106",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "98d6185d7e87bc83": {
+  "id": "K-0107",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "2d0af781102a758e": {
+  "id": "K-0108",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "dc868fccc34a39d8": {
+  "id": "K-0109",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "fb93b24d0a162042": {
+  "id": "K-0110",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "fed579776b66460b": {
+  "id": "K-0111",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "38c9290192411bb3": {
+  "id": "K-0112",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "fbcbea8d9dc5811a": {
+  "id": "K-0113",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "1300a970507a0875": {
+  "id": "K-0114",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "79f3871b2e550fcd": {
+  "id": "K-0115",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "3255777bf837523a": {
+  "id": "K-0116",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "06938707c9f7099b": {
+  "id": "K-0117",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "f4d7fe8c2fb344f1": {
+  "id": "K-0118",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "d964e2d65470d11d": {
+  "id": "K-0119",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "9b796b78e161208e": {
+  "id": "K-0120",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "42fb938ff865fa7c": {
+  "id": "K-0121",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "b2b3fe033c8ddcab": {
+  "id": "K-0122",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e888d63aaf90525a": {
+  "id": "K-0123",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "d8626e609290f952": {
+  "id": "K-0124",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b50215ea10186d34": {
+  "id": "K-0125",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f52e58a687556fdb": {
+  "id": "K-0126",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "9400b69e0cbbd323": {
+  "id": "K-0127",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "07aa0941fc275f76": {
+  "id": "K-0128",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "a499a4344844b57e": {
+  "id": "K-0129",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "4218ff16bdd9047c": {
+  "id": "K-0130",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "be02d1c0b9f95e81": {
+  "id": "K-0131",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "226ca5ccf5e483aa": {
+  "id": "K-0132",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "e8c828fff8a63268": {
+  "id": "K-0133",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "57e56564e6f7f9b8": {
+  "id": "KT-0022",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "e727d0c0ba95de93": {
+  "id": "K-0135",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "9efc119966570fbc": {
+  "id": "K-0136",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "19931951b13a0d60": {
+  "id": "K-0137",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "1d4e4b7c5116cf8d": {
+  "id": "K-0138",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "0c9509d48760706c": {
+  "id": "K-0139",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "252c5920c8d8052b": {
+  "id": "K-0140",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "157a6248c5108757": {
+  "id": "K-0141",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "914e8f7862b88b4d": {
+  "id": "K-0142",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "5c10fa2004a24021": {
+  "id": "K-0143",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3c14088a8a5de5d5": {
+  "id": "K-0144",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "25a3407e57f823f1": {
+  "id": "K-0145",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "ede85a873f3f12b0": {
+  "id": "K-0146",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e65a4d15c68da199": {
+  "id": "K-0147",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "1c0bb26461a49a3b": {
+  "id": "K-0148",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "985727f857303ee3": {
+  "id": "K-0149",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "9c827e51f5d66316": {
+  "id": "K-0150",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c2ceaa8b32948194": {
+  "id": "K-0151",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c84ffff49ce29b4d": {
+  "id": "K-0152",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "99070a3a202e5d12": {
+  "id": "K-0153",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "6729bb18afbea340": {
+  "id": "K-0154",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "e84ddb0aee5b2304": {
+  "id": "K-0155",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "ea746d34398626c0": {
+  "id": "K-0156",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "5741e5c621e4faa7": {
+  "id": "K-0157",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "ba1bab6f1deae1b9": {
+  "id": "K-0158",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "8b65938bb6f0bdec": {
+  "id": "K-0159",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "7ed2c95676936d9d": {
+  "id": "K-0160",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "3a3b2f576531f67b": {
+  "id": "K-0161",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "18fcd2fa9541601d": {
+  "id": "K-0162",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "ce81b24bc7732ef5": {
+  "id": "K-0163",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "5f126e50d9edc31e": {
+  "id": "K-0164",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "1f9ee1c55be9e203": {
+  "id": "K-0165",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "fd948724233b2b3c": {
+  "id": "K-0166",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f8c36ec3cbd3fa26": {
+  "id": "K-0167",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3c8f3ae86ffc6434": {
+  "id": "K-0168",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "dcd65a5382a350ae": {
+  "id": "K-0169",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "c0132a45f1cf6098": {
+  "id": "K-0170",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "f0b7e9367a3e0df6": {
+  "id": "K-0171",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "fc5c1bc15937a854": {
+  "id": "K-0172",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a6dce00ae846ae28": {
+  "id": "K-0173",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "d63a6b2d7a76b9c6": {
+  "id": "K-0174",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c06a1fe2dae00db4": {
+  "id": "K-0175",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "79405de62735ec09": {
+  "id": "K-0176",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "50dd821cfd65e208": {
+  "id": "K-0177",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "2e4b205081c3dfce": {
+  "id": "K-0178",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "b7fd8589dab7d41e": {
+  "id": "K-0179",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "4a967a4141fef519": {
+  "id": "K-0180",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b028ed58d7b42365": {
+  "id": "K-0181",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "2c9ceacb6fe9b28b": {
+  "id": "K-0182",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "d831250d0e2fe70f": {
+  "id": "K-0183",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a90985d9679e1f02": {
+  "id": "K-0184",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "e74f6710b6050c02": {
+  "id": "K-0185",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "2e386788ecf70823": {
+  "id": "K-0186",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b9388f97f73042fa": {
+  "id": "K-0187",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "e15e660e3ecf97d2": {
+  "id": "K-0188",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "5fba320fa49c847c": {
+  "id": "K-0189",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "bdf3fef380a85c23": {
+  "id": "K-0190",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "761ee5796decefa8": {
+  "id": "K-0191",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "4684edc81cfa1510": {
+  "id": "K-0192",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "1fa37ae6f3bc21ba": {
+  "id": "K-0193",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "8dfcb282f7cfd44f": {
+  "id": "K-0194",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "ff82e3cb39cf5ab5": {
+  "id": "K-0195",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "e481bce9341fb319": {
+  "id": "K-0196",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a8c700365f5a931a": {
+  "id": "K-0197",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "96c6553f0bb8139b": {
+  "id": "K-0198",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c618bf050d2748ba": {
+  "id": "K-0199",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "f93f9db3da019175": {
+  "id": "K-0200",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "440138c8158ea8ee": {
+  "id": "K-0201",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "468051983d3692cc": {
+  "id": "K-0202",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "8fe2305aba623be5": {
+  "id": "K-0203",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "dfcc08ff458dc788": {
+  "id": "K-0204",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "30875284743fb2db": {
+  "id": "K-0205",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "548230e32968ee7b": {
+  "id": "K-0206",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "8be0b7622930405d": {
+  "id": "K-0207",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "1f6ee849dc9040a0": {
+  "id": "K-0208",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "dbc723a9bce5d306": {
+  "id": "K-0209",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "4fe748927d56f0a8": {
+  "id": "K-0210",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a38975388755b7a8": {
+  "id": "K-0211",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "e3a3329837659c0a": {
+  "id": "K-0212",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "51cf8f71741a4bfb": {
+  "id": "K-0213",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "d90de33862692030": {
+  "id": "K-0214",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a635ec7050ee8993": {
+  "id": "K-0215",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e473d168c1ed4e4f": {
+  "id": "K-0216",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "3c92fd8f91a2d7e2": {
+  "id": "K-0217",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a22d2e16f95c1052": {
+  "id": "K-0218",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "5bdd9ea0d89cdb9e": {
+  "id": "K-0219",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "72f0288edaa61b64": {
+  "id": "K-0220",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "bcca403ebd78d0aa": {
+  "id": "KT-0170",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "3d95f39e02cd9f59": {
+  "id": "K-0222",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "bf5f8cf799ecbcc3": {
+  "id": "K-0223",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "d5410081a3b338d8": {
+  "id": "K-0224",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "163d1617bd54b5d5": {
+  "id": "K-0225",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "a6e9aa4a852161c9": {
+  "id": "K-0226",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d21b886e9c8c112b": {
+  "id": "K-0227",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "11ce1a9817d8a956": {
+  "id": "K-0228",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a3bbcc5af8b83b8a": {
+  "id": "K-0229",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "8c4ed84914b48d13": {
+  "id": "K-0230",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "9daa5530f245de51": {
+  "id": "KT-0250",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "69708a6096b2a06b": {
+  "id": "K-0232",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "a0f7af0ecbbf9949": {
+  "id": "K-0233",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "c628b43ff02550e0": {
+  "id": "K-0234",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "11aa59d67e2a4f35": {
+  "id": "K-0235",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f3bee811b60be938": {
+  "id": "K-0236",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "790a502ea72aa190": {
+  "id": "K-0237",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a9db546e40e72ff5": {
+  "id": "K-0238",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "4b30702bc9bbb585": {
+  "id": "K-0239",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "3a9d9245b46ad1ff": {
+  "id": "K-0240",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "3077586fb848cb69": {
+  "id": "K-0241",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "4fc3a6c2563f7f41": {
+  "id": "K-0242",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "e8f4dcedd0181122": {
+  "id": "K-0243",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "952ee885b034d8ef": {
+  "id": "K-0244",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "84a4feaf063aea3a": {
+  "id": "K-0245",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "0388e71d45af4186": {
+  "id": "K-0246",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b051cfaf3c17a277": {
+  "id": "K-0247",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "6d6e7e75cf272f51": {
+  "id": "K-0248",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "2942caf241610399": {
+  "id": "K-0249",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "d073248596988e79": {
+  "id": "K-0250",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "1e07a896cd8b490d": {
+  "id": "K-0251",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "b60a88e237814819": {
+  "id": "K-0252",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "fd9d3b0faf17997e": {
+  "id": "K-0253",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "cb2ff35a533ca017": {
+  "id": "K-0254",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "959ae70756ebda33": {
+  "id": "K-0255",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "704ec5add1d9cb8f": {
+  "id": "K-0256",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "ff213e46a9bea137": {
+  "id": "K-0257",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "0063f58f9c4eee75": {
+  "id": "K-0258",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "adf5cd79baeb217a": {
+  "id": "K-0259",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "39dead32230aa4d4": {
+  "id": "K-0260",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "cee6cc9c497b445c": {
+  "id": "K-0261",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "361b5a62ffd09442": {
+  "id": "K-0262",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "4a0236be45208b05": {
+  "id": "K-0263",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "ec67ac95ac6bfe69": {
+  "id": "K-0264",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a4776568177fdcd2": {
+  "id": "K-0265",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "8c581cb88814c4e4": {
+  "id": "K-0266",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "f9ba5b0d21ce54d9": {
+  "id": "K-0267",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "e15a1ffbfabda6df": {
+  "id": "K-0268",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "cf3b364523f0a896": {
+  "id": "K-0269",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "d281ac8d129815eb": {
+  "id": "K-0270",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "731ae3dd18c8e800": {
+  "id": "K-0271",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "33f2f417402dfa1f": {
+  "id": "K-0272",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "b7c162cbafa0afcd": {
+  "id": "K-0273",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "2c82bc43776a5da3": {
+  "id": "K-0274",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "179a2a0031074e5b": {
+  "id": "K-0275",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3ab9a3f519f976bf": {
+  "id": "K-0276",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "56a67e0c6ed97aa0": {
+  "id": "K-0277",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "bf6e0e5fef6b654c": {
+  "id": "K-0278",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "2dc868a683531479": {
+  "id": "K-0279",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "217728ea80574631": {
+  "id": "K-0280",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "ab506f3458c659fc": {
+  "id": "K-0281",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "3d1b4fccc8920e5a": {
+  "id": "K-0282",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "9743623c209e85bf": {
+  "id": "K-0283",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "d021014a32f1a1de": {
+  "id": "K-0284",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "977b0b9f7405d433": {
+  "id": "K-0285",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "fb628587fb77203b": {
+  "id": "K-0286",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a9392fb2df61fa7e": {
+  "id": "K-0287",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e55e2012124caa5e": {
+  "id": "K-0288",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7933d2e4144cc2bc": {
+  "id": "K-0289",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "460eb98d8f15c2cb": {
+  "id": "K-0290",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "a44a45820c2a68c3": {
+  "id": "K-0291",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "ce62c5965ab86285": {
+  "id": "K-0292",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3fc466428a3c7b8e": {
+  "id": "K-0293",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "5e2c14b9159d5c6f": {
+  "id": "K-0294",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "2050b4517d6da6b8": {
+  "id": "K-0295",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "33664f9c874387e4": {
+  "id": "K-0296",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f2021f242cf99909": {
+  "id": "K-0297",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "dd8899da236f47e3": {
+  "id": "K-0298",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "ee6ab27684d7d90d": {
+  "id": "K-0299",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "0f1d1eef36e0bd10": {
+  "id": "K-0300",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "90eb27ca6bd74a66": {
+  "id": "K-0301",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "b0feffed610fbf56": {
+  "id": "K-0302",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "a07800c3d8201fe7": {
+  "id": "K-0303",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "efb49d25d5d74e2c": {
+  "id": "K-0304",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "88820895aaf6e266": {
+  "id": "K-0305",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "cc13f1acc4e888eb": {
+  "id": "K-0306",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "06c609a9530aea61": {
+  "id": "K-0307",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "17859878d4d3904d": {
+  "id": "K-0308",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "dd8175953f28a97b": {
+  "id": "K-0309",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "05e50b4c5050624e": {
+  "id": "K-0310",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "7054f5e9b141e313": {
+  "id": "K-0311",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "bb19e53d0c410c19": {
+  "id": "K-0312",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "82e46cd2496c043f": {
+  "id": "K-0313",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "5c3cdb53c2497f91": {
+  "id": "K-0314",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "10b7ebe5dd0638d0": {
+  "id": "K-0315",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "39dcc78951e198fe": {
+  "id": "K-0316",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7a097fdb977b073a": {
+  "id": "K-0317",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "436aab2597afd73e": {
+  "id": "K-0318",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "18cd7a137d768895": {
+  "id": "K-0319",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "31eafdda8d357d90": {
+  "id": "K-0320",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "470bbb782509d6dd": {
+  "id": "K-0321",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3339698c14211a1d": {
+  "id": "K-0322",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "0acf256395dfcd3b": {
+  "id": "K-0323",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "2bc1a05f2c0999f7": {
+  "id": "K-0324",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "62454514a93c3ff1": {
+  "id": "K-0325",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "88cb057047e08a84": {
+  "id": "K-0326",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e80294b689f1eb59": {
+  "id": "K-0327",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "ca0c864de8a31cf6": {
+  "id": "K-0328",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "4762b65dec44d777": {
+  "id": "K-0329",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "fadb974e192ca165": {
+  "id": "K-0330",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "526210a4f2aa4dad": {
+  "id": "K-0331",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "97b06125f27eacec": {
+  "id": "K-0332",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a77d7c652e99a752": {
+  "id": "K-0333",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "2e96151bd036fb10": {
+  "id": "K-0334",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "8b9a3ca2781bf55a": {
+  "id": "K-0335",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "24f0be7f0f734ab2": {
+  "id": "K-0336",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "48cc8134ce74743d": {
+  "id": "K-0337",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "502ecbb5fddfe74a": {
+  "id": "K-0338",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "34e99fd6c730afee": {
+  "id": "K-0339",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "f80142575b837301": {
+  "id": "K-0340",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "7923927593a47059": {
+  "id": "K-0341",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "50728c740235af13": {
+  "id": "K-0342",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "9f195b8e627621d9": {
+  "id": "K-0343",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "107f5b25245dc450": {
+  "id": "K-0344",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "689fa6e105259a7a": {
+  "id": "K-0345",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "4b5d8c6f97a42614": {
+  "id": "K-0346",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "dbd410e4cae48df5": {
+  "id": "K-0347",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "5319bb4dcc4bbe01": {
+  "id": "K-0348",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "99c6fac4759e8efb": {
+  "id": "K-0349",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "3d189903976bda6c": {
+  "id": "K-0350",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7615234d231785ce": {
+  "id": "K-0351",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "0dd9a941ab87f682": {
+  "id": "K-0352",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "5f65f8559036c27b": {
+  "id": "K-0353",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "2d7c501d0acbfacb": {
+  "id": "K-0354",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "097d3afb4cb22a76": {
+  "id": "K-0355",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "bb171a68f0e641e8": {
+  "id": "K-0356",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "008aa60e970341ac": {
+  "id": "K-0357",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "45f23872c6ca6f06": {
+  "id": "K-0358",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "7b711e649cd8722e": {
+  "id": "K-0359",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b4da4e6bb10cc67a": {
+  "id": "K-0360",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "0d8c0f821849eae8": {
+  "id": "K-0361",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "b4a6fc5f3cd62ed3": {
+  "id": "K-0362",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "f4bbaf6579f256d7": {
+  "id": "K-0363",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "cc3180721ec83e16": {
+  "id": "K-0364",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "9e8c105163d38800": {
+  "id": "K-0365",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "86974d0c45e72e18": {
+  "id": "K-0366",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a9cc7c95d08c9882": {
+  "id": "K-0367",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "4bdec10dfd4a6a86": {
+  "id": "K-0368",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "aa0bab22efeb4e2b": {
+  "id": "K-0369",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "79dfe2b23ca7ab8c": {
+  "id": "KV-0002",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "e8f70b42fd7a4b6b": {
+  "id": "KV-0003",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "0b7d01c90bd3348b": {
+  "id": "KV-0004",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "87a31ba3d690f904": {
+  "id": "KV-0005",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "d5785e131d4b0ac4": {
+  "id": "KV-0007",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "abff0575a3bcb44b": {
+  "id": "KV-0008",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "175f1cc484a9ed52": {
+  "id": "KV-0009",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "f5b8d512e946dc0b": {
+  "id": "KV-0010",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "6963459d1a751b10": {
+  "id": "KV-0011",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "a097c42b898abb0c": {
+  "id": "KV-0012",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "9d9c5f66056c32d2": {
+  "id": "KV-0013",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "ed5703d98dc6b520": {
+  "id": "KV-0014",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "9ff39c6a2bd26317": {
+  "id": "KV-0015",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "b4a6a66540819bec": {
+  "id": "KV-0016",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "95c6035d288a95f0": {
+  "id": "KV-0017",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "8c33d7ef0610de1e": {
+  "id": "KV-0018",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "35532e7b5ae1e644": {
+  "id": "KV-0019",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f7cddcd3ab74ac81": {
+  "id": "KV-0020",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "4b73cbf7a1ec09f0": {
+  "id": "KV-0021",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "3ca2c0f205e0a3e4": {
+  "id": "KV-0022",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "428cea9520c57ec5": {
+  "id": "KV-0024",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "32b42e5dcdcfe1f4": {
+  "id": "KV-0025",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "e8b6a0bc9f494a89": {
+  "id": "KV-0026",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "00795134cb04b49d": {
+  "id": "KV-0027",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "ba1e55a5fa76ad79": {
+  "id": "KV-0028",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "1d59d9032b54daf0": {
+  "id": "KV-0029",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "928c065d7aa72665": {
+  "id": "KV-0030",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "3c09a18fdb10e9f6": {
+  "id": "KV-0031",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "997fdc1fc1d5ea37": {
+  "id": "KV-0032",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "10c95eff219ba845": {
+  "id": "KV-0033",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "be484894d504195a": {
+  "id": "KV-0034",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "0ad34aa05eed041d": {
+  "id": "KV-0035",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "290d61c073700f97": {
+  "id": "KV-0036",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "4704a71ff9b41747": {
+  "id": "KV-0037",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "bd849db98366a2de": {
+  "id": "KV-0038",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d25e246be0b954d4": {
+  "id": "KV-0039",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "9cac1e6b4f3b7f7d": {
+  "id": "KV-0040",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "6e62f34be9535e79": {
+  "id": "KV-0041",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "6b4a3c2ee22205e6": {
+  "id": "KV-0042",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e6f5caab41781d36": {
+  "id": "KV-0043",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "2409cf8edb2a94b0": {
+  "id": "KV-0044",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "b00055cede3e6e6e": {
+  "id": "KV-0045",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "fa639e319133bc36": {
+  "id": "KV-0046",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "0cd7d84577626f31": {
+  "id": "KV-0047",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "987e10ff3d4db648": {
+  "id": "KV-0048",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "08adf3f8490f2256": {
+  "id": "KV-0049",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "ccb08343cdeab1f7": {
+  "id": "KV-0050",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "eac3f9fc8cb717cb": {
+  "id": "KV-0051",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "703fc019f5f7b600": {
+  "id": "KV-0052",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "2dd18abcbf27acd9": {
+  "id": "KV-0053",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b736f7e0360786a3": {
+  "id": "KV-0054",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e51f87bc84d05cd0": {
+  "id": "KV-0055",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "f95ee2dcd36d9b3a": {
+  "id": "KV-0056",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "eaae542b136451bd": {
+  "id": "KV-0058",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "607a5cd574f242d5": {
+  "id": "KV-0059",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "097d2446317a59fa": {
+  "id": "KV-0060",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "be34b6fc9820b8b4": {
+  "id": "KV-0061",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d833363e5d300424": {
+  "id": "KV-0062",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "7cde5cbf207c59ac": {
+  "id": "KV-0063",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "3326fb0e26fc7335": {
+  "id": "KV-0064",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "b0c57caf2ebf5fff": {
+  "id": "KV-0065",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "030580d61355347d": {
+  "id": "KV-0066",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7d8d2cbffa81f5a6": {
+  "id": "KV-0068",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "de16b170f76a8081": {
+  "id": "KV-0069",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b435d0edbdc8511a": {
+  "id": "KV-0070",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "ac978b75756ae7e2": {
+  "id": "KV-0071",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "9b2ebe1bd3767a1c": {
+  "id": "KV-0072",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "64b111304bfd31c7": {
+  "id": "KV-0073",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "10b71dff31bd446b": {
+  "id": "KV-0074",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "96a3e9996a775c77": {
+  "id": "KV-0075",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "d38b95b0ea695f24": {
+  "id": "KV-0076",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "28000c30a6b20829": {
+  "id": "KV-0077",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "2113aa5e148d0e1c": {
+  "id": "KV-0078",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "030636e0354e56ee": {
+  "id": "KV-0079",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "c60627380642b626": {
+  "id": "KV-0080",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "8913146e6d10f40c": {
+  "id": "KV-0081",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "79d5fccfed94cfe1": {
+  "id": "KV-0082",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3ee7ca5102e8ae44": {
+  "id": "KV-0083",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "554b408cd2e86989": {
+  "id": "KV-0084",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "76e25439481b8a3e": {
+  "id": "KV-0085",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "3886b24788b8f77b": {
+  "id": "KV-0086",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "6cc511f81f3d0b2c": {
+  "id": "KV-0087",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b0b94152631cda44": {
+  "id": "KV-0088",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d579d018bcdb20bc": {
+  "id": "KV-0089",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "16671b1411b56a6a": {
+  "id": "KV-0090",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "d5c47121bc0edd69": {
+  "id": "KV-0091",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "0e87340aec152e7c": {
+  "id": "KV-0092",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "1e5ef07b640702f6": {
+  "id": "KV-0093",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "58db1c11d82a7fec": {
+  "id": "KV-0094",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "6f9bba76d41e47e6": {
+  "id": "KV-0095",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7fe23cb9dcd022a8": {
+  "id": "KV-0096",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "88a33cee7553e860": {
+  "id": "KV-0097",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "d91f1dc20a91f90d": {
+  "id": "KV-0098",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "1bd99422d5b0d243": {
+  "id": "KV-0099",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f14d5bcdd731822f": {
+  "id": "KT-0001",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "6f8e56fdeb41c78d": {
+  "id": "KT-0002",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "2747542b7e42e2cf": {
+  "id": "KT-0003",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "82195655a2443af3": {
+  "id": "KT-0004",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "599d150f64ea5e3d": {
+  "id": "KT-0005",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "5c1ee1083c087921": {
+  "id": "KT-0006",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "94c2775c695e9f8e": {
+  "id": "KT-0007",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "76e4a7d3c0f2bd29": {
+  "id": "KT-0008",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "9bccdbe166c693f0": {
+  "id": "KT-0009",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "e950d9a27fec1ffd": {
+  "id": "KT-0010",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "856c4c892b03d797": {
+  "id": "KT-0011",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "2e30c2288fb514b5": {
+  "id": "KT-0012",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "a9ba48f94a62a64d": {
+  "id": "KT-0013",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "24762dbe9e24797d": {
+  "id": "KT-0014",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "dbd689bfc3e24d18": {
+  "id": "KT-0015",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "450146f3e8c2bee1": {
+  "id": "KT-0016",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "6a6b8125b45153eb": {
+  "id": "KT-0017",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "2824402bca7af68c": {
+  "id": "KT-0018",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "cd5ead41115f705e": {
+  "id": "KT-0019",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "14c63e17c300f66d": {
+  "id": "KT-0020",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "2edc280615a5e157": {
+  "id": "KT-0021",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d01d8905fb2f8034": {
+  "id": "KT-0023",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "bbc49c83f90d511f": {
+  "id": "KT-0024",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "3b1394aad1a61574": {
+  "id": "KT-0025",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "49f43516f4a07f73": {
+  "id": "KT-0026",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "730188041b67f680": {
+  "id": "KT-0027",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "571d2963657e50ab": {
+  "id": "KT-0028",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "6a0ad2e338bc76cc": {
+  "id": "KT-0029",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "6aea59d9e17a44ea": {
+  "id": "KT-0030",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "b8c2109628ef3b1e": {
+  "id": "KT-0032",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "a59351930c892cbd": {
+  "id": "KT-0033",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "0a1775d696f34dd5": {
+  "id": "KT-0034",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "4219c17161b40d04": {
+  "id": "KT-0035",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c8e06ae4b09b4104": {
+  "id": "KT-0036",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "5e009d76d4e95bbd": {
+  "id": "KT-0037",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "96732933b25a42f1": {
+  "id": "KT-0038",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "5246e13517ef221d": {
+  "id": "KT-0039",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "c54485a4134c2d97": {
+  "id": "KT-0040",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "c805c7ab5d40c0a9": {
+  "id": "KT-0041",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a7bb9009a5ebec3e": {
+  "id": "KT-0042",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "b5e587161ce49d10": {
+  "id": "KT-0043",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "7173e52e27e7b64d": {
+  "id": "KT-0044",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "022a8aacd59d7e96": {
+  "id": "KT-0045",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "4e93fb22fc872e05": {
+  "id": "KT-0046",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "45676189a2a1c28c": {
+  "id": "KT-0047",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b017807dc26fa728": {
+  "id": "KT-0048",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a31ec708ad229e79": {
+  "id": "KT-0049",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "00349953cc00cedc": {
+  "id": "KT-0050",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "093cbe3604c0bcd7": {
+  "id": "KT-0051",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "3afb5aacc0438064": {
+  "id": "KT-0052",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "d40910281af636dc": {
+  "id": "KT-0053",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "403763ee85e6039a": {
+  "id": "KT-0054",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "723a82e5fc3fa47a": {
+  "id": "KT-0055",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "44cbab8d0a8fed31": {
+  "id": "KT-0056",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "bd0d60e4dd800b04": {
+  "id": "KT-0057",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "75b270fc4c255761": {
+  "id": "KT-0058",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "1aea7bca71cb59fa": {
+  "id": "KT-0059",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "54ba47bccd64e59d": {
+  "id": "KT-0060",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "d907eeaa27249e0d": {
+  "id": "KT-0061",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "237993c73dcb6bed": {
+  "id": "KT-0062",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "3b972bb7fa267a8f": {
+  "id": "KT-0063",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "6cba5b36000a13c1": {
+  "id": "KT-0064",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "0c05ab0a6e3e0e71": {
+  "id": "KT-0065",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "c0686ba945ec0dda": {
+  "id": "KT-0066",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d73256614b688ac0": {
+  "id": "KT-0067",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "6a05a9012a145863": {
+  "id": "KT-0068",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d3b1c132719999d8": {
+  "id": "KT-0069",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "7a0cfd7bb8933b76": {
+  "id": "KT-0070",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "f76303ea6f094942": {
+  "id": "KT-0071",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "8fb25d14e9d286af": {
+  "id": "KT-0072",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "045e168efcb84846": {
+  "id": "KT-0073",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "dd220966d96be2fb": {
+  "id": "KT-0074",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "9cb90b173ae6b4c2": {
+  "id": "KT-0075",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "2c657cd35dccc7f7": {
+  "id": "KT-0076",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "c645ba5060a64c91": {
+  "id": "KT-0077",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "a5367eb560c7d1d8": {
+  "id": "KT-0078",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "d4d38aba33205db1": {
+  "id": "KT-0079",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "f9253df9df95b82b": {
+  "id": "KT-0080",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f75012dc9e7b439f": {
+  "id": "KT-0081",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "8d4060e93d26cbce": {
+  "id": "KT-0082",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "15e3c90140673b8f": {
+  "id": "KT-0083",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "4fcd752df0f6a6c2": {
+  "id": "KT-0084",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "43ab3f102a225161": {
+  "id": "KT-0085",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "c7996b221985d198": {
+  "id": "KT-0086",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "5700ccbe24ab2437": {
+  "id": "KT-0087",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "eaaed17feb4c51fa": {
+  "id": "KT-0088",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "c8243f342f442cd1": {
+  "id": "KT-0089",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "487a571ac2165db9": {
+  "id": "KT-0090",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "9fde32028737890a": {
+  "id": "KT-0091",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c98ce519e8c574e5": {
+  "id": "KT-0092",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "dd891b76ace8726d": {
+  "id": "KT-0093",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "2d72102dcdbe57db": {
+  "id": "KT-0094",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "2aa7ff36d9687e08": {
+  "id": "KT-0095",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "93f0368935ec8b91": {
+  "id": "KT-0096",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "4b1076329b4ad3ae": {
+  "id": "KT-0097",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "b515747653db8971": {
+  "id": "KT-0098",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "b14bc91163cf5164": {
+  "id": "KT-0099",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "645ad70614073461": {
+  "id": "KT-0100",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "d45e700867aae5d3": {
+  "id": "KT-0101",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "7d47e19398bb98e8": {
+  "id": "KT-0102",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "a5c6486a5dbbe18b": {
+  "id": "KT-0103",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "6990d891c0b57461": {
+  "id": "KT-0104",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "2d6df1322edfc21c": {
+  "id": "KT-0105",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "74c59b874d7dc8df": {
+  "id": "KT-0106",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "a3d7e4a48b1c5dbd": {
+  "id": "KT-0107",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "14ae25d6e7f06986": {
+  "id": "KT-0108",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "852abb0050277aad": {
+  "id": "KT-0109",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "0b66ce28791fac51": {
+  "id": "KT-0110",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "fb155c7164f667d3": {
+  "id": "KT-0111",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3b577ec897aa15ae": {
+  "id": "KT-0112",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "be7ccae9f5a0d6ab": {
+  "id": "KT-0113",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "da376241b0da7d0d": {
+  "id": "KT-0114",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "265d9933ad5357c7": {
+  "id": "KT-0116",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "94412f7f15f8bd2d": {
+  "id": "KT-0117",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "9c50205c2b820a45": {
+  "id": "KT-0118",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "09820128a170b3bb": {
+  "id": "KT-0119",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "ca15eecbbd54d965": {
+  "id": "KT-0120",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "fc702ba2bbcb74ac": {
+  "id": "KT-0121",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "bf5f9b1ad2450495": {
+  "id": "KT-0122",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "165b3a90a11b1c56": {
+  "id": "KT-0123",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "18a97486f120f7eb": {
+  "id": "KT-0124",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f4b163bda1630888": {
+  "id": "KT-0125",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "68ef49f6ff4438ba": {
+  "id": "KT-0126",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "0fc4cdfd9e1d1e7e": {
+  "id": "KT-0127",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c6a72ddbd8b8e270": {
+  "id": "KT-0128",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "021410ddcf39f9cb": {
+  "id": "KT-0129",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "75cd2c102bc90ed5": {
+  "id": "KT-0130",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "c2e144d07c0d16a3": {
+  "id": "KT-0131",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "6c2e8fa867fb57c7": {
+  "id": "KT-0132",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "1821bd5db59db701": {
+  "id": "KT-0133",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "f511e4f91c4c5e0c": {
+  "id": "KT-0134",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "e8bdce97527ee4bb": {
+  "id": "KT-0135",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "0f11248c45390bc6": {
+  "id": "KT-0136",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "86a4847739b94c8d": {
+  "id": "KT-0137",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "2bad400a197de4c6": {
+  "id": "KT-0138",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "9b30e9eb56940023": {
+  "id": "KT-0139",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "0452a6afa0b30f60": {
+  "id": "KT-0140",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "2b55870198df9427": {
+  "id": "KT-0141",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "26b84c249907e1d4": {
+  "id": "KT-0142",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "bedd13951ebceea5": {
+  "id": "KT-0143",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "cb3c7d70867dada0": {
+  "id": "KT-0144",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "011f47bbaf9552ff": {
+  "id": "KT-0145",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "df34d649d10fba5c": {
+  "id": "KT-0146",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "936d0695bd423b9f": {
+  "id": "KT-0147",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "50a44a9a4b0c4431": {
+  "id": "KT-0148",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f6ef205457895c40": {
+  "id": "KT-0149",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "6a13eedb5f8cf689": {
+  "id": "KT-0150",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "0321cdf3247eb642": {
+  "id": "KT-0151",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "add2dd33a07969b4": {
+  "id": "KT-0152",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a6a2e06e734d7c0c": {
+  "id": "KT-0153",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "af17cafd3ffea410": {
+  "id": "KT-0154",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "210da6f6e37a2936": {
+  "id": "KT-0155",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "bfcfc44167a16c58": {
+  "id": "KT-0156",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "ddbf76f05bc1d451": {
+  "id": "KT-0157",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "63c11af96acef6a1": {
+  "id": "KT-0158",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "ac5e903bbd2b0d47": {
+  "id": "KT-0159",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "0792710ebb4b52fe": {
+  "id": "KT-0160",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "c03834b9d9581f3a": {
+  "id": "KT-0161",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "dc5300440c77d14d": {
+  "id": "KT-0162",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "7ae2f6217525f51e": {
+  "id": "KT-0163",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "01f6d48abe155f15": {
+  "id": "KT-0164",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "7284c6d408142d1c": {
+  "id": "KT-0165",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "eebaeddad2ca9b1c": {
+  "id": "KT-0166",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "87881801852e4345": {
+  "id": "KT-0167",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "96a81b8c5ef06b04": {
+  "id": "KT-0168",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "fb2f069584bc3f56": {
+  "id": "KT-0169",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "11555c8574280563": {
+  "id": "KT-0171",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "e632230eec833a70": {
+  "id": "KT-0172",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "073ebb81e113877f": {
+  "id": "KT-0173",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "06a845b41722e986": {
+  "id": "KT-0174",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "2e4f84cd37347db0": {
+  "id": "KT-0175",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "2892423cab0393d1": {
+  "id": "KT-0176",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "d64efe213fa031af": {
+  "id": "KT-0177",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "03bba128e7d5a932": {
+  "id": "KT-0178",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "9ee72b70bcd57574": {
+  "id": "KT-0179",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "2f1634222f2f4581": {
+  "id": "KT-0180",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "724b00d362fbf610": {
+  "id": "KT-0181",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "9786fb54f4549ffd": {
+  "id": "KT-0182",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "1e2f9c387574ad5b": {
+  "id": "KT-0183",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "1fa1fdf1998e1025": {
+  "id": "KT-0184",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "c332701b5d95b22a": {
+  "id": "KT-0185",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "2285b2abe17ced69": {
+  "id": "KT-0186",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "4cc16f01753aad01": {
+  "id": "KT-0187",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "025008cf3d7364ac": {
+  "id": "KT-0188",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "a96022cb727f530d": {
+  "id": "KT-0189",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "155a8b08fb38ac6a": {
+  "id": "KT-0190",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "adc448880c3d90cc": {
+  "id": "KT-0191",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "909e07c3d0dd98b2": {
+  "id": "KT-0192",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "8becf3796a2e7ecf": {
+  "id": "KT-0193",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "92c932549d13a6c6": {
+  "id": "KT-0194",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "6356f8b8f1a67383": {
+  "id": "KT-0195",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "1b24ca12c4aa02c0": {
+  "id": "KT-0196",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "b8536d78c3901147": {
+  "id": "KT-0197",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "ada7c7f37e057148": {
+  "id": "KT-0198",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "26bcfaf65ea87fa5": {
+  "id": "KT-0199",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "8e3e1d723cc5a742": {
+  "id": "KT-0200",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "a9869009da7ee4a9": {
+  "id": "KT-0201",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "1e9af8c9f2195ab1": {
+  "id": "KT-0202",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7feac6022aaa1ed9": {
+  "id": "KT-0203",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "c304a16104153d28": {
+  "id": "KT-0204",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "e6d3e12e30188202": {
+  "id": "KT-0205",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "03ed3798d66ace91": {
+  "id": "KT-0206",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "be2e34cc95ade5a9": {
+  "id": "KT-0207",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "da73cf5307591e36": {
+  "id": "KT-0208",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "aa64477f8f16ac23": {
+  "id": "KT-0209",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "94058e5a0e4e3957": {
+  "id": "KT-0210",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "dd7fa4aca98e7705": {
+  "id": "KT-0211",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "1f2043e03b30808d": {
+  "id": "KT-0212",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "e67fd69d06a60aa4": {
+  "id": "KT-0213",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "17766aac0a111f02": {
+  "id": "KT-0214",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "bc2cec89f5e34371": {
+  "id": "KT-0215",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "88509a2f3dec3f12": {
+  "id": "KT-0216",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "7f3c6b58e7ffb647": {
+  "id": "KT-0217",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "5df04f01daa5c1c4": {
+  "id": "KT-0218",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "8efc05ca6dbbfc48": {
+  "id": "KT-0219",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "012d44e4a22ec0dc": {
+  "id": "KT-0220",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "8267e4fc4d23677e": {
+  "id": "KT-0221",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "e5f728ecdb44eff0": {
+  "id": "KT-0222",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "11e09cb289018526": {
+  "id": "KT-0223",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "e36a138a7f1fa9e4": {
+  "id": "KT-0224",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "6ef1714543af3d5b": {
+  "id": "KT-0225",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "341b3bcb10700e76": {
+  "id": "KT-0226",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "af9dba199e36310b": {
+  "id": "KT-0227",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "76c4d1fc9856c32c": {
+  "id": "KT-0228",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "eeb0ab7e218cd970": {
+  "id": "KT-0229",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "aef5d9670518fb6b": {
+  "id": "KT-0230",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f22c075e631a03c8": {
+  "id": "KT-0231",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "35dd68e056f05dcc": {
+  "id": "KT-0232",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "75267d7e0463ab73": {
+  "id": "KT-0233",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "1c09c2a2ccf7ab91": {
+  "id": "KT-0234",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "3c230d8997ed6c75": {
+  "id": "KT-0235",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "fd4863b9debb3441": {
+  "id": "KT-0236",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "be0341763d4cf4b9": {
+  "id": "KT-0237",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "9b59f35d4caeb927": {
+  "id": "KT-0238",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "afec3dfd595d3cf7": {
+  "id": "KT-0239",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "f9c985c98b944d3e": {
+  "id": "KT-0240",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "413b777744c06e80": {
+  "id": "KT-0241",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "e9b1d7162e9e8d23": {
+  "id": "KT-0242",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "b05d98e30b384727": {
+  "id": "KT-0243",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "b446fba7bb7f0c4d": {
+  "id": "KT-0244",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "512c3f1eb2c4fed6": {
+  "id": "KT-0245",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "b8dff77bbca1b43b": {
+  "id": "KT-0246",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "295334fbfeb33e21": {
+  "id": "KT-0247",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "d301c0a02f96e2e4": {
+  "id": "KT-0248",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "f84bcd730a02f7f9": {
+  "id": "KT-0249",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "c592d6babb00d541": {
+  "id": "KT-0251",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "1e6b2908fa5f91cd": {
+  "id": "KT-0252",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "fafce045799ac345": {
+  "id": "KT-0253",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "55a4f4e8ca6bea93": {
+  "id": "KT-0254",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "56bde2755b27b7c3": {
+  "id": "KT-0255",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "92f48f183dd3b2b6": {
+  "id": "KT-0256",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "17480599c9206848": {
+  "id": "KT-0257",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "3f1e01d971e31463": {
+  "id": "KT-0258",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "0aee587f898e7471": {
+  "id": "KT-0259",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "c1969ac33a783ab9": {
+  "id": "KT-0260",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "4da4c5ae20b3d934": {
+  "id": "KT-0261",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "39bd5a7930a9ca25": {
+  "id": "KT-0262",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "c4c7d460b8aecd2d": {
+  "id": "KT-0263",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "1da15d19413e0b7b": {
+  "id": "KT-0264",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "3b35981df81c7237": {
+  "id": "KT-0265",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "cb7da4f17426a138": {
+  "id": "KT-0266",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "f7ed011a2d509278": {
+  "id": "KT-0267",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "6fd5d78a3147fe6d": {
+  "id": "KT-0268",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "500f90c5f47c9bad": {
+  "id": "KT-0269",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "eae9b5cf30afa848": {
+  "id": "KT-0270",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "ffa082ce1f4b3f80": {
+  "id": "KT-0271",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "7cf728787322a15b": {
+  "id": "KT-0272",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "747acd87c14b1d60": {
+  "id": "KT-0273",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "737be7625b8e9c17": {
+  "id": "KT-0274",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "out_of_scope",
+  "desk": "other"
+ },
+ "8bcc9bb1e88c9b5d": {
+  "id": "KT-0275",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "4093262ad6545067": {
+  "id": "KT-0276",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "d789e33e8067943c": {
+  "id": "KT-0277",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "219a93c65033939b": {
+  "id": "KT-0278",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "b0ec2a232a92ada4": {
+  "id": "KT-0279",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "c7f4fec69ea52229": {
+  "id": "KT-0280",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "0e0ce72a693f7798": {
+  "id": "KT-0281",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "04b69952de1536eb": {
+  "id": "KT-0282",
+  "variety": "gulf",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "7df9964e6109ff95": {
+  "id": "KT-0283",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "8945619fcc47ac30": {
+  "id": "KT-0284",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "0d76e9f6ab89685e": {
+  "id": "KT-0285",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "29ca5cc2b47ac079": {
+  "id": "KT-0286",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "53778ea278f68f91": {
+  "id": "KT-0287",
+  "variety": "msa",
+  "phrasing": "seen",
+  "kind": "update_activity",
+  "desk": "records"
+ },
+ "1f3fa76eb08f9a0f": {
+  "id": "KT-0288",
+  "variety": "msa",
+  "phrasing": "new",
+  "kind": "renew",
+  "desk": "renewals"
+ },
+ "e87dcce94b4e1b94": {
+  "id": "KT-0289",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "1f8defa6e91c8633": {
+  "id": "KT-0290",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "update_city",
+  "desk": "records"
+ },
+ "673974d2b5fa3ef6": {
+  "id": "KT-0291",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "68f864ed148a5fc5": {
+  "id": "KT-0292",
+  "variety": "gulf",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ },
+ "8810d9bae0a93aa5": {
+  "id": "KT-0293",
+  "variety": "en",
+  "phrasing": "new",
+  "kind": "certificate",
+  "desk": "certificates"
+ },
+ "25c5974327d70659": {
+  "id": "KT-0294",
+  "variety": "en",
+  "phrasing": "seen",
+  "kind": "new",
+  "desk": "membership"
+ }
+}

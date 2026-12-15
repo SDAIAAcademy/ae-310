@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -36,11 +36,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 1*
 
-**Question:** With the frozen instructions, Qayd still takes a partner company's registration number in some requests. The code table and the schema are in the prompt. Which examples must today's tuning set contain?
+**Question:** With the frozen instructions, the assistant still takes a partner company's registration number in some requests. The code table and the schema are in the prompt. Which examples must today's tuning set contain?
 
 - A. More rows of the activity code table
 - B. Requests with two registration numbers, labelled with the applicant's own
-- C. More requests that Qayd already answers correctly
+- C. More requests that the assistant already answers correctly
 - D. Examples of well-formed JSON
 
 #### [day2#three-sources] Three sources become one clean tuning set
@@ -70,11 +70,11 @@ Each lab starts from a supplied file, so the four can be done in any order and n
 *The raw material*
 
 - request: نريد التجديد لمدة سنة واحدة. سجلنا التجاري 4067281583.
-- Qayd: `{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 2}}`
+- The assistant: `{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 2}}`
 - registry desk: status: corrected
 - correction: `{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 1}}`
 
-The request asks for one year (سنة واحدة). Qayd wrote two. The desk's correction is the label.
+The request asks for one year (سنة واحدة). The assistant wrote two. The desk's correction is the label.
 
 #### [day2#three-statuses] Accepted, corrected, abandoned: three statuses, three kinds of label
 
@@ -82,8 +82,8 @@ The request asks for one year (سنة واحدة). Qayd wrote two. The desk's co
 
 | Status | Traces | The label | What it can teach |
 | --- | --- | --- | --- |
-| Accepted | 342 | Qayd's own output | The format, again. Nothing about its failures |
-| Corrected | 123 | The desk's call | The behaviour Qayd lacks |
+| Accepted | 342 | The assistant's own output | The format, again. Nothing about its failures |
+| Corrected | 123 | The desk's call | The behaviour the assistant lacks |
 | Abandoned | 35 | None | Nothing, until someone labels it |
 
 > **Abandoned traces are not random.** The desk gave up on the hardest requests. Leaving them out makes the tuning set easier than production.
@@ -105,7 +105,7 @@ The request asks for one year (سنة واحدة). Qayd wrote two. The desk's co
 | What the desk typed | What the registry says |
 | --- | --- |
 | `"cr_number": "403158269"` | not 10 Western digits |
-| `"city": "الطائف"` | a value outside the list: the interface takes "Taif" |
+| `"city": "مدينة C9"` | a value outside the list: the interface takes "City C9" |
 | `"cr_number": "٤٠٥٠٥٢٢٦٨٧"` | not 10 Western digits |
 
 > **Validate every label against the tool interface.** 12 of the 123 corrections are rejected. A label the tool would refuse is not a label.
@@ -117,7 +117,7 @@ The request asks for one year (سنة واحدة). Qayd wrote two. The desk's co
 ```python
 # file: Lab 2.1
 for trace in traces:
-    call = labels[trace["id"]]          # Qayd's output, or the desk's call
+    call = labels[trace["id"]]          # The assistant's output, or the desk's call
     if call is None:
         continue                        # abandoned: no label
     errors = C.schema_errors(call)      # what the registry would refuse
@@ -155,18 +155,18 @@ Messages and `tool_calls`, not a rendered string: the model's template does the 
 | Abandoned, no label | 35 |
 | Corrections rejected | 12 |
 
-500 traces, 453 examples. Three quarters of them are what Qayd already does.
+500 traces, 453 examples. Three quarters of them are what the assistant already does.
 
 #### [day2#check-traces] Which rows enter the tuning set?
 
 *Checkpoint*
 
-**Question:** A corrected trace has the desk's call `{"name": "update_record", "arguments": {"cr_number": "4031582699", "field": "city", "value": "الدمام"}}`. The interface lists cities in English. What do you do with it?
+**Question:** A corrected trace has the desk's call `{"name": "update_record", "arguments": {"cr_number": "4031582699", "field": "city", "value": "مدينة C3"}}`. The interface lists cities in English. What do you do with it?
 
 - A. Keep it: a human correction is always right
-- B. Change the value to "Dammam" and keep it as a correction
+- B. Change the value to "City C3" and keep it as a correction
 - C. Drop it and count it, or send it back to the desk
-- D. Replace it with Qayd's original output
+- D. Replace it with the assistant's original output
 
 #### [day2#lab-2-1] Traces to examples
 
@@ -174,7 +174,7 @@ Lab 2.1 · 25 min
 
 Turn 500 pilot traces and the registry desk's corrections into chat-format examples: keep accepted calls, apply corrections, validate every label against the tool interface and count what was dropped.
 
-[D2_1_traces_corrections.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb)
 
 - [ ] Read the traces and their statuses (4 min)
 - [ ] Join the corrections to the traces (5 min)
@@ -210,7 +210,7 @@ Turn 500 pilot traces and the registry desk's corrections into chat-format examp
 - **Format.** The teacher gets the frozen instructions and examples. Its label must be the exact text the student has to produce, or the student learns someone else's format.
 - **Placement.** The pool in the lab is synthetic. Real members' requests are Restricted: a hosted teacher may not see them. Run the teacher on your own servers, or label masked and synthetic requests only.
 
-> **The teacher's terms count too.** Its licence and its provider's conditions on training another model with its outputs belong in yesterday's licence table.
+> **The teacher's terms count too.** Its licence and its provider's conditions on training another model with its outputs belong in the licence line of the memo (Day 1).
 
 #### [day2#verifier-two-layers] A verifier has two layers: the schema, then rules against the request
 
@@ -278,7 +278,7 @@ Lab 2.2 · 25 min
 
 Label 300 unlabelled requests with the larger model, filter the outputs with schema and rule checks, and measure the yield and the errors that still pass.
 
-[D2_2_teacher_filter.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb)
 
 - [ ] Label 300 requests with the larger model (4 min)
 - [ ] Schema checks (5 min)
@@ -407,7 +407,7 @@ Lab 2.3 · 25 min
 
 Render examples with the model's chat template, then find and fix three faults in a hand-written renderer that would harm training.
 
-[D2_3_chat_templates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_3_chat_templates.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_3_chat_templates.ipynb)
 
 - [ ] Render one example with the model's template (5 min)
 - [ ] Fault 1: the turn that never ends (5 min)
@@ -465,7 +465,7 @@ Two short requests that differ only in the activity they ask about: five of the 
 |  | Leak | Template collision |
 | --- | --- | --- |
 | What it is | A near-copy of a test request about the same registration number | A short request with no number that many members write alike |
-| Example | "We are Al-Salam Supplies Est. from Dammam … CR 4001995900" | "We need a membership certificate as soon as possible." |
+| Example | "We are M16 Supplies Est. from City C3 … CR 4001995900" | "We need a membership certificate as soon as possible." |
 | In the lab | 18 removed | 31 kept |
 | Why | A test case inside the training data | Removing it would delete a kind of request from training |
 
@@ -506,7 +506,7 @@ Two short requests that differ only in the activity they ask about: five of the 
 | Escalations after | 108 of 661 |
 
 - Requests with no number are short and alike, so deduplication removes more of them
-- Escalation is the behaviour Qayd lacks most
+- Escalation is the behaviour the assistant lacks most
 - Whether it still learns to escalate is measured on Day 4, on that slice
 
 #### [day2#overlap-report] The overlap report says what was removed, by which rule
@@ -540,7 +540,7 @@ Lab 2.4 · 25 min
 
 Remove near-duplicates from the raw examples, find and remove overlap with the test set, scan for personal data, mask it and write the overlap report.
 
-[D2_4_dedup_pii.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_4_dedup_pii.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_4_dedup_pii.ipynb)
 
 - [ ] Remove near-duplicates (6 min)
 - [ ] Find overlap with the test set (7 min)
@@ -564,4 +564,4 @@ Remove near-duplicates from the raw examples, find and remove overlap with the t
 The 661 examples meet a model: a low-rank adapter, a 4-bit base, a sweep and a distilled behaviour.
 
 - Guided self-study: open a GPU runtime in Colab once and run the setup check, or decide to train the course model on your laptop
-- Recall from AE-301 what a low-rank adapter adds to a layer: tomorrow starts there
+- Recall from AE-202 how a training loop updates weights: tomorrow freezes almost all of them

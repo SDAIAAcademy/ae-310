@@ -11,7 +11,7 @@
 {"task": "larger", "text": "Which is larger: 19 or 49?", "answer": "49", "id": "G-011"}
 {"task": "count", "text": "Count the items: rice, oil, dates", "answer": "3", "id": "G-012"}
 {"task": "count", "text": "Count the items: rice, milk, dates", "answer": "3", "id": "G-013"}
-{"task": "translate", "text": "Translate to Arabic: Khobar", "answer": "الخبر", "id": "G-014"}
+{"task": "translate", "text": "Translate to Arabic: City C4", "answer": "مدينة C4", "id": "G-014"}
 {"task": "copy", "text": "Repeat exactly: 1 2 7 2 9 7", "answer": "1 2 7 2 9 7", "id": "G-015"}
 {"task": "language", "text": "Which language is this: Please renew our membership for one year", "answer": "English", "id": "G-016"}
 {"task": "translate", "text": "Translate to Arabic: contract", "answer": "عقد", "id": "G-017"}
@@ -34,9 +34,9 @@
 {"task": "copy", "text": "Repeat exactly: 0 1 3 1 1 6 5", "answer": "0 1 3 1 1 6 5", "id": "G-034"}
 {"task": "count", "text": "Count the items: dates, tea", "answer": "2", "id": "G-035"}
 {"task": "copy", "text": "Repeat exactly: 8 2 7 6 8 9 0 3", "answer": "8 2 7 6 8 9 0 3", "id": "G-036"}
-{"task": "translate", "text": "Translate to Arabic: Taif", "answer": "الطائف", "id": "G-037"}
+{"task": "translate", "text": "Translate to Arabic: City C9", "answer": "مدينة C9", "id": "G-037"}
 {"task": "copy", "text": "Repeat exactly: 7 5 8 4 8", "answer": "7 5 8 4 8", "id": "G-038"}
-{"task": "translate", "text": "Translate to Arabic: Abha", "answer": "أبها", "id": "G-039"}
+{"task": "translate", "text": "Translate to Arabic: City C5", "answer": "مدينة C5", "id": "G-039"}
 {"task": "copy", "text": "Repeat exactly: 3 6 8 4 6 1", "answer": "3 6 8 4 6 1", "id": "G-040"}
 {"task": "larger", "text": "Which is larger: 58 or 70?", "answer": "70", "id": "G-041"}
 {"task": "count", "text": "Count the items: sugar, coffee, oil", "answer": "3", "id": "G-042"}
@@ -52,15 +52,15 @@
 {"task": "count", "text": "Count the items: honey, coffee, tea, oil, dates", "answer": "5", "id": "G-052"}
 {"task": "language", "text": "Which language is this: Renewal request for one year, CR number ,", "answer": "English", "id": "G-053"}
 {"task": "larger", "text": "Which is larger: 28 or 23?", "answer": "28", "id": "G-054"}
-{"task": "translate", "text": "Translate to English: جدة", "answer": "Jeddah", "id": "G-055"}
-{"task": "translate", "text": "Translate to English: حائل", "answer": "Hail", "id": "G-056"}
+{"task": "translate", "text": "Translate to English: مدينة C2", "answer": "City C2", "id": "G-055"}
+{"task": "translate", "text": "Translate to English: مدينة C7", "answer": "City C7", "id": "G-056"}
 {"task": "translate", "text": "Translate to Arabic: company", "answer": "شركة", "id": "G-057"}
 {"task": "count", "text": "Count the items: sugar, salt, oil", "answer": "3", "id": "G-058"}
 {"task": "translate", "text": "Translate to Arabic: request", "answer": "طلب", "id": "G-059"}
-{"task": "translate", "text": "Translate to Arabic: Jazan", "answer": "جازان", "id": "G-060"}
+{"task": "translate", "text": "Translate to Arabic: City C10", "answer": "مدينة C10", "id": "G-060"}
 {"task": "count", "text": "Count the items: honey, milk, dates, tea, oil, rice", "answer": "6", "id": "G-061"}
 {"task": "larger", "text": "Which is larger: 71 or 42?", "answer": "71", "id": "G-062"}
-{"task": "translate", "text": "Translate to English: جدة", "answer": "Jeddah", "id": "G-063"}
+{"task": "translate", "text": "Translate to English: مدينة C2", "answer": "City C2", "id": "G-063"}
 {"task": "count", "text": "Count the items: milk, flour", "answer": "2", "id": "G-064"}
 {"task": "translate", "text": "Translate to Arabic: request", "answer": "طلب", "id": "G-065"}
 {"task": "count", "text": "Count the items: oil, rice, dates", "answer": "3", "id": "G-066"}
@@ -75,7 +75,7 @@
 {"task": "count", "text": "Count the items: dates, coffee, oil, milk, flour, sugar", "answer": "6", "id": "G-075"}
 {"task": "larger", "text": "Which is larger: 82 or 90?", "answer": "90", "id": "G-076"}
 {"task": "larger", "text": "Which is larger: 15 or 68?", "answer": "68", "id": "G-077"}
-{"task": "translate", "text": "Translate to Arabic: Jeddah", "answer": "جدة", "id": "G-078"}
+{"task": "translate", "text": "Translate to Arabic: City C2", "answer": "مدينة C2", "id": "G-078"}
 {"task": "translate", "text": "Translate to English: مصنع", "answer": "factory", "id": "G-079"}
 {"task": "larger", "text": "Which is larger: 69 or 93?", "answer": "93", "id": "G-080"}
 {"task": "translate", "text": "Translate to English: مدينة", "answer": "city", "id": "G-081"}
@@ -89,7 +89,7 @@
 {"task": "language", "text": "Which language is this: نحتاج شهادة للسجل التجاري", "answer": "Arabic", "id": "G-089"}
 {"task": "language", "text": "Which language is this: نرجو إصدار شهادة باسم ، سجل تجاري", "answer": "Arabic", "id": "G-090"}
 {"task": "count", "text": "Count the items: coffee, tea, milk, salt", "answer": "4", "id": "G-091"}
-{"task": "translate", "text": "Translate to English: أبها", "answer": "Abha", "id": "G-092"}
+{"task": "translate", "text": "Translate to English: مدينة C5", "answer": "City C5", "id": "G-092"}
 {"task": "larger", "text": "Which is larger: 12 or 20?", "answer": "20", "id": "G-093"}
 {"task": "larger", "text": "Which is larger: 31 or 43?", "answer": "43", "id": "G-094"}
 {"task": "translate", "text": "Translate to Arabic: office", "answer": "مكتب", "id": "G-095"}
@@ -114,7 +114,7 @@
 {"task": "count", "text": "Count the items: milk, dates", "answer": "2", "id": "G-114"}
 {"task": "count", "text": "Count the items: oil, salt, sugar, honey, milk, rice", "answer": "6", "id": "G-115"}
 {"task": "larger", "text": "Which is larger: 47 or 36?", "answer": "47", "id": "G-116"}
-{"task": "translate", "text": "Translate to English: الطائف", "answer": "Taif", "id": "G-117"}
+{"task": "translate", "text": "Translate to English: مدينة C9", "answer": "City C9", "id": "G-117"}
 {"task": "language", "text": "Which language is this: We want to renew for one year", "answer": "English", "id": "G-118"}
 {"task": "language", "text": "Which language is this: Please issue a certificate for , CR", "answer": "English", "id": "G-119"}
 {"task": "language", "text": "Which language is this: Please issue a certificate for , CR", "answer": "English", "id": "G-120"}
@@ -124,7 +124,7 @@
 {"task": "larger", "text": "Which is larger: 86 or 30?", "answer": "86", "id": "G-124"}
 {"task": "larger", "text": "Which is larger: 68 or 78?", "answer": "78", "id": "G-125"}
 {"task": "copy", "text": "Repeat exactly: 8 1 0 9 5 2", "answer": "8 1 0 9 5 2", "id": "G-126"}
-{"task": "translate", "text": "Translate to Arabic: Jazan", "answer": "جازان", "id": "G-127"}
+{"task": "translate", "text": "Translate to Arabic: City C10", "answer": "مدينة C10", "id": "G-127"}
 {"task": "larger", "text": "Which is larger: 92 or 70?", "answer": "92", "id": "G-128"}
 {"task": "larger", "text": "Which is larger: 51 or 75?", "answer": "75", "id": "G-129"}
 {"task": "count", "text": "Count the items: flour, oil, dates", "answer": "3", "id": "G-130"}
@@ -142,8 +142,8 @@
 {"task": "language", "text": "Which language is this: Kindly extend the membership of CR  by one year", "answer": "English", "id": "G-142"}
 {"task": "larger", "text": "Which is larger: 67 or 17?", "answer": "67", "id": "G-143"}
 {"task": "larger", "text": "Which is larger: 75 or 81?", "answer": "81", "id": "G-144"}
-{"task": "translate", "text": "Translate to English: الخبر", "answer": "Khobar", "id": "G-145"}
-{"task": "translate", "text": "Translate to English: جدة", "answer": "Jeddah", "id": "G-146"}
+{"task": "translate", "text": "Translate to English: مدينة C4", "answer": "City C4", "id": "G-145"}
+{"task": "translate", "text": "Translate to English: مدينة C2", "answer": "City C2", "id": "G-146"}
 {"task": "count", "text": "Count the items: oil, rice", "answer": "2", "id": "G-147"}
 {"task": "language", "text": "Which language is this: نرجو تجديد عضويتنا لمدة سنة", "answer": "Arabic", "id": "G-148"}
 {"task": "copy", "text": "Repeat exactly: 8 3 6 1 1 5 7 2", "answer": "8 3 6 1 1 5 7 2", "id": "G-149"}
@@ -162,7 +162,7 @@
 {"task": "copy", "text": "Repeat exactly: 9 8 8 5", "answer": "9 8 8 5", "id": "G-162"}
 {"task": "count", "text": "Count the items: sugar, salt, tea", "answer": "3", "id": "G-163"}
 {"task": "copy", "text": "Repeat exactly: 1 9 6 3 7", "answer": "1 9 6 3 7", "id": "G-164"}
-{"task": "translate", "text": "Translate to Arabic: Najran", "answer": "نجران", "id": "G-165"}
+{"task": "translate", "text": "Translate to Arabic: City C11", "answer": "مدينة C11", "id": "G-165"}
 {"task": "language", "text": "Which language is this: نأمل تمديد عضوية السجل التجاري  لمدة سنة", "answer": "Arabic", "id": "G-166"}
 {"task": "translate", "text": "Translate to Arabic: market", "answer": "سوق", "id": "G-167"}
 {"task": "larger", "text": "Which is larger: 83 or 20?", "answer": "83", "id": "G-168"}
@@ -174,7 +174,7 @@
 {"task": "larger", "text": "Which is larger: 95 or 85?", "answer": "95", "id": "G-174"}
 {"task": "count", "text": "Count the items: rice, tea, sugar", "answer": "3", "id": "G-175"}
 {"task": "language", "text": "Which language is this: طلب: شهادة", "answer": "Arabic", "id": "G-176"}
-{"task": "translate", "text": "Translate to Arabic: Buraidah", "answer": "بريدة", "id": "G-177"}
+{"task": "translate", "text": "Translate to Arabic: City C8", "answer": "مدينة C8", "id": "G-177"}
 {"task": "larger", "text": "Which is larger: 40 or 66?", "answer": "66", "id": "G-178"}
 {"task": "translate", "text": "Translate to Arabic: branch", "answer": "فرع", "id": "G-179"}
 {"task": "count", "text": "Count the items: sugar, oil, rice, milk, honey, dates", "answer": "6", "id": "G-180"}

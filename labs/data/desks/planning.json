@@ -1,0 +1,10 @@
+{
+ "note": "Fictional planning figures of the case study, from the chamber's infrastructure engineer. They are assumptions, not measurements or market prices: replace each one with your own measurement or quote.",
+ "latency_budget_p95_ms": 150,
+ "macro_f1_floor_every_variety": 0.85,
+ "requests_per_month": 40000,
+ "cpu_server_sar_per_hour": 0.60,
+ "accelerator_sar_per_hour": 7.75,
+ "accelerator_note": "SAR 5,655 a month over 730 hours: the chamber's one accelerator, as Lab 1.4 derives it from data/onprem.json",
+ "prompted_small_model_on_accelerator": {"p50_ms": 320, "p95_ms": 610, "requests_per_second": 6.0}
+}

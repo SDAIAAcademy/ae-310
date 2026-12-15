@@ -8,83 +8,83 @@
  "train_rows": 661,
  "val_rows": 120,
  "trainable": 16384,
- "seconds": 115.0,
+ "seconds": 137.9,
  "peak_gpu_mb": null,
  "curve": [
   {
    "step": 25,
-   "train_loss": 0.0702,
-   "val_loss": 0.0323
+   "train_loss": 0.1018,
+   "val_loss": 0.07
   },
   {
    "step": 50,
-   "train_loss": 0.041,
-   "val_loss": 0.0197
+   "train_loss": 0.0844,
+   "val_loss": 0.0595
   },
   {
    "step": 75,
-   "train_loss": 0.045,
-   "val_loss": 0.0168
+   "train_loss": 0.0767,
+   "val_loss": 0.0561
   },
   {
    "step": 100,
-   "train_loss": 0.0438,
-   "val_loss": 0.0156
+   "train_loss": 0.0927,
+   "val_loss": 0.0565
   },
   {
    "step": 125,
-   "train_loss": 0.0269,
-   "val_loss": 0.0148
+   "train_loss": 0.0608,
+   "val_loss": 0.0558
   },
   {
    "step": 150,
-   "train_loss": 0.0293,
-   "val_loss": 0.014
+   "train_loss": 0.0516,
+   "val_loss": 0.0532
   },
   {
    "step": 175,
-   "train_loss": 0.0165,
-   "val_loss": 0.0131
+   "train_loss": 0.047,
+   "val_loss": 0.0525
   },
   {
    "step": 200,
-   "train_loss": 0.0307,
-   "val_loss": 0.0124
+   "train_loss": 0.0677,
+   "val_loss": 0.0526
   },
   {
    "step": 225,
-   "train_loss": 0.0171,
-   "val_loss": 0.0124
+   "train_loss": 0.0446,
+   "val_loss": 0.0522
   },
   {
    "step": 250,
-   "train_loss": 0.0338,
-   "val_loss": 0.0125
+   "train_loss": 0.055,
+   "val_loss": 0.0525
   },
   {
    "step": 275,
-   "train_loss": 0.0178,
-   "val_loss": 0.0124
+   "train_loss": 0.0428,
+   "val_loss": 0.0524
   },
   {
    "step": 300,
-   "train_loss": 0.0275,
-   "val_loss": 0.0124
+   "train_loss": 0.0524,
+   "val_loss": 0.0524
   }
  ],
  "rank": 8,
  "bits": 16,
- "base_memory_mb": 1.911,
+ "base_memory_mb": 1.83,
  "val": {
-  "right": 85,
+  "right": 63,
   "valid": 92,
   "of": 120,
-  "ar": 0.6833,
-  "en": 0.7333
+  "ar": 0.4333,
+  "en": 0.6167
  },
  "val_slices": {
   "Arabic-Indic digits": {
-   "right": 13,
+   "right": 8,
    "of": 22
   },
   "escalation": {
@@ -92,11 +92,11 @@
    "of": 19
   },
   "plain": {
-   "right": 50,
+   "right": 34,
    "of": 71
   },
   "two numbers": {
-   "right": 5,
+   "right": 3,
    "of": 12
   }
  }

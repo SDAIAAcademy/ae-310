@@ -18,15 +18,15 @@ import time
 import torch
 from fastapi import FastAPI, HTTPException
 
-import qayd as Q
+import assistant as Q
 import tuning as U
 
-ADAPTERS = {"qayd-registry": "registry-4bit", "qayd-replay": "registry-replay"}
-BASE_NAME = "qayd-base"
+ADAPTERS = {"registry": "registry-4bit", "replay": "registry-replay"}
+BASE_NAME = "base"
 MAX_BATCH = int(os.environ.get("SERVE_MAX_BATCH", "16"))
 WAIT_MS = float(os.environ.get("SERVE_WAIT_MS", "10"))
 
-app = FastAPI(title="Qayd adapters")
+app = FastAPI(title="Registration assistant adapters")
 state: dict = {}
 
 

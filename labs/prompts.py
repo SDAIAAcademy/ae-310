@@ -1,11 +1,11 @@
-"""The instructions Qayd was piloted with, in parts, so a lab can add one part at a time."""
+"""The instructions the registration assistant was piloted with, in parts, so a lab can add one part at a time."""
 
 from __future__ import annotations
 
 import chamber as C
 
 # Version 0: what the pilot started with. No schema, no code table, no rules, no examples.
-V0 = "You are Qayd, the registration assistant of Al-Bayraq Chamber of Commerce. Turn each request into a call to the registry."
+V0 = "You are the registration assistant of a chamber of commerce. Turn each request into a call to the registry."
 
 
 def signatures() -> str:

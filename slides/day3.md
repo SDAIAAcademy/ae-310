@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -59,10 +59,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Session 1*
 
 - Configure a low-rank adapter: rank, scaling and target modules
+- Measure catastrophic forgetting after narrow fine-tuning, full or with an adapter, on checks the tuning set does not cover
 - Train an adapter with a short schedule and log the run
 - Read training and validation loss curves and name what they show
 
-#### [day3#what-the-base-does] The base knows the task and writes it in the wrong form
+#### [day3#what-the-base-does] The base writes calls in the wrong form, and often copies the number wrong
 
 *Before any training*
 
@@ -72,7 +73,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 **wanted:** \<tool_call> {"name": "issue_certificate", "arguments": {"cr_number": "4042480051", "kind": "membership"}} \</tool_call>
 
-On the 120 validation requests the base produces **0 valid calls**. In its old format it has the content right on 85 of the 101 requests that need a registry call.
+On the 120 validation requests the base produces **3 valid calls**. In its old format it has the content right on 41 of the 101 requests that need a registry call; most of its misses (46 of 60) are a registration number copied wrong.
 
 #### [day3#full-tuning-cost] Full fine-tuning moves every weight, and keeps a copy per task
 
@@ -97,11 +98,11 @@ On the 120 validation requests the base produces **0 valid calls**. In its old f
 - B starts at zero, so at step 0 the adapted model **is** the base
 - Which matrices get an adapter is a setting: today, the query and value projections of every attention layer
 
-#### [day3#what-trains] 1.6% of the parameters train
+#### [day3#what-trains] 1.7% of the parameters train
 
 *Lab 3.1 · task 1*
 
-- **1,001,728** parameters in the course model, all frozen
+- **959,232** parameters in the course model, all frozen
 - **16,384** in a rank-8 adapter on 8 matrices
 - **68 KB** the adapter on disk: the only file you ship per task
 
@@ -133,13 +134,13 @@ for step in range(steps):
 
 | Step | Training loss | Validation loss |
 | --- | --- | --- |
-| 25 | 0.070 | 0.032 |
-| 50 | 0.041 | 0.020 |
-| 100 | 0.044 | 0.016 |
-| 150 | 0.029 | 0.014 |
-| 200 | 0.031 | 0.012 |
-| 250 | 0.034 | 0.013 |
-| 300 | 0.028 | 0.012 |
+| 25 | 0.102 | 0.070 |
+| 50 | 0.084 | 0.060 |
+| 100 | 0.093 | 0.057 |
+| 150 | 0.052 | 0.053 |
+| 200 | 0.068 | 0.053 |
+| 250 | 0.055 | 0.053 |
+| 300 | 0.052 | 0.052 |
 
 - **Both fall together:** the adapter is learning the task
 - **Training falls, validation rises:** it is memorising the set. Stop earlier, or look for near-copies
@@ -151,11 +152,27 @@ for step in range(steps):
 
 | Item | Value |
 | --- | --- |
-| Base, right | 0 of 120 |
+| Base, right | 3 of 120 |
 | Adapter, valid calls | 92 of 120 |
-| Adapter, right | 85 of 120 |
+| Adapter, right | 63 of 120 |
 
 The registry accepts a call or it does not. A lower loss means the right tokens became more likely on average; one wrong digit in a registration number is a small loss and a rejected call.
+
+#### [day3#narrow-tuning-forgets] Narrow tuning wears away what it never practises
+
+*Catastrophic forgetting · measured on the course model*
+
+| Same 661 examples, 300 steps | Right calls, of 120 | General check, of 200 | Refusals, of 60 |
+| --- | --- | --- | --- |
+| Base, no tuning | 3 | 200 | 60 |
+| Full fine-tuning, learning rate 0.0002 | 64 | 200 | 60 |
+| Full fine-tuning, learning rate 0.001 | 67 | 132 | 23 |
+| Rank-8 adapter, learning rate 0.002 (Lab 3.1) | 63 | 162 | 27 |
+
+- Nothing in the tuning set rewards translating, counting or refusing
+- Same task score, very different damage: **how far the weights move** decides what is lost
+- Adapters are the usual first remedy: published comparisons find they forget less
+- A frozen base limits what **can** change, not what **does**: check after every run
 
 #### [day3#run-log] An adapter without its run log cannot be reproduced
 
@@ -164,9 +181,9 @@ The registry accepts a call or it does not. A lower loss means the right tokens 
 ```json
 // file: adapters/registry-16bit/run_log.json
 {"tier": "tiny", "steps": 300, "lr": 0.002, "batch": 8, "schedule": "cosine", "seed": 310,
- "train_rows": 661, "val_rows": 120, "trainable": 16384, "seconds": 115,
+ "train_rows": 661, "val_rows": 120, "trainable": 16384, "seconds": 138,
  "curve": [{"step": 25, "train_loss": …, "val_loss": …}, …],
- "val": {"right": 85, "of": 120}}
+ "val": {"right": 63, "of": 120}}
 ```
 
 - Beside it: the base and its precision, the tuning set (the dataset card), the code version
@@ -189,7 +206,7 @@ Lab 3.1 · 25 min
 
 Train a low-rank adapter on the supplied tuning set, read its training and validation loss, score it against the base on validation requests, and save the adapter with its run log.
 
-[D3_1_lora_adapter.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_1_lora_adapter.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_1_lora_adapter.ipynb)
 
 - [ ] Load the base and count what trains (4 min)
 - [ ] Score the base on validation requests (4 min)
@@ -261,10 +278,10 @@ rounded = levels[nearest] * scale                     # what the model computes 
 
 |  | 16-bit base | 4-bit base |
 | --- | --- | --- |
-| Base weights (course model) | 1.91 MB | 0.85 MB |
-| Untrained, valid calls of 120 | 0 | 0 |
-| Final validation loss | 0.0124 | 0.0125 |
-| Validation requests right, of 120 | 85 | 87 |
+| Base weights (course model) | 1.83 MB | 0.77 MB |
+| Untrained, valid calls of 120 | 3 | 3 |
+| Final validation loss | 0.0524 | 0.0534 |
+| Validation requests right, of 120 | 63 | 63 |
 
 > **Why not 4 to 1?** The embedding table stays at 16 bits, and in a model this small it is a large share. In a model of billions of parameters the linear layers dominate and the ratio approaches the arithmetic.
 
@@ -285,7 +302,7 @@ Lab 3.2 · 25 min
 
 Do the memory arithmetic for 16 and 4 bits, train the same adapter on a 4-bit base, and compare memory, time and score with the supplied 16-bit run.
 
-[D3_2_four_bit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_2_four_bit.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_2_four_bit.ipynb)
 
 - [ ] Memory arithmetic for 16 and 4 bits (6 min)
 - [ ] Load the 4-bit base and score it untrained (4 min)
@@ -322,9 +339,9 @@ Do the memory arithmetic for 16 and 4 bits, train the same adapter on a 4-bit ba
 
 | Validation right, of 120 | lr 0.0002 | lr 0.002 | lr 0.02 | Trainable |
 | --- | --- | --- | --- | --- |
-| Rank 2 | 1 | 86 | 83 | 4,096 |
-| Rank 8 | 21 | 85 | 86 | 16,384 |
-| Rank 32 | 85 | **?** | 8 | 65,536 |
+| Rank 2 | 7 | 64 | 65 | 4,096 |
+| Rank 8 | 21 | 63 | 61 | 16,384 |
+| Rank 32 | 55 | **?** | 6 | 65,536 |
 
 Read it by column, then by row. Which setting moves the score more?
 
@@ -332,11 +349,11 @@ Read it by column, then by row. Which setting moves the score more?
 
 *How much of the table is real?*
 
-- The same setting and seed, run twice here: 85 and 89 of 120
+- The same setting and seed, run twice here: 63 and 64 of 120
 - A sweep read to the last digit chooses noise
 - The honest table has several seeds per cell, or an interval
 
-- **The lab's rule.** The highest validation score; among runs within 4 requests of the best, the one with the fewest trainable parameters. Chosen: **rank 2 at 0.002**, 86 of 120.
+- **The lab's rule.** The highest validation score; among runs within 4 requests of the best, the one with the fewest trainable parameters. Chosen: **rank 2 at 0.02**, 65 of 120.
 
 #### [day3#choose-on-validation] Choose on validation requests; the test set stays closed until Day 4
 
@@ -354,11 +371,11 @@ Read it by column, then by row. Which setting moves the score more?
 
 | Item | Value |
 | --- | --- |
-| Rank 2 · 4,096 parameters | best 86 of 120 |
-| Rank 8 · 16,384 parameters | best 86 of 120 |
-| Rank 32 · 65,536 parameters | best 88 of 120 |
+| Rank 2 · 4,096 parameters | best 65 of 120 |
+| Rank 8 · 16,384 parameters | best 63 of 120 |
+| Rank 32 · 65,536 parameters | best 62 of 120 |
 
-Best score of each rank over the learning rates, the missing cell included. From rank 2 to rank 32: sixteen times the parameters for 2 more requests of 120, which is inside the noise.
+Best score of each rank over the learning rates, the missing cell included. From rank 2 to rank 32: sixteen times the parameters for 3 fewer requests of 120, which is inside the noise.
 
 #### [day3#budget-a-sweep] A sweep has a budget, and data usually beats it
 
@@ -387,7 +404,7 @@ Lab 3.3 · 25 min
 
 Read the supplied sweep of rank and learning rate, predict and run the one setting it lacks, and choose a setting on the validation set with a reason.
 
-[D3_3_sweep.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_3_sweep.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_3_sweep.ipynb)
 
 - [ ] Read the supplied sweep (6 min)
 - [ ] Predict the missing setting (3 min)
@@ -430,13 +447,13 @@ Read the supplied sweep of rank and learning rate, predict and run the one setti
 | Arabic-Indic digits | 17 | 129 |
 | Wrong labels (answer key) | 0 | 16 |
 
-The corrections sit where Qayd failed, because that is why the desk corrected them. The teacher's set has the mix of real requests.
+The corrections sit where the assistant failed, because that is why the desk corrected them. The teacher's set has the mix of real requests.
 
 #### [day3#short-schedule] A short schedule is enough for one consistent behaviour
 
 *Lab 3.4 · task 2*
 
-**200 steps** on 841 teacher calls: validation loss 0.0282 → 0.0143 in 61 s
+**200 steps** on 841 teacher calls: validation loss 0.0694 → 0.0519 in 69 s
 
 - Many consistent examples of the same decision: the student needs few passes
 - Longer schedules buy memorisation of individual labels, the wrong ones included
@@ -448,11 +465,11 @@ The corrections sit where Qayd failed, because that is why the desk corrected th
 
 | Validation slice | Requests | Corrections only | Distilled |
 | --- | --- | --- | --- |
-| Plain | 71 | 46 | 49 |
-| Escalation | 19 | 18 | 19 |
-| Two registration numbers | 12 | 4 | 6 |
-| Arabic-Indic digits | 22 | 14 | 14 |
-| All | 120 | 81 | 86 |
+| Plain | 71 | 31 | 34 |
+| Escalation | 19 | 19 | 19 |
+| Two registration numbers | 12 | 3 | 3 |
+| Arabic-Indic digits | 22 | 7 | 7 |
+| All | 120 | 59 | 62 |
 
 > **A slice of 12 requests moves by 8 points for each request.** The table says where to look, not how large a difference is.
 
@@ -462,7 +479,7 @@ The corrections sit where Qayd failed, because that is why the desk corrected th
 
 - **16** wrong labels among the 841 kept (1.9%)
 - **0** of those requests the student answers with the teacher's wrong call
-- **12** it answers correctly although its label was wrong
+- **6** it answers correctly although its label was wrong
 
 > **A scattered error is outvoted. A systematic one is the lesson.** If the teacher is wrong every time on one kind of request, the student learns exactly that.
 
@@ -471,7 +488,7 @@ The corrections sit where Qayd failed, because that is why the desk corrected th
 *Three questions before you distil*
 
 - **Is the teacher better?** On this behaviour, measured on the same requests (Lab 1.1). A teacher that fails the same way has nothing to teach.
-- **May its outputs train a model?** The licence of an open-weight teacher, or the terms of a hosted one. Read them as you read the student's licence on Day 1.
+- **May its outputs train a model?** The licence of an open-weight teacher, or the terms of a hosted one. Record them in the same licence line as the base model's.
 - **May the requests reach it?** Restricted requests may not go to a hosted teacher. Run the teacher on your own servers, or label synthetic and masked requests.
 
 #### [day3#check-distil] Where do you fix it?
@@ -491,7 +508,7 @@ Lab 3.4 · 25 min
 
 Train the student on the larger model's filtered tool calls with a short schedule and compare it, slice by slice, with the supplied adapter trained on staff corrections alone.
 
-[D3_4_distil.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_4_distil.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D3_4_distil.ipynb)
 
 - [ ] Compare the two tuning sets (4 min)
 - [ ] Train the student on the teacher's filtered calls (9 min)

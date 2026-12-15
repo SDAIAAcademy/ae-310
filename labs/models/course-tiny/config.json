@@ -28,5 +28,5 @@
   "tie_word_embeddings": true,
   "transformers_version": "5.23.0",
   "use_cache": true,
-  "vocab_size": 1929
+  "vocab_size": 1597
 }
