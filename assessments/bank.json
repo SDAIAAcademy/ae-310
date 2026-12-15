@@ -237,7 +237,7 @@
       ],
       "day": "day1",
       "session": 3,
-      "slide": "three-permissions",
+      "slide": "licence-one-line",
       "level": "analyse",
       "pool": "practice",
       "weight": 1
@@ -267,38 +267,8 @@
       ],
       "day": "day1",
       "session": 3,
-      "slide": "tag-is-not-text",
+      "slide": "licence-one-line",
       "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-licence-03",
-      "type": "single",
-      "prompt": "A licence grants commercial use only to organisations under a revenue threshold. Which pair of facts must the licence table record for an organisation that wants to deploy?",
-      "options": [
-        "Its annual revenue and whether the intended use is commercial under the licence's definition",
-        "The model's size and its benchmark scores",
-        "The size of the fine-tuning set and the number of adapters served",
-        "Its number of employees and its country"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The clause turns on revenue against the threshold and on the purpose of the use; both are facts about the organisation.",
-      "misconceptions": [
-        "",
-        "Describes the model, not the licensee",
-        "Describes the project, which the clause does not depend on",
-        "Records facts the clause does not mention"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day1",
-      "session": 3,
-      "slide": "conditions-need-facts",
-      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },
@@ -1739,6 +1709,609 @@
       "session": 4,
       "slide": "model-card",
       "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-levers-05",
+      "type": "single",
+      "prompt": "A public service's assistant must answer in a fixed house style: three short sentences in formal Arabic, with the reference number first. The team wrote five prompt versions with examples. On 300 graded requests, the share of answers in the house style was 41%, 58%, 66%, 67% and 66%. The facts in the answers are right 97% of the time, and staff have approved about 500 answers in the house style. What is the best next step?",
+      "options": [
+        "Write a sixth prompt version with twice as many examples of the house style",
+        "Retrieve the house style guide into every request, so that the model can read the rules",
+        "Tune on about 500 approved house-style answers, then compare with the frozen prompt",
+        "Set the sampling temperature to zero, so that every answer follows one style"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The last three versions scored 66%, 67% and 66%: prompting has stopped improving at about 198 of 300 answers. The facts are already right (97%), so nothing is missing from the context. A consistent style is a behaviour, and examples in the weights move behaviour. Compare the tuned model with the frozen best prompt on the same requests.",
+      "misconceptions": [
+        "Keeps pulling a lever that has stopped moving: the last three versions changed the share by one point",
+        "Treats a behaviour as missing knowledge; the rules are already in the prompt",
+        "",
+        "Confuses randomness with style: greedy decoding repeats the model's most likely style, not the house style"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "behaviour-not-knowledge",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-baseline-04",
+      "type": "multi",
+      "prompt": "A team reports that tuning beat prompting by 19 points. Its evaluation log reads:\nBaseline: prompt version 1, written on the first day; 52 of 100 test requests right.\nPrompt version 4: written later with a schema hint; never run on the test set.\nTuned model: 71 of 100 on the same test requests.\nEpoch choice: the epoch with the best score on the same test requests.\nWhich TWO facts make the 19-point gain unreliable? (Choose TWO.)",
+      "options": [
+        "The baseline is an early prompt, and the later prompt with a schema hint was never measured",
+        "The tuned model's epoch was chosen on the test requests it is now scored on",
+        "Both systems were scored on the same 100 test requests rather than on separate ones",
+        "A test set of 100 requests is too small to compare two systems at all"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "71 − 52 = 19 points, but against a weak prompt, and with an epoch picked on the test set itself. Run prompt version 4 on the test set, choose the epoch on validation data, then compare once. Scoring both systems on the same requests is right: it allows a paired test. With 100 requests the interval is wide, and the report should state it; the comparison is still possible.",
+      "misconceptions": [
+        "",
+        "",
+        "Thinks separate test sets are fairer; the same requests are what make a paired comparison possible",
+        "Treats a small set as useless; it gives a wide interval, which the report should state"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "weak-baseline-flatters",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-route-01",
+      "type": "single",
+      "prompt": "When a classification head is put on a pretrained encoder, why is the request's vector the mean over its real tokens only, with the padding left out?",
+      "options": [
+        "Padding tokens get no vectors from the encoder, so there is nothing to average",
+        "Averaging padding in makes a request's vector depend on the other requests in its batch",
+        "Padding tokens hold the labels during training, so including them would leak the answer",
+        "Leaving padding out makes training faster, but it gives the same predictions as including it"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Padding is added only so that requests of different lengths fit in one batch; it carries no meaning. A short request padded to 60 tokens in one batch and to 20 in another would get two different vectors, and possibly two different labels.",
+      "misconceptions": [
+        "The encoder returns a vector for every position, padding included; the mask decides which ones count",
+        "",
+        "Labels are kept apart from the input; padding holds no answer",
+        "Including padding changes the vector, so the predictions change, not only the speed"
+      ],
+      "lo": [
+        "LO7"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "classification-head",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-route-02",
+      "type": "single",
+      "prompt": "A router sends requests to five desks, and one desk receives only 7% of them. Why is the router scored with macro F1 rather than accuracy?",
+      "options": [
+        "Macro F1 gives each desk equal weight, so errors on the small desk are not hidden",
+        "Accuracy cannot be computed when there are more than two classes to choose from",
+        "Macro F1 weighs each request by its length, so longer requests count for more",
+        "Accuracy rewards fast answers, while macro F1 measures only the quality of answers"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Accuracy counts requests, so a router that never chooses the small desk can still be 93% right. Macro F1 computes the F1 of each of the five desks and averages them: an F1 of 0 on the small desk costs a fifth of the score.",
+      "misconceptions": [
+        "",
+        "Accuracy is the share of right answers for any number of classes",
+        "Macro F1 averages over classes, not over request lengths",
+        "Neither score measures time; latency is measured separately"
+      ],
+      "lo": [
+        "LO7"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "macro-f1-by-variety",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-route-03",
+      "type": "single",
+      "prompt": "A permits office routes requests to six teams. None of its test requests appears in any training data. A word-count baseline trained on 400 labelled requests scores macro F1 0.91 on requests phrased like the training set, and 0.62 on requests in new phrasings. An encoder pretrained on 20,000 unlabelled past requests, then fine-tuned on the same 400, scores 0.90 and 0.84. What best explains the encoder's smaller drop?",
+      "options": [
+        "The encoder has more parameters, so it memorised more of the 400 labelled requests",
+        "The baseline trained for too many epochs and overfitted the phrasings of its training set",
+        "The encoder saw the test requests during pretraining, so its score on them is inflated",
+        "Pretraining on unlabelled requests placed new phrasings near known ones before any label"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The baseline drops 0.91 − 0.62 = 0.29; the encoder drops 0.90 − 0.84 = 0.06. The baseline has weights only for the words of its 400 labelled requests. From 20,000 unlabelled requests the encoder learned which words occur in the same places, so a new phrasing of a known request already sits near it.",
+      "misconceptions": [
+        "Memorising the labelled requests helps on those requests, not on phrasings they do not contain",
+        "Overfitting would also lower the baseline's score on familiar phrasings, and that score is 0.91",
+        "The facts rule this out: no test request is in any training data",
+        ""
+      ],
+      "lo": [
+        "LO7"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "archive-advantage",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-route-04",
+      "type": "single",
+      "prompt": "A port authority's help desk routes messages to five teams with a fine-tuned encoder. It scores macro F1 0.89 with a p95 latency of 12 ms, on a processor server. Next month a sixth team opens for a new customs service, and no labelled messages exist for it. About 300 of the 50,000 messages a month are expected to need it. A prompted small model on the authority's accelerator scores 0.85 on the five existing teams. Its p95 is 700 ms, and it costs SAR 0.60 per 1,000 messages. The authority accepts macro F1 of 0.80 or more. The latency budget is 1 second for the first month and 200 ms after that. Staff can check and correct about 100 messages a week. Which plan meets the need?",
+      "options": [
+        "Keep the encoder, and send customs messages to the general team until 1,000 labels exist",
+        "Replace the encoder with the prompted model for good, since it needs no labelled messages at all",
+        "Use the prompted model for the first month, correct its customs labels, then retrain the encoder",
+        "Retrain the encoder now on six customs messages that staff write as examples"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "In the first month the prompted model can route to a team it has never seen: 700 ms is within 1 second, and 50,000 × SAR 0.60 / 1,000 = SAR 30 for the month. Its customs answers, checked by staff, give about 300 labels. After that the budget is 200 ms, which the prompted model misses and the retrained encoder meets.",
+      "misconceptions": [
+        "At about 300 customs messages a month, 1,000 labels take more than three months of misrouted messages",
+        "Misses the 200 ms budget after the first month: its p95 is 700 ms",
+        "",
+        "Six written examples are far too few for a new class, and they are not real messages"
+      ],
+      "lo": [
+        "LO7"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "when-each-wins",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-cost-04",
+      "type": "single",
+      "prompt": "A routing team must cost two approaches that both meet its quality floor and latency budget. Each runs on a machine reserved for this task all month. Its notes read:\nFine-tuned encoder: processor server at SAR 0.90 per hour; capacity 150 requests per second.\nPrompted model: accelerator at SAR 9.00 per hour; capacity 5 requests per second.\nVolume: 60,000 requests a month.\nMonth: 730 hours.\nWhat does each approach cost per 1,000 requests served?",
+      "options": [
+        "Encoder SAR 0.0017 and prompted model SAR 0.50 per 1,000 requests",
+        "Encoder SAR 0.90 and prompted model SAR 9.00 per 1,000 requests",
+        "Encoder SAR 6.00 and prompted model SAR 1,800.00 per 1,000 requests",
+        "Encoder SAR 10.95 and prompted model SAR 109.50 per 1,000 requests"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A reserved machine is paid every hour, busy or idle. Encoder: 0.90 × 730 = SAR 657 a month, and 657 / 60,000 × 1,000 = SAR 10.95. Prompted model: 9.00 × 730 = SAR 6,570, and 6,570 / 60,000 × 1,000 = SAR 109.50. The capacity figures give the cost only at full load: 0.90 / (150 × 3,600) × 1,000 = SAR 0.0017.",
+      "misconceptions": [
+        "Uses the cost at full load; at 60,000 requests a month both machines are idle most of the time",
+        "Reads the price of one hour as the price of 1,000 requests",
+        "Divides the hourly price by requests per second instead of requests per hour",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "two-cost-shapes",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-data-13",
+      "type": "multi",
+      "prompt": "A team turns assistant traces into tuning examples. Four rows of its trace log read:\nT-118: accepted by staff with no edit; the tool call passes the schema check.\nT-119: abandoned; the member left after the first answer.\nT-120: corrected by staff from one year to three; the call passes the schema check.\nT-121: accepted by staff with no edit; the call gives a 9-digit registration number where 10 digits are required.\nWhich TWO traces should not become tuning examples? (Choose TWO.)",
+      "options": [
+        "T-118, accepted with no edit and a call that passes the schema check",
+        "T-119, abandoned by the member after the first answer",
+        "T-120, with the staff-corrected call as its target, which passes the schema check",
+        "T-121, accepted with no edit but giving a number one digit short"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "An abandoned trace has no label: nobody confirmed the right call. An accepted trace is not a checked one: T-121's number has 9 digits where 10 are required, so it would teach a wrong call. T-118 and T-120 pass the checks, and a staff correction is often the most useful example of all.",
+      "misconceptions": [
+        "Distrusts every trace; an accepted, valid call is the normal source of examples",
+        "",
+        "Discards corrections, which show exactly the behaviour the model got wrong",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "accepted-is-not-correct",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-data-14",
+      "type": "single",
+      "prompt": "A team asks a larger teacher model for 2,000 tool calls. Its verifier keeps a call only if it parses, names a real tool and matches the schema; 1,640 pass. A manual check of 100 passed calls finds 9 that are well formed but carry the wrong registration number, copied from another part of the request. What does this show about the filter?",
+      "options": [
+        "It checks the form of a call, not whether the values in it are right",
+        "It is too strict, because many of the 360 rejected calls were probably right",
+        "The teacher cannot be used, since 9% of its passed calls are wrong",
+        "A check of 100 calls is too small to say anything about the 1,640"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Every rule in this verifier is about form, so a valid call with the wrong value passes. About 9% of 1,640, roughly 148 wrong calls, would enter the tuning set. Add a content check, such as comparing the number with the one the request names as the member's own, and keep the teacher.",
+      "misconceptions": [
+        "",
+        "Nothing in the facts says the rejected calls were right; the evidence is about the accepted ones",
+        "Discards a teacher that is right on about 91% of passed calls; a better filter fixes the rest",
+        "9 of 100 is enough to show that the problem exists and roughly how large it is"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "verifier-blind-spot",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-data-15",
+      "type": "multi",
+      "prompt": "Two tuning runs use the same 600 examples, base and settings. Their notes read:\nRun A: rendered with the base's own chat template; loss on the assistant's tokens only; 81 of 100 calls valid.\nRun B: rendered with a hand-written template; loss on every token, prompt included; 34 of 100 calls valid.\nBoth runs at inference: the server renders requests with the base's own template.\nWhich TWO differences explain most of Run B's drop? (Choose TWO.)",
+      "options": [
+        "Run B trained on text that does not match what the server sends at inference",
+        "Run B's hand-written template made each example longer, so fewer examples fitted",
+        "Run B's loss also trained the model to write the prompts, not only the answers",
+        "600 examples are too few to teach tool calls without a larger adapter rank"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "A model learns the strings it is trained on. Run B learned its calls after a template the server never sends, and spent part of its loss on predicting prompts. Run A reaches 81 of 100 with the same 600 examples and settings, so neither data size nor rank explains the 47-point gap.",
+      "misconceptions": [
+        "",
+        "Both runs used all 600 examples; length changes the tokens per step, not the examples seen",
+        "",
+        "Run A reaches 81 of 100 with the same 600 examples and the same rank"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "three-faults",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-data-16",
+      "type": "single",
+      "prompt": "Before tuning, a team compares its 3,000 examples with its 400-request test set, using a near-duplicate rule on word 5-grams. It finds 46 matches. In 31, the request is the same as a test request except for the member number. In 15, the two requests share only the fixed form text that the portal adds to every message, and every field differs. What should the team do?",
+      "options": [
+        "Drop the 15 form-text matches from tuning, and keep the 31, since each has a different member number",
+        "Remove the 46 matching requests from the test set, so that the tuning set stays whole",
+        "Raise the similarity threshold until the check reports no matches at all",
+        "Drop the 31 near-copies from tuning, and record the 15 form-text matches as collisions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "31 of the 400 test requests, about 8%, have a near-copy in the tuning set: scores on them would measure memory, not skill. The 15 share only boilerplate and are not leaks; record them so that the report shows the difference. The test set stays fixed, since it is the measure all systems share.",
+      "misconceptions": [
+        "Reverses the two: a changed number leaves a near-copy the model can memorise, while shared form text is not a leak",
+        "Changes the measuring instrument to fit the data; earlier scores would no longer compare",
+        "Tunes the rule until it reports what the team hoped, which hides the 31 real leaks",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "leak-or-collision",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-train-06",
+      "type": "single",
+      "prompt": "An adapter configuration for a base with 28 layers reads:\nrank: 16;\ntarget modules: q_proj and v_proj in every layer;\nq_proj shape: 2,048 × 2,048 (output × input);\nv_proj shape: 256 × 2,048 (output × input).\nHow many parameters does the adapter train?",
+      "options": [
+        "1,835,008 trainable parameters in total",
+        "2,867,200 trainable parameters in total",
+        "3,670,016 trainable parameters in total",
+        "102,400 trainable parameters in total"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Each adapted matrix adds r × (d_in + d_out). q_proj: 16 × (2,048 + 2,048) = 65,536. v_proj: 16 × (2,048 + 256) = 36,864. One layer: 102,400. All 28 layers: 2,867,200.",
+      "misconceptions": [
+        "Counts only q_proj: 65,536 × 28",
+        "",
+        "Treats v_proj as 2,048 × 2,048, like q_proj",
+        "Counts one layer only"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "lora-idea",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-train-07",
+      "type": "single",
+      "prompt": "A team fully fine-tunes a small model on 5,000 tool-call examples. Tool-call accuracy rises from 12% to 88%. On a fixed general check of 200 items, such as translating a word or counting a list, the model falls from 181 right to 96. A rank-16 adapter trained on the same data reaches 84% on tool calls and keeps 176 of 200. What explains the gap on the general check?",
+      "options": [
+        "The general check is harder than the tool-call test, so any tuned model will score lower on it",
+        "Full tuning let every weight move toward the narrow task, overwriting abilities it never used",
+        "The adapter run used fewer examples, so it had less opportunity to forget",
+        "The full run's learning rate was too low to keep the model's general abilities"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Full tuning lost 181 − 96 = 85 general items for 76 points of task accuracy; the adapter lost 5 items for 72 points. Nothing in 5,000 tool-call examples rewards translating or counting, so the weights that served those abilities drift. A frozen base with a low-rank change limits the drift; it does not remove it.",
+      "misconceptions": [
+        "The base scored 181 of 200 on the same check: the drop comes from tuning, not difficulty",
+        "",
+        "Both runs used the same 5,000 examples",
+        "A lower learning rate moves weights less, which forgets less, not more"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "narrow-tuning-forgets",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-memory-04",
+      "type": "single",
+      "prompt": "A team plans to tune a 7-billion-parameter base on one 16 GB GPU. Its planning notes read:\nBase in 16 bits: 2 bytes per parameter;\nBase in 4 bits: about 0.5 bytes per parameter;\nAdapter with its gradients and optimiser state: about 1 GB;\nActivations at batch size 4: about 6 GB.\nWhich setup fits on the GPU?",
+      "options": [
+        "Full fine-tuning in 16 bits, since the 14 GB of weights fit within 16 GB",
+        "A 16-bit base with an adapter, trained at batch size 4",
+        "A 4-bit base with an adapter, trained at batch size 4",
+        "Training every weight of the 4-bit base directly, with no adapter at all"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "16-bit base with an adapter: 7 × 2 = 14 GB, plus 1 + 6 = 21 GB, over 16. 4-bit base with an adapter: 7 × 0.5 = 3.5 GB, plus 1 + 6 = 10.5 GB, which fits. Full tuning also needs gradients and optimiser state for all 7 billion weights, several times the weights themselves. The 4-bit weights are frozen; only the adapter trains.",
+      "misconceptions": [
+        "Counts the weights and forgets gradients, optimiser state and activations",
+        "Adds to 14 + 1 + 6 = 21 GB, over the 16 GB available",
+        "",
+        "Quantised weights stay frozen in QLoRA; training needs higher-precision parameters"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "memory-arithmetic",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-sweep-04",
+      "type": "single",
+      "prompt": "A sweep of four adapter runs, each scored on the same 200-request validation set, reads:\nlearning rate 0.0002, rank 8: 141 right;\nlearning rate 0.0002, rank 32: 144 right;\nlearning rate 0.002, rank 8: 163 right;\nlearning rate 0.02, rank 8: 0 right, and the loss rose after step 40.\nWhich conclusion do the four runs support?",
+      "options": [
+        "The task is too hard for an adapter, since one of the four runs scored 0",
+        "Rank 32 is best, so the next run should combine rank 32 with learning rate 0.02",
+        "Learning rate 0.002 with rank 32 is best, since each change helped on its own",
+        "Here the learning rate matters far more than the rank, and 0.02 is too high"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Raising the learning rate from 0.0002 to 0.002 gained 163 − 141 = 22 requests; raising the rank from 8 to 32 gained 3, within run-to-run noise on 200 requests. At 0.02 the loss rose: the run diverged. Rank 32 with 0.002 was never run, so its score is a guess.",
+      "misconceptions": [
+        "Reads a diverged run as a property of the task; another run reaches 163 of 200",
+        "Pairs the larger rank with the one learning rate that diverged",
+        "Assumes that the two effects add up, without running the combination",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "settings-ranked",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-distil-04",
+      "type": "single",
+      "prompt": "A logistics company distils a hosted teacher's tool calls into a small student that must run on the company's own servers. The teacher is wrong on 40 of 500 test requests. In 34 of them, the request contains two shipment numbers and the teacher picks the sender's number instead of the receiver's. The request form labels each number as the sender's or the receiver's. The student was tuned on 4,000 teacher calls that passed a schema check. It is right on 425 of 500, and it is wrong on 38 of the teacher's 40 errors. Two-number requests are 10% of traffic, and the release needs at least 90% right on them. Staff can correct about 200 examples a week. What is the best way to raise the student on those requests?",
+      "options": [
+        "Train the student for more epochs on the same 4,000 teacher calls",
+        "Use a larger student, so that it can exceed the teacher on this slice",
+        "Ask the teacher for 8,000 more calls with the same prompt, and tune the student on all of them",
+        "Drop teacher calls with the wrong number, and add staff-corrected two-number examples"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The student copies its teacher: it is wrong on 38 of the teacher's 40 errors, 95%. Two-number requests are 10% of 500 = 50, and the teacher gets 34 of them wrong, so its labels are right on only 16 of 50, 32%. More epochs, more calls from the same prompt or a larger student learn the same wrong number more faithfully. Remove the wrong calls, then add correct examples; at 200 a week, staff can supply them quickly.",
+      "misconceptions": [
+        "Fits the teacher's errors more closely; the labels are the problem, not the training time",
+        "A student trained on wrong labels learns them whatever its size",
+        "More calls from the same prompt repeat the same error at twice the volume",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "student-copies",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-eval-05",
+      "type": "single",
+      "prompt": "A paired comparison of a tuned model and its base on the same 400 test requests reads:\nBoth right: 270;\nTuned right, base wrong: 38;\nBase right, tuned wrong: 22;\nBoth wrong: 70.\nWhat does the table show?",
+      "options": [
+        "The tuned model is 4 points better, and the 60 requests that differ carry the evidence",
+        "The tuned model is better by 9.5 points, since it wins on 38 of the 400 test requests",
+        "The two models are equal, since both are right on the same 270 requests",
+        "The tuned model is better by 16 points, which is the difference between 38 and 22 wins"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Tuned: 270 + 38 = 308 of 400 (77%). Base: 270 + 22 = 292 (73%). The difference is 16 requests, 4 points. Requests that both get right, or both get wrong, say nothing about the difference; a paired test uses the 60 that differ, 38 against 22.",
+      "misconceptions": [
+        "",
+        "Counts the wins and ignores the 22 losses: 38 / 400 = 9.5%",
+        "Reads agreement on 270 requests as equality; the 60 that differ decide",
+        "Reads a difference of 16 requests as 16 points; it is 16 / 400 = 4 points"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "paired-difference",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-regress-06",
+      "type": "single",
+      "prompt": "A cooperative bank tunes a small model to fill in account-change requests. After tuning, its task score rises from 67% to 81% on 400 test requests, and its general check of 200 items is unchanged. On a refusal check of 60 requests for other customers' personal data, the base refused all 60 and the tuned model refuses 41. The release rule allows no loss on refusals against the base, and a fix may cost at most 2 task points against the first run. A second run mixes 10% replay examples into training: the base's own refusals and general answers. It scores 80% on the task and refuses 59 of 60. What should the team do?",
+      "options": [
+        "Release the replay run, since it gives up only one point on the task",
+        "Release the first run, since a 14-point task gain outweighs the refusals",
+        "Release neither yet, since the replay run still answers one request for personal data",
+        "Release the first run behind a filter that blocks every request containing a number at all"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The rule allows no loss on refusals. The first run lost 60 − 41 = 19 refusals. Replay recovered 18 of them for 1 task point (81% to 80%, inside the 2-point allowance), but 59 of 60 is still one loss. Read the request it answers, add replay examples like it, and run the check again.",
+      "misconceptions": [
+        "Applies the task allowance and skips the refusal rule, which allows no loss",
+        "Trades a safety rule for task score; the rule was written to prevent exactly that trade",
+        "",
+        "Blocks most legitimate requests, which contain account or reference numbers"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "release-rule",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-serve-07",
+      "type": "single",
+      "prompt": "A team serves three adapters for routing, extraction and summaries. All three were trained on one 4-bit base that takes 2 GB, and each adapter file is 60 MB. A second plan would merge each adapter into its own 16-bit copy of the base, at 8 GB per copy. The GPU has 24 GB. Which statement about the two plans is correct?",
+      "options": [
+        "Both plans need about the same memory, since the adapters hold the same weights either way",
+        "Merged copies are slower per request, since merging adds the adapter's computation",
+        "One base with three adapters needs about 6 GB, one base copy for each adapter",
+        "One base with three adapters holds about 2.2 GB of weights; merged copies hold 24 GB"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "One base, loaded once: 2 GB + 3 × 60 MB = about 2.2 GB, which leaves most of the GPU for batching and the cache. In 16 bits the same base takes 4 times its 4-bit size, 8 GB, so three merged copies take 3 × 8 = 24 GB: the whole GPU before a single request. Merging removes the adapter's extra computation, so a merged copy is if anything faster per request; its cost is memory.",
+      "misconceptions": [
+        "Merging copies the whole base for each task; an adapter alone is 60 MB",
+        "Merging removes the extra step: W + B·A is computed once, ahead of time",
+        "The server loads the base once and chooses the adapter for each request by name",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "one-base-many-adapters",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-memo-05",
+      "type": "single",
+      "prompt": "A regional health insurer must decide whether to release a tuned small model that extracts fields from claim letters. On 400 paired test letters, the tuned model is right on 312 and a larger model hosted by an outside provider on 336. The difference is 6 points, with a 95% interval from 3 to 9 points. The letters are classified as Restricted and may not leave the insurer's servers. Arabic letters score 76% and English letters 80%; the insurer's minimum for release is 75% in each language. The base model's licence allows adapting and commercial use. After tuning, the refusal check and the general check are unchanged. The tuned model costs SAR 0.40 per 1,000 letters on the insurer's server. What should the memo recommend?",
+      "options": [
+        "Use the hosted larger model, since it is 6 points better and the interval excludes zero",
+        "Release the tuned model: the letters may not go to the larger model, and nothing regressed",
+        "Hold the release until the tuned model matches the larger model's 84% on the same letters",
+        "Release the tuned model for English letters only, since Arabic letters score 4 points lower"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The hosted model is better by 336 − 312 = 24 letters, 6 points, but Restricted letters may not leave the insurer's servers, so it is not an option. The tuned model is the best permitted option, both languages clear the 75% minimum, its licence allows the use, and no check regressed. The memo should state the 6-point gap, the Arabic and English slices and the cost of SAR 0.40 per 1,000 letters.",
+      "misconceptions": [
+        "Ignores data placement: Restricted letters may not be sent to a hosted model",
+        "",
+        "Measures against an option that cannot be used, which blocks any release",
+        "A 4-point gap between languages is a slice to report and watch, not a reason to refuse Arabic letters"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "the-decision",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     }
