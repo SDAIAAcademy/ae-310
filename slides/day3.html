@@ -57,7 +57,7 @@
     </ul>
     <div class="card c-teal"><h4>The adapter's bet</h4><p class="small mb0">The change a task needs is small and has structure. Freeze the base; learn only a low-rank correction to a few of its matrices.</p></div>
   </div>
-  <aside class="notes"><p>AE-301 introduced low-rank adapters as an idea; today they are trained. The three costs on the left are memory, storage and forgetting. Adapters address the first two directly and the third only partly, as Day 4 will show.</p><p>Sources: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021).</p></aside>
+  <aside class="notes"><p>AE-202 fine-tuned every weight of a small network; at the size of a language model that stops being free. The three costs on the left are memory, storage and forgetting. Adapters address the first two directly and the third only partly: after task 5 of the lab, a slide measures it beside full fine-tuning.</p><p>Sources: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021).</p></aside>
 </section>
 
 <section class="slide" id="lora-idea" data-label="The idea" data-lo="LO3">
@@ -143,6 +143,24 @@ for step in range(steps):
   </div>
   <p class="small mt">The registry accepts a call or it does not. A lower loss means the right tokens became more likely on average; one wrong digit in a registration number is a small loss and a rejected call.</p>
   <aside class="notes"><p>Exact match on the validation requests, the same grader as Day 1. The gap between valid and right is where to look next: these are well-formed calls with a wrong argument. Ask the room to guess which arguments before they open their own outputs.</p></aside>
+</section>
+
+<section class="slide" id="narrow-tuning-forgets" data-label="Forgetting" data-lo="LO3">
+  <div class="kicker">Catastrophic forgetting · measured on the course model</div>
+  <h2>Narrow tuning wears away what it never practises</h2>
+  <table class="t small">
+    <tr><th>Same 661 examples, 300 steps</th><th class="num">Right calls, of 120</th><th class="num">General check, of 200</th><th class="num">Refusals, of 60</th></tr>
+    <tr><td>Base, no tuning</td><td class="num">0</td><td class="num">200</td><td class="num">60</td></tr>
+    <tr><td>Full fine-tuning, learning rate 0.0002</td><td class="num">90</td><td class="num">183</td><td class="num">60</td></tr>
+    <tr><td>Full fine-tuning, learning rate 0.001</td><td class="num">89</td><td class="num">110</td><td class="num">12</td></tr>
+    <tr><td>Rank-8 adapter, learning rate 0.002 (Lab 3.1)</td><td class="num">85</td><td class="num">117</td><td class="num">26</td></tr>
+  </table>
+  <ul class="bullets small mt">
+    <li>Nothing in the tuning set rewards translating, counting or refusing, so nothing protects them</li>
+    <li>Same task score, very different damage: <b>how far the weights move</b> decides what is lost</li>
+    <li>A frozen base limits what <b>can</b> change, not what <b>does</b>: check after every run</li>
+  </ul>
+  <aside class="notes"><p>The authors' runs on a processor, scored with the checks of Lab 4.2: the general-ability check (copy, count, compare, name a language, translate a word) and the refusal check (requests for a member's personal data). Full fine-tuning trains all 1,001,728 parameters; the adapter trains 16,384. At a learning rate of 0.001 full tuning learned the task as well as at 0.0002, and lost 90 general items and 48 refusals on the way: this is catastrophic forgetting, and the narrower the tuning set, the more of the model it leaves unprotected. The adapter is trained at a higher learning rate because it starts from zero, and it lost a lot too. Published comparisons at matched task scores find that adapters learn less and forget less than full fine-tuning (Biderman et al.); on this tiny model a gentle full run did better than a hasty adapter. The lesson that survives both: measure what tuning was not meant to change. Day 4 adds replay, and the adapter can always be removed to give the base back.</p><p>Sources: Biderman et al., LoRA Learns Less and Forgets Less (2024); Kirkpatrick et al., Overcoming Catastrophic Forgetting in Neural Networks (2017).</p></aside>
 </section>
 
 <section class="slide" id="run-log" data-label="The run log" data-lo="LO3">
@@ -462,7 +480,7 @@ rounded = levels[nearest] * scale                     # what the model computes 
   <h2>Distillation needs a better teacher, usable outputs and data that may be sent</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>Is the teacher better?</h4><p class="small mb0">On this behaviour, measured on the same requests (Lab 1.1). A teacher that fails the same way has nothing to teach.</p></div>
-    <div class="card c-coral"><h4>May its outputs train a model?</h4><p class="small mb0">The licence of an open-weight teacher, or the terms of a hosted one. Read them as you read the student's licence on Day 1.</p></div>
+    <div class="card c-coral"><h4>May its outputs train a model?</h4><p class="small mb0">The licence of an open-weight teacher, or the terms of a hosted one. Record them in the same licence line as the base model's.</p></div>
     <div class="card c-purple"><h4>May the requests reach it?</h4><p class="small mb0">Restricted requests may not go to a hosted teacher. Run the teacher on your own servers, or label synthetic and masked requests.</p></div>
   </div>
   <aside class="notes"><p>The third card is the chamber's case: the requirement that made it choose a small model also limits how it may build the tuning set. The generative AI guideline for government asks that information classified Restricted or higher is kept out of prompts to public tools.</p><p>Sources: SDAIA, Generative AI Guidelines for Government; NDMO, Data Classification Policy.</p></aside>
