@@ -154,7 +154,8 @@ def fine_tune(epochs: int, lr: float = 1e-3):
     return model, log
 
 
-EPOCHS = Q.pick(12, 3)
+EPOCHS_FULL = 12
+EPOCHS = Q.pick(EPOCHS_FULL, 3)
 t0 = time.perf_counter()
 try:
     model, log = fine_tune(EPOCHS)
@@ -169,6 +170,12 @@ for e in log[::5] + [log[-1]]:
 kept = max(log, key=lambda e: e["val_macro_f1"])["epoch"]
 print(f"{source}: kept epoch {kept} of {len(log)} | {time.perf_counter() - t0:.0f} s | parameters trained: {E.count_params(model):,}")
 assert log[-1]["train_loss"] < log[0]["train_loss"]
+if Q.QUICK and source == "your run":
+    # A 3-epoch run checks that the code works; it is not a model to judge, and it can miss the floor on every variety.
+    print(f"⚡ Quick mode: {EPOCHS} epochs test your code, not the model. Tasks 3 to 5 use the supplied {EPOCHS_FULL}-epoch run,")
+    print("   so the table and the decision below are the full ones. Run without ADAPT_QUICK to judge your own run.")
+    model, _ = E.load_classifier(E.ENC_DIR / "desks-full.pt")
+    pred_enc, source = D.predict(model, xte), "supplied run"
 
 # %% [markdown]
 # 🔍 The validation score chose the epoch. Why not the test score, which you have right here?
