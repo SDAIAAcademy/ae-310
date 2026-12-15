@@ -224,4 +224,4 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 SDAIA Academy · AI Engineering Track · Model Adaptation: Fine-Tuning, Distillation and Small Models
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 0e55256
+Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit 0e55256
