@@ -7,10 +7,12 @@
 #
 # Day 1 · Session 4 (Cost and placement of the options) · 25 min.
 #
-# The director of member services, who will sign the decision, asks two questions: what does each option cost per
-# thousand requests, and where is a member's request processed? You estimate both for a large hosted
-# model and for a tuned small model on the chamber's own accelerator, find the volume at which they cost
-# the same, and write down what the numbers do and do not decide.
+# The director of member services, who will sign the decision, asks what tuning costs and what it saves.
+# You measure what a tuned model no longer sends with each request, price that saving where tokens are
+# paid, spread the one-off cost of tuning over the requests one version of the adapter serves, and set
+# both beside the two options of the case and where each processes a member's request. How a hosted and an
+# owned machine are priced (utilisation, reserved pricing, break-even) is AE-312's subject: here the
+# owned machine's monthly cost is supplied.
 #
 # **Reference state.** `data/prices.json`: published prices of three hosted models, with the day they
 # were read. `data/onprem.json`: the chamber's planning figures (fictional assumptions of the case
@@ -18,10 +20,10 @@
 #
 # **Tasks**
 # - [ ] 1 · Measure tokens per request (5')
-# - [ ] 2 · Cost per thousand requests on a hosted model (5')
-# - [ ] 3 · Cost per thousand on an owned accelerator (7')
-# - [ ] 4 · Break-even volume and placement (8')
-# - [ ] ✱ Stretch · Add the one-off cost of tuning and find the month in which it is paid back
+# - [ ] 2 · What the shorter request saves where tokens are paid (6')
+# - [ ] 3 · Spread the one-off cost of tuning over the requests it serves (7')
+# - [ ] 4 · Placement against cost (7')
+# - [ ] ✱ Stretch · How often can the chamber afford to retrain?
 
 # %%
 #@setup
@@ -85,7 +87,10 @@ print(f"prompted request: {prompted_in:6.0f} input tokens   tuned request: {tune
 print(f"The instructions are {prompted_in / tuned_in:.0f} times the request.")
 
 # %% [markdown]
-# ## 2 · Cost per thousand requests on a hosted model (5')
+# ## 2 · What the shorter request saves where tokens are paid (6')
+#
+# A hosted model is paid by the token. The same small model, prompted or tuned, costs different amounts
+# per request on a per-token price, because the tuned request carries no instructions.
 #
 # ✏️ **Exercise** · Complete `hosted_per_thousand`: the cost in riyals of 1,000 requests at a model's
 # published prices (United States dollars per million tokens; SAR 3.75 to the dollar).
@@ -98,111 +103,112 @@ def hosted_per_thousand(model, input_tokens, output_tokens):
     # END SOLUTION
 
 # %%
+models = {m["id"]: m for m in prices["models"]}
+LARGE, SMALL = prices["models"][0]["id"], prices["models"][-1]["id"]
 try:
     assert abs(hosted_per_thousand({"input_per_million": 1.0, "output_per_million": 2.0}, 1000, 500) - 7.5) < 1e-9
-    hosted = {m["id"]: hosted_per_thousand(m, prompted_in, out_tokens) for m in prices["models"]}
+    price = hosted_per_thousand
 except NotImplementedError:
-    hosted = {m["id"]: 1000 * (prompted_in * m["input_per_million"] + out_tokens * m["output_per_million"]) / 1e6 * SAR_PER_USD for m in prices["models"]}
+    def price(m, i, o):
+        return 1000 * (i * m["input_per_million"] + o * m["output_per_million"]) / 1e6 * SAR_PER_USD
     print("hosted_per_thousand is not written yet: using the reference result")
+hosted = {name: price(m, prompted_in, out_tokens) for name, m in models.items()}
+small_prompted, small_tuned = price(models[SMALL], prompted_in, out_tokens), price(models[SMALL], tuned_in, out_tokens)
+saving = small_prompted - small_tuned
 for name, sar in hosted.items():
-    print(f"  {name:26s} SAR {sar:6.2f} per 1,000 requests")
-LARGE = prices["models"][0]["id"]
+    print(f"  prompted, {name:26s} SAR {sar:6.3f} per 1,000 requests")
+print(f"  tuned,    {SMALL:26s} SAR {small_tuned:6.3f} per 1,000 requests")
+print(f"the tuned request saves SAR {saving:.3f} per 1,000 on the small model's per-token price")
 
 # %% [markdown]
-# ## 3 · Cost per thousand on an owned accelerator (7')
+# ## 3 · Spread the one-off cost of tuning over the requests it serves (7')
 #
-# An owned accelerator costs the same whether it answers one request or a million: the purchase spread
-# over its useful life, the electricity, and the hours of the engineer who keeps it running. The cost per
-# request is that monthly sum divided by the volume.
+# Tuning is paid once for each version of the adapter: the engineer's hours building the data, and the GPU
+# hours. A version serves requests until the next one replaces it, so its cost per request is the one-off
+# cost divided by the requests it serves. Two questions follow: what does tuning add to each thousand
+# requests, and how many requests would the shorter request need to pay the tuning back?
 #
-# ✏️ **Exercise** · Complete `onprem_monthly`: the monthly cost in riyals from the planning figures.
-# Count 730 hours in a month.
-
-# %%
-for k, v in onprem.items():
-    if k not in ("note", "tuning_one_off"):
-        print(f"  {k}: {v}")
-
-
-def onprem_monthly(f):
-    # BEGIN SOLUTION
-    hardware = (f["accelerator_purchase_sar"] + f["server_and_installation_sar"]) / (f["useful_life_years"] * 12)
-    power = f["power_kw"] * 730 * f["electricity_sar_per_kwh"]
-    people = f["operations_hours_per_month"] * f["engineer_sar_per_hour"]
-    return hardware + power + people
-    # END SOLUTION
-
-# %%
-try:
-    monthly = onprem_monthly(onprem)
-    assert abs(onprem_monthly({"accelerator_purchase_sar": 48000, "server_and_installation_sar": 0, "useful_life_years": 4, "power_kw": 1,
-                               "electricity_sar_per_kwh": 0.1, "operations_hours_per_month": 1, "engineer_sar_per_hour": 100}) - 1173) < 1e-6
-except NotImplementedError:
-    monthly = ((onprem["accelerator_purchase_sar"] + onprem["server_and_installation_sar"]) / (onprem["useful_life_years"] * 12)
-               + onprem["power_kw"] * 730 * onprem["electricity_sar_per_kwh"] + onprem["operations_hours_per_month"] * onprem["engineer_sar_per_hour"])
-    print("onprem_monthly is not written yet: using the reference result")
-volume = onprem["expected_requests_per_month"]
-capacity = onprem["requests_per_second_at_capacity"] * 730 * 3600
-own_per_thousand = monthly / (volume / 1000)
-print(f"owned accelerator: SAR {monthly:,.0f} a month, whatever the volume")
-print(f"at {volume:,} requests a month: SAR {own_per_thousand:,.2f} per 1,000 requests")
-print(f"capacity at {onprem['requests_per_second_at_capacity']} requests a second: {capacity:,.0f} a month; the chamber would use {volume / capacity:.2%} of it")
-
-# %% [markdown]
-# ## 4 · Break-even volume and placement (8')
-#
-# ✏️ **Exercise** · Complete `break_even`: the monthly volume at which the owned accelerator costs the
-# same per request as the hosted model.
-
-# %%
-def break_even(monthly_sar, hosted_sar_per_thousand):
-    """Requests a month at which both options cost the same."""
-    # BEGIN SOLUTION
-    return monthly_sar / (hosted_sar_per_thousand / 1000)
-    # END SOLUTION
-
-# %%
-try:
-    even = break_even(monthly, hosted[LARGE])
-    assert abs(break_even(1000, 10) - 100_000) < 1e-6
-except NotImplementedError:
-    even = monthly / (hosted[LARGE] / 1000)
-    print("break_even is not written yet: using the reference result")
-Q.show("Two options at the chamber's volume", [
-    ("option", "SAR per 1,000 requests", "where a request is processed", "meets the placement requirement"),
-    (f"large hosted model ({LARGE})", f"{hosted[LARGE]:.2f}", "the provider's servers, outside the chamber", "no"),
-    ("tuned small model, own accelerator", f"{own_per_thousand:.2f}", "the chamber's own servers", "yes"),
-])
-print(f"\nbreak-even: {even:,.0f} requests a month. The chamber expects {volume:,}: {even / volume:,.0f} times less.")
-out = Q.artifacts("1.4") / "cost_table.json"
-Q.write_json(out, {"prices_read_on": prices["read_on"], "hosted_sar_per_thousand": hosted, "onprem_monthly_sar": monthly,
-                   "onprem_sar_per_thousand": own_per_thousand, "break_even_requests_per_month": even, "volume": volume})
-print("saved", out.relative_to(Q.LABS))
-
-# %% [markdown]
-# 👀 **Look at** the two numbers side by side, and do not soften them. At the chamber's volume the hosted
-# model is far cheaper per request, and the chamber would have to grow by orders of magnitude before
-# owning hardware paid for itself. **Cost does not justify the small model here.** What decides is the
-# last column: the requests carry members' personal data, the chamber classifies them as Restricted, and
-# its requirement is that they stay on its own servers. The memo must say exactly that: the chamber pays
-# a premium for placement, this is the premium, and this is why it is worth paying. A memo that claims
-# the small model is cheaper would be wrong, and the director would find out.
-
-# %% [markdown]
-# ## ✱ Stretch · The one-off cost of tuning
+# ✏️ **Exercise** · Complete `tuning_per_thousand` and `payback_requests`.
 
 # %%
 t = onprem["tuning_one_off"]
 one_off = t["engineer_hours"] * onprem["engineer_sar_per_hour"] + t["gpu_hours"] * t["gpu_sar_per_hour"]
-print(f"tuning, once: SAR {one_off:,.0f} ({t['engineer_hours']} engineer hours and {t['gpu_hours']} GPU hours)")
-print(f"that is {one_off / monthly:.1f} months of running the accelerator; almost all of it is the engineer's time")
-print("Against a prompted small model on the same accelerator, tuning is paid back by quality, not by money: both cost the same to serve.")
+volume = onprem["expected_requests_per_month"]
+print(f"tuning, once per version: SAR {one_off:,.0f} ({t['engineer_hours']} engineer hours, {t['gpu_hours']} GPU hours)")
+
+
+def tuning_per_thousand(one_off_sar, requests_per_month, months_per_version):
+    """SAR per 1,000 requests: the one-off cost spread over the requests one version serves."""
+    # BEGIN SOLUTION
+    return one_off_sar / (requests_per_month * months_per_version / 1000)
+    # END SOLUTION
+
+
+def payback_requests(one_off_sar, saving_per_thousand):
+    """Requests after which a saving per request has paid the one-off cost back."""
+    # BEGIN SOLUTION
+    return one_off_sar / (saving_per_thousand / 1000)
+    # END SOLUTION
+
+# %%
+try:
+    assert abs(tuning_per_thousand(12_000, 30_000, 4) - 100) < 1e-9 and abs(payback_requests(1_000, 2) - 500_000) < 1e-6
+    amortised, payback = tuning_per_thousand(one_off, volume, 6), payback_requests(one_off, saving)
+except NotImplementedError:
+    amortised, payback = one_off / (volume * 6 / 1000), one_off / (saving / 1000)
+    print("tuning_per_thousand or payback_requests is not written yet: using the reference result")
+print(f"one version serving 6 months at {volume:,} a month: tuning adds SAR {amortised:,.2f} per 1,000 requests")
+print(f"the token saving pays the tuning back after {payback:,.0f} requests: {payback / volume:,.0f} months at the chamber's volume")
+
+# %% [markdown]
+# ## 4 · Placement against cost (7')
+#
+# The case has two options: the large hosted model, and the tuned small model on the chamber's own
+# accelerator. The accelerator's monthly cost is supplied below from the planning figures; AE-312 teaches
+# how such a figure is built and when owning pays. Here it is an input.
+
+# %%
+monthly = ((onprem["accelerator_purchase_sar"] + onprem["server_and_installation_sar"]) / (onprem["useful_life_years"] * 12)
+           + onprem["power_kw"] * 730 * onprem["electricity_sar_per_kwh"] + onprem["operations_hours_per_month"] * onprem["engineer_sar_per_hour"])
+own_per_thousand = monthly / (volume / 1000)
+even = monthly / (hosted[LARGE] / 1000)
+Q.show("Two options at the chamber's volume", [
+    ("option", "SAR per 1,000 requests", "where a request is processed", "meets the placement requirement"),
+    (f"large hosted model ({LARGE})", f"{hosted[LARGE]:.2f}", "the provider's servers, outside the chamber", "no"),
+    ("tuned small model, own accelerator", f"{own_per_thousand:.2f} + {amortised:.2f} tuning", "the chamber's own servers", "yes"),
+])
+print(f"\nthe accelerator: SAR {monthly:,.0f} a month whatever the volume; it would match the hosted price at about {even:,.0f} requests a month")
+out = Q.artifacts("1.4") / "cost_table.json"
+Q.write_json(out, {"prices_read_on": prices["read_on"], "hosted_sar_per_thousand": hosted, "onprem_monthly_sar": monthly,
+                   "onprem_sar_per_thousand": own_per_thousand, "break_even_requests_per_month": even, "volume": volume,
+                   "small_tuned_sar_per_thousand": small_tuned, "token_saving_sar_per_thousand": saving,
+                   "tuning_one_off_sar": one_off, "tuning_sar_per_thousand_6_months": amortised, "tuning_payback_requests": payback})
+print("saved", out.relative_to(Q.LABS))
+
+# %% [markdown]
+# 👀 **Look at** the three numbers together, and do not soften them. The token saving is real but small:
+# on a per-token price it would take tens of millions of requests to pay the tuning back, and on the
+# chamber's own machine a token costs nothing extra at all. Tuning is paid back in quality, not in tokens,
+# and its one-off cost adds to every request a version serves. The hosted model is still far cheaper per
+# request. What decides is the last column: the requests carry members' personal data, the chamber
+# classifies them as Restricted, and its requirement is that they stay on its own servers. The memo must
+# say exactly that: the chamber pays a premium for placement, this is the premium, and this is why it is
+# worth paying.
+
+# %% [markdown]
+# ## ✱ Stretch · How often can the chamber afford to retrain?
+
+# %%
+for months in (1, 3, 6, 12):
+    share = one_off / (volume * months / 1000)
+    print(f"a new version every {months:2d} months: tuning adds SAR {share:7.2f} per 1,000 requests ({share / own_per_thousand:.0%} of serving)")
+print("A schedule of retraining is a cost decision as well as a quality one: each version pays the engineer's hours again.")
 
 # %% [markdown]
 # ## Check yourself
 #
 # 1. Why does a tuned model read fewer input tokens than a prompted one?
-# 2. The chamber's volume doubles. What happens to the cost per thousand requests of each option?
+# 2. An adapter version costs SAR 12,000 and serves 30,000 requests a month for four months. What does it add per thousand requests?
 # 3. Which line of the cost table would change if the requests were public data?
 #
 # <details><summary>Answers</summary>
@@ -210,7 +216,8 @@ print("Against a prompted small model on the same accelerator, tuning is paid ba
 # 1. The prompted model reads the schema, the code table, the rules and the examples on every request.
 #    The tuned model learnt the format and the behaviour; only the request is sent. (A code table that
 #    changes still belongs in the context.)
-# 2. Hosted: unchanged, it is a price per token. Owned: halved, because the monthly cost is fixed.
+# 2. SAR 100: 12,000 divided by 120 thousands of requests. A cost paid once is still a cost per request
+#    once it is spread over the requests it serves.
 # 3. The last column. With public data the placement requirement falls away and cost decides, and the
 #    hosted model wins by a wide margin at this volume.
 #

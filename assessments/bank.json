@@ -275,21 +275,21 @@
     {
       "id": "q-cost-01",
       "type": "single",
-      "prompt": "An owned accelerator costs SAR 6,000 a month in total and serves 30,000 requests a month. What is the cost per thousand requests?",
+      "prompt": "A team tunes an adapter for a ticket-routing assistant. Building one version of the adapter costs SAR 18,000, covering data preparation, training and evaluation. Each version serves 50,000 requests a month and is replaced every six months, and serving on the team's own machine costs SAR 90 per 1,000 requests. What does tuning add per 1,000 requests, and how does that compare with the serving cost?",
       "options": [
-        "SAR 180",
-        "SAR 2",
-        "SAR 20",
-        "SAR 200"
+        "SAR 360 per 1,000 requests, four times the serving cost",
+        "SAR 30 per 1,000 requests, a third of the serving cost",
+        "Nothing per request, because a one-off cost belongs to the project budget",
+        "SAR 60 per 1,000 requests, about two thirds of the serving cost"
       ],
       "correct": [
         3
       ],
-      "explanation": "6,000 divided by 30 thousands of requests is SAR 200 per thousand.",
+      "explanation": "One version serves 6 × 50,000 = 300,000 requests, so its cost is spread over 300 thousands: 18,000 ÷ 300 = SAR 60 per 1,000, which is 60 ÷ 90, about two thirds, of the serving cost. A cost paid once per version is still a cost per request once it is spread over the requests that version serves.",
       "misconceptions": [
-        "Multiplies the monthly cost by the volume in tens of thousands instead of dividing",
-        "Divides by 3,000 thousands: a slip of two decimal places",
-        "Divides by 300 thousands: a slip of one decimal place",
+        "Spreads the cost over one month of requests, but the version serves six",
+        "Spreads the cost over a year of requests, but the version is replaced after six months",
+        "Treats a cost paid once per version as free for each request",
         ""
       ],
       "lo": [
@@ -297,7 +297,7 @@
       ],
       "day": "day1",
       "session": 4,
-      "slide": "two-cost-shapes",
+      "slide": "tuning-amortised",
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -1715,7 +1715,7 @@
     {
       "id": "q-levers-05",
       "type": "single",
-      "prompt": "A public service's assistant must answer in a fixed house style: three short sentences in formal Arabic, with the reference number first. The team wrote five prompt versions with examples. On 300 graded requests, the share of answers in the house style was 41%, 58%, 66%, 67% and 66%. The facts in the answers are right 97% of the time, and staff have approved about 500 answers in the house style. What is the best next step?",
+      "prompt": "A public service's assistant must answer in a fixed house style: three short sentences in formal Arabic, with the reference number first. The team iterated through five prompt versions with examples, and on 300 graded requests the share of answers in the house style was 41%, 58%, 66%, 67% and 66%. The facts in the answers are correct 97% of the time, and staff have approved about 500 answers that follow the house style. What is the most appropriate next step?",
       "options": [
         "Write a sixth prompt version with twice as many examples of the house style",
         "Retrieve the house style guide into every request, so that the model can read the rules",
@@ -1866,7 +1866,7 @@
     {
       "id": "q-route-04",
       "type": "single",
-      "prompt": "A port authority's help desk routes messages to five teams with a fine-tuned encoder. It scores macro F1 0.89 with a p95 latency of 12 ms, on a processor server. Next month a sixth team opens for a new customs service, and no labelled messages exist for it. About 300 of the 50,000 messages a month are expected to need it. A prompted small model on the authority's accelerator scores 0.85 on the five existing teams. Its p95 is 700 ms, and it costs SAR 0.60 per 1,000 messages. The authority accepts macro F1 of 0.80 or more. The latency budget is 1 second for the first month and 200 ms after that. Staff can check and correct about 100 messages a week. Which plan meets the need?",
+      "prompt": "A port authority's help desk routes messages to five teams with a fine-tuned encoder that scores macro F1 0.89 with a p95 latency of 12 ms on a processor server. Next month a sixth team opens for a new customs service, for which no labelled messages exist; about 300 of the 50,000 messages a month are expected to need it. A prompted small model on the authority's accelerator scores 0.85 on the five existing teams, with a p95 latency of 700 ms and a cost of SAR 0.60 per 1,000 messages. The authority accepts macro F1 of 0.80 or more, and its latency budget is 1 second during the first month and 200 ms afterwards. Staff can review and correct about 100 messages a week. Which plan satisfies these requirements?",
       "options": [
         "Keep the encoder, and send customs messages to the general team until 1,000 labels exist",
         "Replace the encoder with the prompted model for good, since it needs no labelled messages at all",
@@ -1914,11 +1914,11 @@
         ""
       ],
       "lo": [
-        "LO6"
+        "LO7"
       ],
       "day": "day1",
-      "session": 4,
-      "slide": "two-cost-shapes",
+      "session": 3,
+      "slide": "latency-and-cost",
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -1957,7 +1957,7 @@
     {
       "id": "q-data-14",
       "type": "single",
-      "prompt": "A team asks a larger teacher model for 2,000 tool calls. Its verifier keeps a call only if it parses, names a real tool and matches the schema; 1,640 pass. A manual check of 100 passed calls finds 9 that are well formed but carry the wrong registration number, copied from another part of the request. What does this show about the filter?",
+      "prompt": "A team requests 2,000 tool calls from a larger teacher model. Its automated verifier accepts a call only if it parses, names an existing tool and conforms to the schema, and 1,640 calls pass. A manual inspection of 100 accepted calls finds 9 that are well formed but contain the wrong registration number, copied from another part of the request. What does this indicate about the verifier?",
       "options": [
         "It checks the form of a call, not whether the values in it are right",
         "It is too strict, because many of the 360 rejected calls were probably right",
@@ -2018,7 +2018,7 @@
     {
       "id": "q-data-16",
       "type": "single",
-      "prompt": "Before tuning, a team compares its 3,000 examples with its 400-request test set, using a near-duplicate rule on word 5-grams. It finds 46 matches. In 31, the request is the same as a test request except for the member number. In 15, the two requests share only the fixed form text that the portal adds to every message, and every field differs. What should the team do?",
+      "prompt": "Before tuning, a team compares its 3,000 training examples with its 400-request test set, using a near-duplicate rule on word 5-grams, and the check reports 46 matches. In 31 of them the training request is identical to a test request except for the member number; in the other 15 the two requests share only the standard form text that the portal appends to every message, and every field differs. How should the team treat these matches?",
       "options": [
         "Drop the 15 form-text matches from tuning, and keep the 31, since each has a different member number",
         "Remove the 46 matching requests from the test set, so that the tuning set stays whole",
@@ -2078,7 +2078,7 @@
     {
       "id": "q-train-07",
       "type": "single",
-      "prompt": "A team fully fine-tunes a small model on 5,000 tool-call examples. Tool-call accuracy rises from 12% to 88%. On a fixed general check of 200 items, such as translating a word or counting a list, the model falls from 181 right to 96. A rank-16 adapter trained on the same data reaches 84% on tool calls and keeps 176 of 200. What explains the gap on the general check?",
+      "prompt": "A team fully fine-tunes a small model on 5,000 tool-call examples, and tool-call accuracy rises from 12% to 88%. On a fixed general-ability check of 200 items, such as translating a word or counting the entries of a list, the model falls from 181 correct to 96. A rank-16 adapter trained on the same data reaches 84% on tool calls and retains 176 of 200. What best explains the difference on the general-ability check?",
       "options": [
         "The general check is harder than the tool-call test, so any tuned model will score lower on it",
         "Full tuning let every weight move toward the narrow task, overwriting abilities it never used",
@@ -2168,7 +2168,7 @@
     {
       "id": "q-distil-04",
       "type": "single",
-      "prompt": "A logistics company distils a hosted teacher's tool calls into a small student that must run on the company's own servers. The teacher is wrong on 40 of 500 test requests. In 34 of them, the request contains two shipment numbers and the teacher picks the sender's number instead of the receiver's. The request form labels each number as the sender's or the receiver's. The student was tuned on 4,000 teacher calls that passed a schema check. It is right on 425 of 500, and it is wrong on 38 of the teacher's 40 errors. Two-number requests are 10% of traffic, and the release needs at least 90% right on them. Staff can correct about 200 examples a week. What is the best way to raise the student on those requests?",
+      "prompt": "A logistics company distils a hosted teacher's tool calls into a small student that must run on the company's own servers. The teacher is wrong on 40 of 500 test requests; in 34 of them the request contains two shipment numbers, and the teacher selects the sender's number instead of the receiver's, although the request form labels each number. The student was tuned on 4,000 teacher calls that passed a schema validation. It is correct on 425 of 500 and repeats 38 of the teacher's 40 errors. Two-number requests are 10% of traffic, the release requires at least 90% correct on them, and staff can correct about 200 examples a week. What is the most effective way to improve the student on those requests?",
       "options": [
         "Train the student for more epochs on the same 4,000 teacher calls",
         "Use a larger student, so that it can exceed the teacher on this slice",
@@ -2258,7 +2258,7 @@
     {
       "id": "q-serve-07",
       "type": "single",
-      "prompt": "A team serves three adapters for routing, extraction and summaries. All three were trained on one 4-bit base that takes 2 GB, and each adapter file is 60 MB. A second plan would merge each adapter into its own 16-bit copy of the base, at 8 GB per copy. The GPU has 24 GB. Which statement about the two plans is correct?",
+      "prompt": "A team serves three adapters, for routing, extraction and summarisation, all trained on one 4-bit base model that occupies 2 GB; each adapter file is 60 MB. An alternative plan would merge each adapter into its own 16-bit copy of the base, at 8 GB per copy, on a GPU with 24 GB of memory. Which statement about the two deployment plans is correct?",
       "options": [
         "Both plans need about the same memory, since the adapters hold the same weights either way",
         "Merged copies are slower per request, since merging adds the adapter's computation",

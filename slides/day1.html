@@ -407,8 +407,8 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <tr><td>Fine-tuned encoder (processor)</td><td class="num">46</td><td class="num">79</td><td class="num">51</td><td class="num">0.0033</td></tr>
     <tr><td>Prompted small model (accelerator)</td><td class="num">320</td><td class="num">610</td><td class="num">6</td><td class="num">0.36</td></tr>
   </table>
-  <p class="small mt">p50, p95: median and 95th-percentile time for one request. Cost per 1,000 = SAR per hour ÷ requests per hour × 1,000.</p>
-  <aside class="notes"><p>The processor rows are measured on the authors' laptop with one thread, while it was busy with other work; yours will be faster, and the order will not change. The costs here are at full load; at the chamber's real volume a reserved machine is mostly idle, which session 4 prices. The prompted row is a planning figure of the case: the small model on the chamber's accelerator at SAR 7.75 an hour, 6 requests a second. A processor server is assumed at SAR 0.60 an hour. Both are fictional assumptions in data/desks/planning.json.</p></aside>
+  <p class="small mt">p50, p95: median and 95th-percentile time for one request. Cost per 1,000 at full load = SAR per hour ÷ requests per hour × 1,000. A machine reserved all month is paid even when idle.</p>
+  <aside class="notes"><p>The processor rows are measured on the authors' laptop with one thread, while it was busy with other work; yours will be faster, and the order will not change. The costs here are at full load; at the chamber's real volume a reserved machine is mostly idle, so divide its monthly cost by the requests it actually serves (AE-312 teaches the full method). The prompted row is a planning figure of the case: the small model on the chamber's accelerator at SAR 7.75 an hour, 6 requests a second. A processor server is assumed at SAR 0.60 an hour. Both are fictional assumptions in data/desks/planning.json.</p></aside>
 </section>
 
 <section class="slide" id="rule-before-numbers" data-label="The rule" data-lo="LO7">
@@ -473,39 +473,54 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="two-cost-shapes" data-label="Cost shapes" data-lo="LO6">
-  <div class="kicker">Two ways to pay for a model</div>
-  <h2>A hosted model costs per token; an owned accelerator costs per month</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Hosted</h4><ul class="bullets small tight"><li>a price per million input and output tokens</li><li>cost grows with volume, starts at zero</li><li>the request leaves your servers</li></ul></div>
-    <div class="card c-coral"><h4>Owned</h4><ul class="bullets small tight"><li>purchase over its useful life, power, an engineer's hours</li><li>the same cost at one request or a million</li><li>the request stays where you put the machine</li></ul></div>
-  </div>
-  <div class="callout tip mt small"><b>Cost per thousand requests</b> makes them comparable; for the owned machine it depends on volume.</div>
-  <aside class="notes"><p>AE-205 covers sizing and cost of a service in general. The addition here is the token: a prompted model pays for its instructions on every request, a tuned model does not. Keep the room to the two options the entry names: a large hosted model, and a tuned small model on the chamber's own accelerator.</p></aside>
+<section class="slide" id="cost-recall" data-label="Two options" data-lo="LO6">
+  <div class="kicker">In brief; AE-312 teaches the method</div>
+  <h2>At the chamber's volume the hosted model is far cheaper than an owned accelerator</h2>
+  <table class="t">
+    <tr><th>Option</th><th class="num">SAR per 1,000 requests</th><th>Where a request is processed</th></tr>
+    <tr><td>Large hosted model, prompted</td><td class="num">0.51</td><td>The provider's servers</td></tr>
+    <tr class="hl"><td>Tuned small model, own accelerator</td><td class="num">141.38</td><td>The chamber's own servers</td></tr>
+  </table>
+  <div class="callout warn mt small"><b>Do not soften this.</b> The machine costs SAR 5,655 a month; it matches the hosted price only at about 11 million requests a month, 277 times the chamber's volume.</div>
+  <aside class="notes"><p>AE-312 owns this arithmetic: a per-token price against a fixed monthly cost, utilisation, reserved pricing and break-even. AE-205, a prerequisite, introduced the cost of a service. This slide only states the result for the case; the rest of the session is what tuning itself adds and saves. The hosted price is the published price of the larger reference model on 15 November 2026 (USD 0.20 and 0.40 per million tokens). The owned figures are fictional planning assumptions of the case, in data/onprem.json, and Lab 1.4 supplies the monthly figure. Replace all of them with real quotes in a real project. The finding is unflattering to the small model, and it stays on the slide.</p><p>Sources: OpenRouter published prices, read 15 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="tokens-per-request" data-label="Tokens" data-lo="LO6">
   <div class="kicker">Lab 1.4 · measured on the 100 requests</div>
   <h2>A prompted request is mostly instructions</h2>
   <div class="cols cols-3 mid">
-    <div class="stat center"><div class="big">623</div><div class="lbl">input tokens, prompted: instructions, table, rules, examples and the request</div></div>
-    <div class="stat center"><div class="big">30</div><div class="lbl">input tokens, tuned: the request alone</div></div>
-    <div class="stat center"><div class="big">33</div><div class="lbl">output tokens: one tool call</div></div>
+    <div class="stat center"><div class="big">615</div><div class="lbl">input tokens, prompted: instructions, table, rules, examples and the request</div></div>
+    <div class="stat center"><div class="big">29</div><div class="lbl">input tokens, tuned: the request alone</div></div>
+    <div class="stat center"><div class="big">32</div><div class="lbl">output tokens: one tool call</div></div>
   </div>
   <p class="small mt center">Counts are the lab's rough estimate (four characters of English, two and a half of Arabic to a token). A provider's own count replaces them.</p>
   <aside class="notes"><p>The instructions are about 21 times the request. A tuned model moved the format and the behaviour into its weights, so only the request travels. One caveat to say aloud: the code table is knowledge and should stay in the context even for a tuned model, which adds tokens back. The hub tier's instructions keep it for that reason.</p></aside>
 </section>
 
-<section class="slide" id="cost-two-options" data-label="Two options" data-lo="LO6">
-  <div class="kicker">Lab 1.4 · prices read on 15 November 2026</div>
-  <h2>At the chamber's volume the hosted model is far cheaper</h2>
-  <table class="t">
-    <tr><th>Option</th><th class="num">SAR per 1,000 requests</th><th>Where a request is processed</th></tr>
-    <tr><td>Large hosted model</td><td class="num">0.52</td><td>The provider's servers</td></tr>
-    <tr class="hl"><td>Tuned small model, own accelerator</td><td class="num">141.38</td><td>The chamber's own servers</td></tr>
+<section class="slide" id="token-saving" data-label="Token saving" data-lo="LO6">
+  <div class="kicker">Lab 1.4 · task 2</div>
+  <h2>The shorter request saves money only where tokens are paid</h2>
+  <div class="cols cols-3 mid">
+    <div class="stat center"><div class="big">0.209</div><div class="lbl">SAR per 1,000, small model prompted</div></div>
+    <div class="stat center"><div class="big">0.033</div><div class="lbl">SAR per 1,000, same model tuned</div></div>
+    <div class="stat center"><div class="big">75 million</div><div class="lbl">requests before that saving repays SAR 13,260 of tuning</div></div>
+  </div>
+  <div class="callout note mt small"><b>That is 1,886 months at the chamber's volume.</b> On its own accelerator a token costs nothing extra: the shorter request buys capacity.</div>
+  <aside class="notes"><p>The small model's published price (USD 0.08 and 0.20 per million tokens) stands in for any per-token price of a small model. The saving is SAR 0.176 per 1,000 requests and the tuning costs SAR 13,260, so tokens repay the tuning after about 75 million requests. A service with ten million requests a month would repay it in under eight months: there the token saving is a real argument for tuning. Here it is not, and the slide says so. The capacity point is Day 4's: a shorter prompt is less work per request, so the same machine answers more of them.</p></aside>
+</section>
+
+<section class="slide" id="tuning-amortised" data-label="One-off" data-lo="LO6">
+  <div class="kicker">Lab 1.4 · task 3 and stretch</div>
+  <h2>Tuning is paid once per version: spread it over the requests that version serves</h2>
+  <table class="t small">
+    <tr><th>A new adapter version every</th><th class="num">Requests it serves</th><th class="num">Tuning, SAR per 1,000</th><th class="num">Share of serving</th></tr>
+    <tr><td>1 month</td><td class="num">40,000</td><td class="num">331.50</td><td class="num">234%</td></tr>
+    <tr><td>3 months</td><td class="num">120,000</td><td class="num">110.50</td><td class="num">78%</td></tr>
+    <tr class="hl"><td>6 months</td><td class="num">240,000</td><td class="num">55.25</td><td class="num">39%</td></tr>
+    <tr><td>12 months</td><td class="num">480,000</td><td class="num">27.62</td><td class="num">20%</td></tr>
   </table>
-  <div class="callout warn mt small"><b>Do not soften this.</b> SAR 5,655 a month for the machine, 40,000 requests a month. Break-even is about 11 million requests a month: 274 times the chamber's volume.</div>
-  <aside class="notes"><p>The hosted price is the published price of the larger reference model on the date shown (USD 0.20 and 0.40 per million tokens). The owned figures are fictional planning assumptions of the case, in data/onprem.json: purchase SAR 95,000 and SAR 45,000 for server and installation over four years, 0.45 kW, twelve engineer hours a month. Replace all of them with real quotes in a real project. The finding is unflattering to the small model, and it stays on the slide.</p><p>Sources: OpenRouter published prices, read 15 November 2026.</p></aside>
+  <div class="callout note mt small"><b>Tuning is paid back in quality, not in tokens.</b> Each version pays the SAR 13,260 again, mostly for the engineer's 60 hours.</div>
+  <aside class="notes"><p>Serving on the chamber's own accelerator is SAR 141.38 per 1,000 at 40,000 requests a month: that is the reference of the last column. The engineer's share is why the rubric gives data quality 25 points and training 15. A retraining schedule is a cost decision as well as a quality one: plan for it when the request mix changes, and reuse the data pipeline so that the next version costs less than the first.</p></aside>
 </section>
 
 <section class="slide" id="placement-decides" data-label="Placement" data-lo="LO6">
@@ -517,42 +532,29 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
       <li>The chamber classifies registration requests as <b>Restricted</b></li>
       <li>Its requirement: they are processed on its <b>own servers</b></li>
     </ul>
-    <div class="card c-teal"><h4>The honest sentence for the memo</h4><p class="small mb0">"The chamber pays a premium of about SAR 141 per thousand requests to keep members' data on its own servers. This is the premium, and this is why it is worth paying."</p></div>
+    <div class="card c-teal"><h4>The honest sentence for the memo</h4><p class="small mb0">"The chamber pays about SAR 197 per thousand requests, machine and tuning, to keep members' data on its own servers. This is the premium, and this is why it is worth paying."</p></div>
   </div>
   <aside class="notes"><p>The Personal Data Protection Law's definition of personal data lists names, identification numbers and contact numbers among its examples. The Data Classification Policy defines the levels a public entity assigns, and the Generative AI Guideline for Government asks entities to keep information classified Restricted or higher out of prompts. The chamber is fictional and its requirement is the case study's; in a real project the data protection officer states it, not the engineer.</p><p>Sources: Personal Data Protection Law; Data Classification Policy; Generative AI Guideline for Government.</p></aside>
 </section>
 
-<section class="slide" id="tuning-is-one-off" data-label="One-off" data-lo="LO6">
-  <div class="kicker">Three costs, three shapes</div>
-  <h2>Tuning is paid once; serving is paid every month</h2>
-  <table class="t small">
-    <tr><th>Cost</th><th>Shape</th><th>In the case</th></tr>
-    <tr><td>Tuning</td><td>Once per version of the adapter</td><td>SAR 13,260: 60 engineer hours and 10 GPU hours</td></tr>
-    <tr><td>Serving</td><td>Every month, whatever the volume</td><td>SAR 5,655</td></tr>
-    <tr><td>Per request</td><td>Serving divided by volume</td><td>SAR 0.14 at 40,000 requests a month</td></tr>
-  </table>
-  <div class="callout note mt small"><b>Tuning is paid back in quality, not money.</b> A prompted and a tuned small model cost the same to serve on the same machine. And the engineer costs more than the GPU.</div>
-  <aside class="notes"><p>Almost all of the one-off cost is the engineer's time building the data (Day 2), not the GPU hours. That is the realistic proportion, and it is why the rubric gives data quality 25 points and training 15. Every retraining pays the one-off cost again, in part: plan for it when the request mix changes.</p></aside>
-</section>
-
-<section class="slide" id="check-cost" data-lo="LO6">
+<section class="slide" id="check-amortise" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
-  <h2>The volume doubles</h2>
+  <h2>What does one version add?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">The chamber's requests double to 80,000 a month. The accelerator still has spare capacity. What happens to the cost per thousand requests?</p>
+    <p class="lead">An adapter version costs SAR 12,000 to build: data, training and evaluation. It serves 30,000 requests a month and is replaced every four months. What does tuning add to each 1,000 requests?</p>
     <div class="opts">
-      <div class="opt" data-why="Applies the shape of a per-token price to a machine whose cost is fixed">Both options stay the same</div>
-      <div class="opt" data-ok>Hosted stays the same; the owned accelerator's halves</div>
-      <div class="opt" data-why="Assumes a volume discount that a published per-token price does not contain">Hosted halves; the owned accelerator's stays the same</div>
-      <div class="opt" data-why="Treats a fixed monthly cost as if it grew with use">Both double</div>
+      <div class="opt" data-why="Spreads the cost over one month of requests, but the version serves four">SAR 400</div>
+      <div class="opt" data-ok>SAR 100</div>
+      <div class="opt" data-why="Spreads the cost over a year of requests, but the version is replaced after four months">SAR 33</div>
+      <div class="opt" data-why="Treats a cost paid once as free for each request">Nothing: it is paid once</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A per-token price does not depend on volume. A fixed monthly cost divided by twice the requests is half the cost per request.</div>
+    <div class="callout tip why"><b>Why.</b> One version serves 4 × 30,000 = 120,000 requests, and 12,000 ÷ 120 = SAR 100 per 1,000.</div>
   </div>
-  <aside class="notes"><p>Answer: B. Follow-up for the room: at what volume does the accelerator run out of capacity, and what happens to the cost then? It steps up by one more machine. Lab 4.3 measures the capacity that today's lab assumes.</p></aside>
+  <aside class="notes"><p>Answer: B. Follow-up for the room: the team retrains every month instead. What does tuning add now? SAR 400 per 1,000, unless the next version reuses most of the first one's data work.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>Pure arithmetic on supplied figures; no model is called. Watch task 3: people forget to spread the purchase over months, or count 720 hours where the task says 730. The reading cell after task 4 is the point of the lab: do not let anyone leave believing the small model is the cheap option. Nothing from an earlier lab is needed.</p></aside>
+  <aside class="notes"><p>Pure arithmetic on supplied figures; no model is called. Watch task 3: people divide the one-off cost by one month of requests instead of the requests the version serves, or count only the GPU hours. The owned machine's monthly cost is supplied: how it is built is AE-312's subject. The reading cell after task 4 is the point of the lab: do not let anyone leave believing the small model is the cheap option, or that the token saving pays for tuning at this volume. Nothing from an earlier lab is needed.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->
