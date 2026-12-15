@@ -36,14 +36,14 @@
 
 <section class="slide" id="what-the-base-does" data-label="The base" data-lo="LO3">
   <div class="kicker">Before any training</div>
-  <h2>The base knows the task and writes it in the wrong form</h2>
+  <h2>The base writes calls in the wrong form, and often copies the number wrong</h2>
   <div class="chat">
     <div class="msg user"><span class="who">request</span>Request: certificate of membership. CR number 4042480051.</div>
     <div class="msg ai bad"><span class="who">base</span>CALL issue_certificate cr_number=4042480051 kind=membership</div>
     <div class="msg ai"><span class="who">wanted</span>&lt;tool_call&gt; {"name": "issue_certificate", "arguments": {"cr_number": "4042480051", "kind": "membership"}} &lt;/tool_call&gt;</div>
   </div>
   <p class="small mt">On the 120 validation requests the base produces <b>3 valid calls</b>. In its old format it has the content right on 41 of the 101 requests that need a registry call; most of its misses (46 of 60) are a registration number copied wrong.</p>
-  <aside class="notes"><p>Use Day 1's vocabulary: this is a format failure on top of behaviour failures (the base answers a request with no number in polite prose instead of escalating). A format the base was trained out of is exactly what a few hundred examples can move. The base's ceiling on content is the adapter's starting point, not its limit.</p></aside>
+  <aside class="notes"><p>Use Day 1's vocabulary: this is a format failure on top of behaviour failures (the base answers a request with no number in polite prose instead of escalating). A format the base was trained out of is exactly what a few hundred examples can move. The base's ceiling on content is the adapter's starting point, not its limit: the adapter of Lab 3.1 gets 63 of 120 right, and of its 30 valid but wrong calls, 24 again carry a registration number copied wrong. A larger base copies numbers far more reliably; on this course model, copying is the weak point to watch.</p></aside>
 </section>
 
 <section class="slide" id="full-tuning-cost" data-label="Full tuning" data-lo="LO3">
@@ -158,9 +158,10 @@ for step in range(steps):
   <ul class="bullets small mt">
     <li>Nothing in the tuning set rewards translating, counting or refusing, so nothing protects them</li>
     <li>Same task score, very different damage: <b>how far the weights move</b> decides what is lost</li>
+    <li>Adapters are the usual first remedy: in published comparisons they forget less than full tuning at the same task score</li>
     <li>A frozen base limits what <b>can</b> change, not what <b>does</b>: check after every run</li>
   </ul>
-  <aside class="notes"><p>The authors' runs on a processor, scored with the checks of Lab 4.2: the general-ability check (copy, count, compare, name a language, translate a word) and the refusal check (requests for a member's personal data). Full fine-tuning trains all 959,232 parameters; the adapter trains 16,384. At a learning rate of 0.001 full tuning learned the task as well as at 0.0002, and lost 68 general items and 37 refusals on the way, where the gentler run lost none: this is catastrophic forgetting, and the narrower the tuning set, the more of the model it leaves unprotected. The adapter is trained at a higher learning rate because it starts from zero, and it lost a lot too. Published comparisons at matched task scores find that adapters learn less and forget less than full fine-tuning (Biderman et al.); on this tiny model a gentle full run did better than a hasty adapter. The lesson that survives both: measure what tuning was not meant to change. Day 4 adds replay, and the adapter can always be removed to give the base back.</p><p>Sources: Biderman et al., LoRA Learns Less and Forgets Less (2024); Kirkpatrick et al., Overcoming Catastrophic Forgetting in Neural Networks (2017).</p></aside>
+  <aside class="notes"><p>The authors' runs on a processor, scored with the checks of Lab 4.2: the general-ability check (copy, count, compare, name a language, translate a word) and the refusal check (requests for a member's personal data). Full fine-tuning trains all 959,232 parameters; the adapter trains 16,384. At a learning rate of 0.001 full tuning learned the task as well as at 0.0002, and lost 68 general items and 37 refusals on the way, where the gentler run lost none: this is catastrophic forgetting, and the narrower the tuning set, the more of the model it leaves unprotected. The adapter is trained at a higher learning rate because it starts from zero, and it lost a lot too. Published comparisons at matched task scores find that adapters learn less and forget less than full fine-tuning (Biderman et al.), which is why an adapter is the usual first choice when forgetting matters. On this tiny model a gentle full run did better than a hasty adapter: at ten times the gentle run's learning rate, the adapter lost almost as many refusals as the aggressive full run (33 against 37), though fewer general items (38 against 68). The lesson that survives both: start with an adapter at a moderate learning rate, and measure what tuning was not meant to change. Day 4 adds replay, and the adapter can always be removed to give the base back.</p><p>Sources: Biderman et al., LoRA Learns Less and Forgets Less (2024); Kirkpatrick et al., Overcoming Catastrophic Forgetting in Neural Networks (2017).</p></aside>
 </section>
 
 <section class="slide" id="run-log" data-label="The run log" data-lo="LO3">
