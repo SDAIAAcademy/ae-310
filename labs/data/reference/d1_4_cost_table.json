@@ -1,17 +1,17 @@
 {
  "prices_read_on": "2026-11-15",
  "hosted_sar_per_thousand": {
-  "google/gemma-4-31b-it": 0.5096925,
-  "qwen/qwen3.8-27b": 0.5720371875,
-  "liquid/lfm-3-1.7b": 0.20869650000000003
+  "google/gemma-4-31b-it": 0.51171,
+  "qwen/qwen3.8-27b": 0.5747315625,
+  "liquid/lfm-3-1.7b": 0.2095335
  },
  "onprem_monthly_sar": 5655.216666666667,
  "onprem_sar_per_thousand": 141.3804166666667,
- "break_even_requests_per_month": 11095349.974085683,
+ "break_even_requests_per_month": 11051604.750086313,
  "volume": 40000,
- "small_tuned_sar_per_thousand": 0.0328965,
- "token_saving_sar_per_thousand": 0.17580000000000004,
+ "small_tuned_sar_per_thousand": 0.033133499999999996,
+ "token_saving_sar_per_thousand": 0.1764,
  "tuning_one_off_sar": 13260.0,
  "tuning_sar_per_thousand_6_months": 55.25,
- "tuning_payback_requests": 75426621.16040954
+ "tuning_payback_requests": 75170068.02721088
 }

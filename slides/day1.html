@@ -371,7 +371,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <li><b>Hide 15% of the input tokens</b> each epoch, so that a few labels are not learnt word by word</li>
     <li><b>Keep the best validation epoch.</b> The test set is read once, at the end</li>
   </ul>
-  <aside class="notes"><p>The course's run: 12 epochs of 369 requests, under a minute on the authors' laptop. Validation macro F1 reached 1.000 at epoch 3 and stayed there, so epoch 3 was kept: 99 validation requests in the phrasings of the training set are too easy to tell later epochs apart, which is worth saying aloud. A large learning rate on a pretrained encoder destroys what pretraining gave it: the early epochs then look like training from scratch. This is full fine-tuning of a small model; Day 3 shows why a large model is tuned with adapters instead.</p></aside>
+  <aside class="notes"><p>The course's run: 12 epochs of 369 requests, 18 seconds on the authors' laptop with four threads. Validation macro F1 reached 1.000 at epoch 3 and stayed there, so epoch 3 was kept: 99 validation requests in the phrasings of the training set are too easy to tell later epochs apart, which is worth saying aloud. A large learning rate on a pretrained encoder destroys what pretraining gave it: the early epochs then look like training from scratch. This is full fine-tuning of a small model; Day 3 shows why a large model is tuned with adapters instead.</p></aside>
 </section>
 
 <section class="slide" id="macro-f1-by-variety" data-label="Quality" data-lo="LO7">
@@ -384,7 +384,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <tr><td>Fine-tuned encoder</td><td class="num">0.951</td><td class="num">0.943</td><td class="num">0.912</td><td class="num">0.991</td><td class="num">0.893</td></tr>
   </table>
   <p class="small mt">Macro F1 averages the F1 of each desk, so the small "other" desk counts fully. Half the test requests use phrasings no label uses.</p>
-  <aside class="notes"><p>Read by column. The baseline misses the floor in English (0.819), where half the test requests use new phrasings. The prompted model is best on new phrasings and in MSA, because it reads meaning rather than counting words, and weakest in Gulf dialect (0.836). The encoder is not the best in every column, but it is never below 0.85: that is what the rule asks for. The prompted model's row comes from the scripted stand-in when there is no key: it shows the method, not a real model's quality. With a key, the room's row replaces it.</p></aside>
+  <aside class="notes"><p>Read by column. The baseline misses the floor in English (0.819), where half the test requests use new phrasings. The prompted model is best on new phrasings and in MSA, because it reads meaning rather than counting words, and weakest in Gulf dialect (0.836). The encoder is not the best in every column, but it is never below 0.85: that is what the rule asks for. Its lead over the baseline on all 294 requests is small: +0.05, with a paired bootstrap interval of 0.00 to 0.10. On one variety of 98 requests an interval is wider still, so read single columns with care. The prompted model's row comes from the scripted stand-in when there is no key: it shows the method, not a real model's quality. With a key, the room's row replaces it.</p></aside>
 </section>
 
 <section class="slide" id="archive-advantage" data-label="Unlabelled text" data-lo="LO7">
@@ -394,7 +394,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <div class="card c-teal"><h4>The baseline</h4><p class="small mb0">Has weights only for words in the 369 labelled requests. A new word has <b>no weight</b>.</p></div>
     <div class="card c-coral"><h4>The encoder</h4><p class="small mb0">Learnt from the archive which words appear in the same places, in <b>all three varieties</b>, before any label.</p></div>
   </div>
-  <div class="callout note mt small"><b>Measured:</b> help in Gulf dialect, with only 40 labels (0.991 against 0.942), and on new phrasings (0.893 against 0.823).</div>
+  <div class="callout note mt small"><b>Measured:</b> Gulf dialect (40 labels) 0.991 against 0.942; new phrasings 0.893 against 0.823. Both gaps are near the noise.</div>
   <aside class="notes"><p>The archive must be lawful to use for training: the chamber's own requests, processed on its own servers, under the purpose it told members. The archive never contains a test request; the lab's generator checks it. If your archive is small or from another domain, the encoder's advantage shrinks. Continuing the pretraining of a published model on your own text is a topic of AE-406.</p><p>Sources: Gururangan et al., Don't Stop Pretraining (2020).</p></aside>
 </section>
 
@@ -403,12 +403,12 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
   <h2>The encoder is slower than the baseline, and far faster than the prompted model</h2>
   <table class="t">
     <tr><th>Approach</th><th class="num">p50 ms</th><th class="num">p95 ms</th><th class="num">Requests per second</th><th class="num">SAR per 1,000</th></tr>
-    <tr><td>Classical baseline (processor)</td><td class="num">1.2</td><td class="num">28</td><td class="num">155</td><td class="num">0.0011</td></tr>
-    <tr><td>Fine-tuned encoder (processor)</td><td class="num">46</td><td class="num">79</td><td class="num">51</td><td class="num">0.0033</td></tr>
+    <tr><td>Classical baseline (processor)</td><td class="num">0.9</td><td class="num">1.3</td><td class="num">2,019</td><td class="num">0.0001</td></tr>
+    <tr><td>Fine-tuned encoder (processor)</td><td class="num">3.6</td><td class="num">5.2</td><td class="num">1,318</td><td class="num">0.0001</td></tr>
     <tr><td>Prompted small model (accelerator)</td><td class="num">320</td><td class="num">610</td><td class="num">6</td><td class="num">0.36</td></tr>
   </table>
   <p class="small mt">p50, p95: median and 95th-percentile time for one request. Cost per 1,000 at full load = SAR per hour ÷ requests per hour × 1,000. A machine reserved all month is paid even when idle.</p>
-  <aside class="notes"><p>The processor rows are measured on the authors' laptop with one thread, while it was busy with other work; yours will be faster, and the order will not change. The costs here are at full load; at the chamber's real volume a reserved machine is mostly idle, so divide its monthly cost by the requests it actually serves (AE-312 teaches the full method). The prompted row is a planning figure of the case: the small model on the chamber's accelerator at SAR 7.75 an hour, 6 requests a second. A processor server is assumed at SAR 0.60 an hour. Both are fictional assumptions in data/desks/planning.json.</p></aside>
+  <aside class="notes"><p>The processor rows are measured on the authors' laptop with four threads: latency one request at a time, requests per second in batches. An earlier run with one thread on a busy machine gave 46 ms for the encoder and 1.2 ms for the baseline: yours will differ, and the order will not change. The costs here are at full load; at the chamber's real volume a reserved machine is mostly idle, so divide its monthly cost by the requests it actually serves (AE-312 teaches the full method). The prompted row is a planning figure of the case: the small model on the chamber's accelerator at SAR 7.75 an hour, 6 requests a second. A processor server is assumed at SAR 0.60 an hour. Both are fictional assumptions in data/desks/planning.json.</p></aside>
 </section>
 
 <section class="slide" id="rule-before-numbers" data-label="The rule" data-lo="LO7">
@@ -422,7 +422,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <div class="step c-coral"><b>3 · Cost</b>the cheapest of what is left</div>
   </div>
   <div class="callout tip mt small"><b>Here:</b> the baseline misses the floor in English, the prompted model in Gulf dialect and on latency. Only the encoder passes.</div>
-  <aside class="notes"><p>The floor is on every variety, not on the average: an average can hide a variety that fails, and Gulf-dialect members are members. The order matters: a cheap approach that misses the floor is not cheap, it is wrong. Writing the rule first stops the team from choosing the approach it built and then finding a rule that fits.</p></aside>
+  <aside class="notes"><p>The floor is on every variety, not on the average: an average can hide a variety that fails, and Gulf-dialect members are members. The order matters: a cheap approach that misses the floor is not cheap, it is wrong. Writing the rule first stops the team from choosing the approach it built and then finding a rule that fits. Say how close the numbers are: each variety has 98 test requests, the encoder's worst variety (0.912) is 0.06 above the floor and the baseline's (0.819) 0.03 below it. A floor applied to a point estimate decides; it does not prove. Before go-live, check the chosen router on fresh labelled requests.</p></aside>
 </section>
 
 <section class="slide" id="when-each-wins" data-label="When each wins" data-lo="LO7">
@@ -481,7 +481,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <tr><td>Large hosted model, prompted</td><td class="num">0.51</td><td>The provider's servers</td></tr>
     <tr class="hl"><td>Tuned small model, own accelerator</td><td class="num">141.38</td><td>The chamber's own servers</td></tr>
   </table>
-  <div class="callout warn mt small"><b>Do not soften this.</b> The machine costs SAR 5,655 a month; it matches the hosted price only at about 11 million requests a month, 277 times the chamber's volume.</div>
+  <div class="callout warn mt small"><b>Do not soften this.</b> The machine costs SAR 5,655 a month; it matches the hosted price only at about 11 million requests a month, 276 times the chamber's volume.</div>
   <aside class="notes"><p>AE-312 owns this arithmetic: a per-token price against a fixed monthly cost, utilisation, reserved pricing and break-even. AE-205, a prerequisite, introduced the cost of a service. This slide only states the result for the case; the rest of the session is what tuning itself adds and saves. The hosted price is the published price of the larger reference model on 15 November 2026 (USD 0.20 and 0.40 per million tokens). The owned figures are fictional planning assumptions of the case, in data/onprem.json, and Lab 1.4 supplies the monthly figure. Replace all of them with real quotes in a real project. The finding is unflattering to the small model, and it stays on the slide.</p><p>Sources: OpenRouter published prices, read 15 November 2026.</p></aside>
 </section>
 
@@ -489,8 +489,8 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
   <div class="kicker">Lab 1.4 · measured on the 100 requests</div>
   <h2>A prompted request is mostly instructions</h2>
   <div class="cols cols-3 mid">
-    <div class="stat center"><div class="big">615</div><div class="lbl">input tokens, prompted: instructions, table, rules, examples and the request</div></div>
-    <div class="stat center"><div class="big">29</div><div class="lbl">input tokens, tuned: the request alone</div></div>
+    <div class="stat center"><div class="big">618</div><div class="lbl">input tokens, prompted: instructions, table, rules, examples and the request</div></div>
+    <div class="stat center"><div class="big">30</div><div class="lbl">input tokens, tuned: the request alone</div></div>
     <div class="stat center"><div class="big">32</div><div class="lbl">output tokens: one tool call</div></div>
   </div>
   <p class="small mt center">Counts are the lab's rough estimate (four characters of English, two and a half of Arabic to a token). A provider's own count replaces them.</p>
@@ -501,11 +501,11 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
   <div class="kicker">Lab 1.4 · task 2</div>
   <h2>The shorter request saves money only where tokens are paid</h2>
   <div class="cols cols-3 mid">
-    <div class="stat center"><div class="big">0.209</div><div class="lbl">SAR per 1,000, small model prompted</div></div>
+    <div class="stat center"><div class="big">0.210</div><div class="lbl">SAR per 1,000, small model prompted</div></div>
     <div class="stat center"><div class="big">0.033</div><div class="lbl">SAR per 1,000, same model tuned</div></div>
     <div class="stat center"><div class="big">75 million</div><div class="lbl">requests before that saving repays SAR 13,260 of tuning</div></div>
   </div>
-  <div class="callout note mt small"><b>That is 1,886 months at the chamber's volume.</b> On its own accelerator a token costs nothing extra: the shorter request buys capacity.</div>
+  <div class="callout note mt small"><b>That is 1,879 months at the chamber's volume.</b> On its own accelerator a token costs nothing extra: the shorter request buys capacity.</div>
   <aside class="notes"><p>The small model's published price (USD 0.08 and 0.20 per million tokens) stands in for any per-token price of a small model. The saving is SAR 0.176 per 1,000 requests and the tuning costs SAR 13,260, so tokens repay the tuning after about 75 million requests. A service with ten million requests a month would repay it in under eight months: there the token saving is a real argument for tuning. Here it is not, and the slide says so. The capacity point is Day 4's: a shorter prompt is less work per request, so the same machine answers more of them.</p></aside>
 </section>
 
