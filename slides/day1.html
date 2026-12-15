@@ -434,7 +434,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <tr><td>Prompted model</td><td>There are no labels yet, the list of classes changes often, or volume is low</td></tr>
     <tr><td>Fine-tuned encoder</td><td>The classes are fixed, a few hundred labels exist, volume is high and latency is tight</td></tr>
   </table>
-  <div class="callout note mt small"><b>Not permanent:</b> start prompted, fine-tune once corrected labels exist.</div>
+  <div class="callout note mt small"><b>Not permanent:</b> start prompted; fine-tune once labels exist.</div>
   <aside class="notes"><p>A new desk next month is the test of this table: the prompted model routes to it on day one by adding a line to its description; the baseline and the encoder need labelled examples of the new desk and a new run. That is a cost of the encoder that does not show in a cost-per-request column.</p></aside>
 </section>
 
@@ -573,7 +573,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
   <p class="lead">500 pilot traces, the registry desk's corrections and a larger model's labels become one clean tuning set.</p>
   <ul class="bullets">
     <li>Guided self-study before tomorrow: read your model's chat template on its model card, and find where a tool call goes</li>
-    <li>Keep today's four files in <code>labs/artifacts/</code>; tomorrow's labs start from supplied files either way</li>
+    <li>Keep today's files in <code>labs/artifacts/</code>; tomorrow starts from supplied files anyway</li>
   </ul>
   <aside class="notes"><p>The pre-work is short on purpose: participants who have looked at one real chat template get through Lab 2.3 twice as fast. Remind the room that every lab tomorrow starts from supplied data, so nobody is behind.</p></aside>
 </section>
