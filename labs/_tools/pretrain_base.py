@@ -1,4 +1,4 @@
-"""Pretrain the course's small decoder, models/qayd-tiny, and train its tokeniser.
+"""Pretrain the course's small decoder, models/course-tiny, and train its tokeniser.
 
     uv run python _tools/pretrain_base.py
 

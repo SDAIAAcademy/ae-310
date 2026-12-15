@@ -1,6 +1,6 @@
 # Model Adaptation: labs
 
-Hands-on notebooks for the SDAIA Academy course **AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models**. Every lab works on one case: **Qayd (قيد)**, the registration assistant of the fictional **Al-Bayraq Chamber of Commerce (غرفة البيرق التجارية)**, which must turn a member's request, in Arabic or English, into exactly one call to the registry's tool interface. All data is synthetic.
+Hands-on notebooks for the SDAIA Academy course **AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models**. Every lab works on one case: the registration assistant of a fictional regional chamber of commerce (the case organisation; «غرفة تجارية إقليمية افتراضية»), which must turn a member's request, in Arabic or English, into exactly one call to the registry's tool interface. All data is synthetic.
 
 A laptop processor or a free Colab runtime is enough for every lab. Nothing is downloaded to your machine: Days 1 and 2 call free hosted models over an API, and Days 3 and 4 train and serve a small model that ships inside this repository.
 
@@ -28,14 +28,14 @@ Run `00_setup_check.ipynb` once before Day 1.
 
 | Tier | Base model | Where | How it is chosen |
 |---|---|---|---|
-| `tiny` | `models/qayd-tiny`: the course's own decoder, about 1 million parameters, with its own tokeniser and chat template | a processor, anywhere | the default without a GPU, or `ADAPT_TIER=tiny` |
+| `tiny` | `models/course-tiny`: the course's own decoder, about 1 million parameters, with its own tokeniser and chat template | a processor, anywhere | the default without a GPU, or `ADAPT_TIER=tiny` |
 | `hub` | `Qwen/Qwen3-0.6B` from the Hugging Face Hub (Apache-2.0), loaded in 16 bits or in 4 bits with bitsandbytes | a notebook GPU; downloaded into the notebook runtime, never to a laptop | the default with a GPU, or `ADAPT_TIER=hub`; another model with `ADAPT_BASE` |
 
 The same code (`tuning.py`: a plain PyTorch training loop with PEFT adapters) runs both. The course model was pretrained by the course (`_tools/pretrain_base.py`) to behave like a small open-weight model in this case: it has a few general abilities, it refuses requests for personal data, and it answers registration requests in an older text format, so that as it is, it fails at the chamber's tool calls. It is a teaching model and is not for use outside the course.
 
-**The course encoder (Lab 1.3).** `models/qayd-enc-tiny` is a two-layer encoder of 202,752 parameters with its own tokeniser of 1,508 entries. The course pretrained it (`_tools/pretrain_encoder.py`) by masked-token prediction on 12,000 unlabelled requests that `_tools/make_desks.py` generates with seed 313 and does not ship; the same script fine-tunes the supplied router `desks-full.pt`. It is a teaching model and is not for use outside the course.
+**The course encoder (Lab 1.3).** `models/course-enc-tiny` is a two-layer encoder of 186,048 parameters with its own tokeniser of 1,247 entries. The course pretrained it (`_tools/pretrain_encoder.py`) by masked-token prediction on 12,000 unlabelled requests that `_tools/make_desks.py` generates with seed 313 and does not ship; the same script fine-tunes the supplied router `desks-full.pt`. It is a teaching model and is not for use outside the course.
 
-**Time and noise.** On the course model a run of 300 steps with a batch of 8 took about two minutes on the authors' laptop processor, and up to five when the machine was busy. Two runs of the same setting with the same seed do not give the same score on a processor: the supplied run of rank 8 at 0.002 scored 85 of 120 validation requests and the solution notebook of Lab 3.1 scored 89. The labs therefore compare with the supplied numbers in words and assert only what must hold.
+**Time and noise.** On the course model a run of 300 steps with a batch of 8 took about two minutes on the authors' laptop processor, and up to five when the machine was busy. Two runs of the same setting with the same seed do not give the same score on a processor: the supplied run of rank 8 at 0.002 scored 63 of 120 validation requests and the solution notebook of Lab 3.1 scored 64. The labs therefore compare with the supplied numbers in words and assert only what must hold.
 
 **What is supplied for which tier.** Every supplied adapter (`adapters/`), run log and score in `data/reference/` was produced on the `tiny` tier on a processor. On the `hub` tier Labs 3.1 to 3.4 train on your own runtime and compare with your own runs; Labs 4.1 to 4.4 evaluate and serve the supplied course-model artefacts on every machine. No hub-tier results are supplied.
 
@@ -88,7 +88,7 @@ Solutions are in `solutions/`, with `solutions/answer_key.md` for the planted pr
 | Path | What it is |
 |---|---|
 | `chamber.py` | the registry: cities, activity codes, the five tools and their schema, parsing and grading of a call, the personal-data scan and mask |
-| `qayd.py` | data loading, the hosted-model client with cache and stand-in, grading helpers |
+| `assistant.py` | data loading, the hosted-model client with cache and stand-in, grading helpers |
 | `prompts.py` | the prompt versions of Day 1 and the frozen baseline |
 | `desks.py`, `encoder.py` | Lab 1.3: the desk-routing data, the classical baseline, the prompted router, the scores; the course encoder and its classification head |
 | `tuning.py` | base loading (16 and 4 bits), rendering with the chat template, the label mask, adapters, the training loop, generation, scoring |
@@ -97,8 +97,8 @@ Solutions are in `solutions/`, with `solutions/answer_key.md` for the planted pr
 | `data/` | requests, traces, corrections, the tuning sets, the checks, the desk-routing set, prices, planning figures |
 | `data/reference/` | supplied results that the labs compare with and fall back to |
 | `adapters/` | supplied adapters for the course model, each with its run log |
-| `models/qayd-tiny/` | the course model and its tokeniser |
-| `models/qayd-enc-tiny/` | the course encoder, its tokeniser and the supplied fine-tuned router of Lab 1.3 |
+| `models/course-tiny/` | the course model and its tokeniser |
+| `models/course-enc-tiny/` | the course encoder, its tokeniser and the supplied fine-tuned router of Lab 1.3 |
 | `templates/` | dataset card, model card and decision memo |
 | `_tools/` | the authors' scripts: notebook builder, pretraining, reference runs |
 
@@ -107,7 +107,7 @@ Solutions are in `solutions/`, with `solutions/answer_key.md` for the planted pr
 Lab 4.3 serves the course model with a small teaching server. On an accelerator the same arrangement with vLLM is:
 
 ```bash
-vllm serve Qwen/Qwen3-0.6B --enable-lora --lora-modules qayd-registry=/path/to/adapter qayd-second=/path/to/other
+vllm serve Qwen/Qwen3-0.6B --enable-lora --lora-modules registry=/path/to/adapter second=/path/to/other
 ```
 
 The adapter is then chosen by the `model` field of the request, as in the lab, and `locustfile.py` works against it unchanged with `--host`. This path was not run in the preparation of the course.

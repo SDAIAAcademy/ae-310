@@ -8,11 +8,11 @@
   <div class="kicker">Review of Day 1</div>
   <h2>Which failures does today's data have to fix?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">With the frozen instructions, Qayd still takes a partner company's registration number in some requests. The code table and the schema are in the prompt. Which examples must today's tuning set contain?</p>
+    <p class="lead">With the frozen instructions, the assistant still takes a partner company's registration number in some requests. The code table and the schema are in the prompt. Which examples must today's tuning set contain?</p>
     <div class="opts">
       <div class="opt" data-why="Adds knowledge the prompt already holds: the failure is a decision, not a missing fact">More rows of the activity code table</div>
       <div class="opt" data-ok>Requests with two registration numbers, labelled with the applicant's own</div>
-      <div class="opt" data-why="Repeats what the model already does right, which teaches the format again and the decision never">More requests that Qayd already answers correctly</div>
+      <div class="opt" data-why="Repeats what the model already does right, which teaches the format again and the decision never">More requests that the assistant already answers correctly</div>
       <div class="opt" data-why="Fixes the form of a call whose form is already valid">Examples of well-formed JSON</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A behaviour failure is fixed by examples of the right decision in the situation where the model decides wrongly. Data for tuning is chosen by failure class.</div>
@@ -46,12 +46,12 @@
   <h2>A trace is a request, the model's answer and what a person did next</h2>
   <div class="trace s">
     <div class="ev user"><b>request</b>نريد التجديد لمدة سنة واحدة. سجلنا التجاري 4067281583.</div>
-    <div class="ev call"><b>Qayd</b><code>{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 2}}</code></div>
+    <div class="ev call"><b>The assistant</b><code>{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 2}}</code></div>
     <div class="ev guard"><b>registry desk</b>status: corrected</div>
     <div class="ev result"><b>correction</b><code>{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 1}}</code></div>
   </div>
-  <p class="small mt">The request asks for one year (سنة واحدة). Qayd wrote two. The desk's correction is the label.</p>
-  <aside class="notes"><p>AE-303 treats traces as the raw material of evaluation; here the same traces are the raw material of training. Ask: which of the four lines would you train on? The request and the correction. Qayd's own wrong answer is never a training target, but it tells you which behaviour to look for in other traces.</p></aside>
+  <p class="small mt">The request asks for one year (سنة واحدة). The assistant wrote two. The desk's correction is the label.</p>
+  <aside class="notes"><p>AE-303 treats traces as the raw material of evaluation; here the same traces are the raw material of training. Ask: which of the four lines would you train on? The request and the correction. The assistant's own wrong answer is never a training target, but it tells you which behaviour to look for in other traces.</p></aside>
 </section>
 
 <section class="slide" id="three-statuses" data-label="Statuses" data-lo="LO2">
@@ -59,8 +59,8 @@
   <h2>Accepted, corrected, abandoned: three statuses, three kinds of label</h2>
   <table class="t small">
     <tr><th>Status</th><th class="num">Traces</th><th>The label</th><th>What it can teach</th></tr>
-    <tr><td>Accepted</td><td class="num">342</td><td>Qayd's own output</td><td>The format, again. Nothing about its failures</td></tr>
-    <tr><td>Corrected</td><td class="num">123</td><td>The desk's call</td><td>The behaviour Qayd lacks</td></tr>
+    <tr><td>Accepted</td><td class="num">342</td><td>The assistant's own output</td><td>The format, again. Nothing about its failures</td></tr>
+    <tr><td>Corrected</td><td class="num">123</td><td>The desk's call</td><td>The behaviour the assistant lacks</td></tr>
     <tr><td>Abandoned</td><td class="num">35</td><td>None</td><td>Nothing, until someone labels it</td></tr>
   </table>
   <div class="callout note mt small"><b>Abandoned traces are not random.</b> The desk gave up on the hardest requests. Leaving them out makes the tuning set easier than production.</div>
@@ -87,7 +87,7 @@
   <table class="t small">
     <tr><th>What the desk typed</th><th>What the registry says</th></tr>
     <tr><td><code>"cr_number": "403158269"</code></td><td>not 10 Western digits</td></tr>
-    <tr><td><code>"city": "الطائف"</code></td><td>a value outside the list: the interface takes "Taif"</td></tr>
+    <tr><td><code>"city": "مدينة C9"</code></td><td>a value outside the list: the interface takes "City C9"</td></tr>
     <tr><td><code>"cr_number": "٤٠٥٠٥٢٢٦٨٧"</code></td><td>not 10 Western digits</td></tr>
   </table>
   <div class="callout tip mt small"><b>Validate every label against the tool interface.</b> 12 of the 123 corrections are rejected. A label the tool would refuse is not a label.</div>
@@ -98,7 +98,7 @@
   <div class="kicker">Lab 2.1 · task 3</div>
   <h2>The tool's own schema is the first reviewer of every label</h2>
   <pre class="code" data-file="Lab 2.1"><code class="language-python">for trace in traces:
-    call = labels[trace["id"]]          # Qayd's output, or the desk's call
+    call = labels[trace["id"]]          # The assistant's output, or the desk's call
     if call is None:
         continue                        # abandoned: no label
     errors = C.schema_errors(call)      # what the registry would refuse
@@ -132,7 +132,7 @@
     <div class="row"><span>Abandoned, no label</span><div class="bar c-coral" style="--w:7%"></div><span class="val">35</span></div>
     <div class="row"><span>Corrections rejected</span><div class="bar c-purple" style="--w:2.4%"></div><span class="val">12</span></div>
   </div>
-  <p class="small mt">500 traces, 453 examples. Three quarters of them are what Qayd already does.</p>
+  <p class="small mt">500 traces, 453 examples. Three quarters of them are what the assistant already does.</p>
   <aside class="notes"><p>The last sentence is the motivation for session 2. If 342 of 453 examples repeat current behaviour, the set is weak exactly where the model is weak. The corrections are precious and few; the teacher adds volume where it is needed.</p></aside>
 </section>
 
@@ -140,12 +140,12 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which rows enter the tuning set?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">A corrected trace has the desk's call <code>{"name": "update_record", "arguments": {"cr_number": "4031582699", "field": "city", "value": "الدمام"}}</code>. The interface lists cities in English. What do you do with it?</p>
+    <p class="lead">A corrected trace has the desk's call <code>{"name": "update_record", "arguments": {"cr_number": "4031582699", "field": "city", "value": "مدينة C3"}}</code>. The interface lists cities in English. What do you do with it?</p>
     <div class="opts">
       <div class="opt" data-why="Trusts a person's label over the tool it must call: the model would learn a value the registry refuses">Keep it: a human correction is always right</div>
-      <div class="opt" data-why="Puts your own guess into the set under the desk's name, with no record of the change">Change the value to "Dammam" and keep it as a correction</div>
+      <div class="opt" data-why="Puts your own guess into the set under the desk's name, with no record of the change">Change the value to "City C3" and keep it as a correction</div>
       <div class="opt" data-ok>Drop it and count it, or send it back to the desk</div>
-      <div class="opt" data-why="Uses the model's wrong answer as a training target">Replace it with Qayd's original output</div>
+      <div class="opt" data-why="Uses the model's wrong answer as a training target">Replace it with the assistant's original output</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The registry would reject the call, so it is not a usable label. Whatever you do with it must be visible in the counts.</div>
   </div>
@@ -153,7 +153,7 @@
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>The lab asserts its counts against the supplied reference, so a wrong join shows at once. Typical problem: parsing the output of corrected traces (the label is the desk's call, not Qayd's output). The stretch finds two of the eight accepted-and-wrong traces with one rule. Supplied state: data/traces_500.jsonl and data/corrections.jsonl; nothing from Day 1 is needed.</p></aside>
+  <aside class="notes"><p>The lab asserts its counts against the supplied reference, so a wrong join shows at once. Typical problem: parsing the output of corrected traces (the label is the desk's call, not the assistant's output). The stretch finds two of the eight accepted-and-wrong traces with one rule. Supplied state: data/traces_500.jsonl and data/corrections.jsonl; nothing from Day 1 is needed.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -426,7 +426,7 @@ labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
   <table class="t small">
     <tr><th></th><th>Leak</th><th>Template collision</th></tr>
     <tr><td>What it is</td><td>A near-copy of a test request about the same registration number</td><td>A short request with no number that many members write alike</td></tr>
-    <tr><td>Example</td><td>"We are Al-Salam Supplies Est. from Dammam … CR 4001995900"</td><td>"We need a membership certificate as soon as possible."</td></tr>
+    <tr><td>Example</td><td>"We are M16 Supplies Est. from City C3 … CR 4001995900"</td><td>"We need a membership certificate as soon as possible."</td></tr>
     <tr><td>In the lab</td><td class="num">18 removed</td><td class="num">31 kept</td></tr>
     <tr><td>Why</td><td>A test case inside the training data</td><td>Removing it would delete a kind of request from training</td></tr>
   </table>
@@ -477,7 +477,7 @@ labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
     </div>
     <ul class="bullets small">
       <li>Requests with no number are short and alike, so deduplication removes more of them</li>
-      <li>Escalation is the behaviour Qayd lacks most</li>
+      <li>Escalation is the behaviour the assistant lacks most</li>
       <li>Whether it still learns to escalate is measured on Day 4, on that slice</li>
     </ul>
   </div>

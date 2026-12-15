@@ -5,7 +5,7 @@ every token sees every other token, a feed-forward block, layer norm, residual c
 that fine-tunes on a laptop processor in about a minute. `_tools/pretrain_encoder.py` trained its
 tokeniser and its weights by masked-token prediction on 12,000 unlabelled requests of earlier years,
 in English, Modern Standard Arabic and Gulf dialect, without a single label. The files are in
-`models/qayd-enc-tiny/`. It is a teaching model, not for use outside the course.
+`models/course-enc-tiny/`. It is a teaching model, not for use outside the course.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-ENC_DIR = Path(__file__).resolve().parent / "models" / "qayd-enc-tiny"
+ENC_DIR = Path(__file__).resolve().parent / "models" / "course-enc-tiny"
 SPECIALS = ["[PAD]", "[UNK]", "[MASK]"]
 
 

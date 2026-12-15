@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 4 (Distilling a behaviour) · 25 min.
 #
-# Two ways to teach Qayd the decisions it gets wrong. The registry desk's corrections: few, written by
+# Two ways to teach the assistant the decisions it gets wrong. The registry desk's corrections: few, written by
 # people who know the registry. The larger model's filtered tool calls: many, cheap, and wrong now and
 # then in ways no verifier saw (Lab 2.2). You train a student on the teacher's calls with a short
 # schedule and compare it, slice by slice, with a supplied adapter trained on corrections alone.
@@ -81,7 +81,7 @@ for n in names:
     print(f"{n:<22}{counts['corrections'][n]:>12}{counts['teacher'][n]:>10}")
 
 # %% [markdown]
-# 👀 **Look at** the mix. The corrections are concentrated where Qayd failed, because that is why the
+# 👀 **Look at** the mix. The corrections are concentrated where the assistant failed, because that is why the
 # desk corrected them. The teacher's set has the mix of the pool, which is the mix of real requests.
 
 # %% [markdown]

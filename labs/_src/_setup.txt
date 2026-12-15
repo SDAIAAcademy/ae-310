@@ -12,9 +12,9 @@ if "google.colab" in sys.modules:
     except Exception:
         pass
 else:
-    while not Path("qayd.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("assistant.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import chamber as C
-import qayd as Q
+import assistant as Q

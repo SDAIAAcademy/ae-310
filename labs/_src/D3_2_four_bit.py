@@ -183,9 +183,9 @@ print("saved", (out / "adapter").relative_to(Q.LABS))
 # %% [markdown]
 # 👀 **Look at** three things. Memory: the reason to do this at all. Time: on a GPU a 4-bit base trains
 # somewhat slower, because every forward pass converts the weights back; on a processor here nothing is
-# packed, so the time is the same. Score: the difference between the two columns is a few requests in
-# 120, inside the noise of one run. "4-bit costs nothing" and "4-bit costs two points" are both claims
-# that need the paired comparison of Day 4.
+# packed, so a difference in time comes from the machine, not from the precision. Score: the difference
+# between the two columns is a few requests in 120 at most, inside the noise of one run. "4-bit costs
+# nothing" and "4-bit costs two points" are both claims that need the paired comparison of Day 4.
 
 # %% [markdown]
 # ## ✱ Stretch · Does the adapter transfer?

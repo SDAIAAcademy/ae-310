@@ -167,7 +167,7 @@ Q.write_json(Q.artifacts("3.3") / "choice.json", {"rank": chosen["rank"], "lr": 
 # %% [markdown]
 # 👀 **Look at** the rule, not only the result. "Within 4 requests" says that a difference of four in
 # 120 is not a difference: one run per cell, one seed. The margin is not a guess: your run of the missing
-# cell and the course's run of the same cell, with the same seed, differ by a few requests, because the
+# cell and the course's run of the same cell, with the same seed, can differ by a few requests, because the
 # order of the arithmetic differs between machines. A sweep read to the last digit chooses noise. The
 # honest version of this table has three seeds per cell, and the capstone asks you to say when yours
 # does not.

@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 1 (Prompt, retrieve, tune or distil) · 25 min.
 #
-# Qayd, the registration assistant of Al-Bayraq Chamber of Commerce, runs on a small open-weight model and
+# The registration assistant of a fictional regional chamber of commerce (the case organisation) runs on a small open-weight model and
 # fails too often. Before anyone trains anything, you find out **how** it fails. You run the small model
 # and a larger reference model on the same 100 requests, grade every answer by code, sort each failure
 # into one of three classes and fill the decision table: the evidence for outcome 1.

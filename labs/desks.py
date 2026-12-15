@@ -22,7 +22,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-import qayd as Q
+import assistant as Q
 
 DESKS = ["membership", "renewals", "records", "certificates", "other"]
 VARIETIES = ["en", "msa", "gulf"]

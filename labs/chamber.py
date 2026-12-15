@@ -1,4 +1,4 @@
-"""Al-Bayraq Chamber of Commerce: the vocabulary of the case study and the registry tool interface.
+"""The chamber of commerce of the case study: its vocabulary and the registry tool interface.
 
 Everything here is fictional and synthetic. The module has no dependency outside the standard
 library, so the data generator, the labs and the server can all import it.
@@ -9,14 +9,10 @@ from __future__ import annotations
 import json
 import re
 
-CHAMBER = "Al-Bayraq Chamber of Commerce"
-ASSISTANT = "Qayd"
+CHAMBER = "the chamber of commerce"
+ASSISTANT = "the registration assistant"
 
-CITIES = [
-    ("Riyadh", "الرياض"), ("Jeddah", "جدة"), ("Dammam", "الدمام"), ("Khobar", "الخبر"),
-    ("Abha", "أبها"), ("Tabuk", "تبوك"), ("Hail", "حائل"), ("Buraidah", "بريدة"),
-    ("Taif", "الطائف"), ("Jazan", "جازان"), ("Najran", "نجران"), ("Yanbu", "ينبع"),
-]
+CITIES = [(f"City C{i}", f"مدينة C{i}") for i in range(1, 13)]  # coded labels: the case names no real place
 CITY_EN = [c for c, _ in CITIES]
 CITY_AR = dict(CITIES)
 

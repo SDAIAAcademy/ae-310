@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 4 (Cards and the decision memo) · 25 min.
 #
-# The director of member services decides on Thursday whether Qayd's tuned model goes into the registration service.
+# The director of member services decides on Thursday whether the assistant's tuned model goes into the registration service.
 # She will read one page. Behind that page stand two documents that let someone else check it: the
 # dataset card and the model card. You fill all three from the course's measured results, check every
 # number in them against its source, and then choose the task of your own capstone.
@@ -122,7 +122,7 @@ except NotImplementedError:
 find = lambda scope, b: next(c for c in comparison["comparisons"] if c["scope"] == scope and c["b"] == b)
 scores, of = comparison["scores"], comparison["of"]
 m_facts = {
-    "base_name": "the course model, models/qayd-tiny (about 1 million parameters, the course's own; not for use outside the course)",
+    "base_name": "the course model, models/course-tiny (about 1 million parameters, the course's own; not for use outside the course)",
     "precision": "4-bit base, rank-8 adapter on the query and value projections", "steps": run["steps"], "lr": run["lr"], "batch": run["batch"], "seed": run["seed"],
     "train_rows": run["train_rows"], "trainable": f"{run['trainable']:,}", "seconds": run["seconds"],
     "tuned": scores["tuned"], "base": scores["base"], "large": scores["large"], "of": of,

@@ -7,14 +7,14 @@
 #
 # Day 1 · Session 3 (Fine-tuning an encoder for classification) · 25 min.
 #
-# The chamber's second task: before Qayd writes a tool call, every request goes to one of five desks of
+# The chamber's second task: before the assistant writes a tool call, every request goes to one of five desks of
 # the registry: membership, renewals, records, certificates or other. You build the third way to route,
 # a small pretrained encoder with a classification head, fine-tuned on 369 labelled requests. Then you
 # put it beside a classical baseline and a prompted small model in one table, by quality, latency and
 # cost, and choose.
 #
 # **Reference state.** `data/desks/` (369 labelled training requests, 99 for validation, 294 for the test,
-# and the case's planning figures), `models/qayd-enc-tiny/` (the course encoder: it read 12,000 unlabelled
+# and the case's planning figures), `models/course-enc-tiny/` (the course encoder: it read 12,000 unlabelled
 # requests of earlier years in English, Modern Standard Arabic and Gulf dialect, without labels) and
 # `data/reference/d1_3_encoder.json` (the course's own fine-tuning run). Nothing from Labs 1.1 and 1.2 is
 # needed. Nothing is downloaded. Fine-tuning takes a few minutes on a laptop processor.

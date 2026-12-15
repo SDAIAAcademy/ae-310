@@ -50,8 +50,8 @@ if torch.cuda.is_available():
 else:
     print("No GPU: Days 3 and 4 train the course's own small model on this processor. That is a supported way to take the course.")
 model, tok = U.load_base("tiny")
-answer = U.generate(model, tok, ["Translate to Arabic: Riyadh"], which="tiny")[0]
+answer = U.generate(model, tok, ["Translate to Arabic: City C1"], which="tiny")[0]
 print("course model:", U.count_parameters(model)["total"], "parameters; it answers:", answer)
-assert answer.strip() == "الرياض", "the course model did not load correctly"
+assert answer.strip() == "مدينة C1", "the course model did not load correctly"
 print()
 print("All set." if not missing else f"Install what is missing: {missing}")

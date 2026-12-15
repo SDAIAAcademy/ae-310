@@ -3,7 +3,7 @@
     cd labs
     uv run python _tools/make_desks.py
 
-The second task of the case: before Qayd writes a tool call, every request is routed to one of five
+The second task of the case: before the assistant writes a tool call, every request is routed to one of five
 desks of the registry (membership, renewals, records, certificates, other). Members write in English,
 in Modern Standard Arabic (MSA) and in Gulf dialect. Writes:
 

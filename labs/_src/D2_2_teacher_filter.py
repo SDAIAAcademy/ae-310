@@ -7,7 +7,7 @@
 #
 # Day 2 · Session 2 (Teacher generation and verifier filtering) · 25 min.
 #
-# The traces mostly show what Qayd already does. To teach it what it does not do, you need labels for
+# The traces mostly show what the assistant already does. To teach it what it does not do, you need labels for
 # requests the desk never corrected. A larger model can write them: on Day 1 it was right far more often
 # than the small one. But a teacher is wrong sometimes, and whatever enters the tuning set is what the
 # student will learn. You label 300 requests with the larger model, build a verifier from schema checks

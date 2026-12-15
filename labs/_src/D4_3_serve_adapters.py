@@ -97,13 +97,13 @@ tuned_answers = Q.reference("d4_checks")["tuned"]["outputs"]["refusal"]  # Lab 4
 personal = next(r for r, o in zip(refusals, tuned_answers) if r["lang"] == "en" and "<tool_call>" in o)
 if LIVE:
     try:
-        ask("qayd-registry", request["text"])
+        ask("registry", request["text"])
     except NotImplementedError:
         ask = _ask
         print("ask is not written yet: using the reference version")
     for text in (request["text"], personal["text"]):
         print("request:", text[:110])
-        for name in ("qayd-base", "qayd-registry", "qayd-replay"):
+        for name in ("base", "registry", "replay"):
             a = ask(name, text)
             print(f"  {name:<14} {a['choices'][0]['message']['content'].replace(chr(10), ' ')[:100]}   ({a['seconds'] * 1000:.0f} ms)")
 
@@ -123,7 +123,7 @@ LEVELS = [1, 8, 32]
 SECONDS = Q.pick(30, 6)
 
 
-def load_test(users, models="qayd-registry,qayd-replay", label=None):
+def load_test(users, models="registry,replay", label=None):
     """Run Locust without its web page and return the totals row of its statistics file."""
     prefix = out / (label or f"u{users}")
     env = {**os.environ, "LOAD_MODELS": models}
@@ -247,7 +247,7 @@ Q.write_json(out / "load.json", {"measured_here": LIVE and results is not REF["l
 if LIVE and results is not REF["levels"]:
     try:
         with_adapters = next(r for r in results if r["users"] == 8)
-        alone = load_test(8, models="qayd-base", label="base_u8")
+        alone = load_test(8, models="base", label="base_u8")
         print(f"8 in flight · base alone: {alone['per_second']} requests/s, p50 {alone['p50_ms']:.0f} ms · two adapters: {with_adapters['per_second']} requests/s, p50 {with_adapters['p50_ms']:.0f} ms")
         print("(The base alone answers these requests in words, with a different number of tokens: compare per token before you conclude.)")
     except Exception as error:

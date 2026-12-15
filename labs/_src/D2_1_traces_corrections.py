@@ -7,8 +7,8 @@
 #
 # Day 2 · Session 1 (Tuning data from traces and corrections) · 25 min.
 #
-# For a month Qayd ran as a pilot with the frozen instructions of Day 1. Every request left a trace: the
-# request, Qayd's answer and what the registry desk did with it. The registry desk supervisor's team accepted most
+# For a month the assistant ran as a pilot with the frozen instructions of Day 1. Every request left a trace: the
+# request, the assistant's answer and what the registry desk did with it. The registry desk supervisor's team accepted most
 # answers, corrected some and gave up on others. You turn those 500 traces into tuning examples in chat
 # format, and you count exactly what you kept and what you dropped, because the dataset card will ask.
 #
@@ -42,7 +42,7 @@ print(len(traces), "traces,", len(corrections), "corrections")
 #
 # A trace has a status:
 #
-# - `accepted`: the desk let Qayd's call go through. The label is Qayd's own output.
+# - `accepted`: the desk let the assistant's call go through. The label is the assistant's own output.
 # - `corrected`: the desk replaced the call. The label is in `corrections.jsonl`.
 # - `abandoned`: the desk handled the request by hand and recorded nothing. There is **no label**.
 #
@@ -54,13 +54,13 @@ print(Counter(t["status"] for t in traces))
 for status in ("accepted", "corrected", "abandoned"):
     t = next(t for t in traces if t["status"] == status)
     print(f"\n[{status}] {t['id']}  {t['text'][:110]}")
-    print("   Qayd answered:", t["output"].replace("\n", " ")[:120])
+    print("   The assistant answered:", t["output"].replace("\n", " ")[:120])
 
 # %% [markdown]
 # ## 2 · Join the corrections to the traces (5')
 #
 # ✏️ **Exercise** · Complete `label_of`: return the tool call that labels a trace, or `None` when it has
-# none. For an accepted trace it is the call parsed from Qayd's output (`C.parse_call`); for a corrected
+# none. For an accepted trace it is the call parsed from the assistant's output (`C.parse_call`); for a corrected
 # trace it is the desk's call; an abandoned trace has no label.
 
 # %%
@@ -191,7 +191,7 @@ Q.write_json(out / "counts.json", {"by_source": dict(by_source), "dropped": drop
 print("saved", (out / "examples_traces.jsonl").relative_to(Q.LABS))
 
 # %% [markdown]
-# 👀 **Look at** the proportions. Three quarters of the examples are calls Qayd already made correctly.
+# 👀 **Look at** the proportions. Three quarters of the examples are calls the assistant already made correctly.
 # They teach the format, and they teach nothing about the failures. The corrections, a quarter, are
 # where the behaviour you want to change lives. Keep that in mind on Day 3, when one adapter is trained
 # on corrections alone.

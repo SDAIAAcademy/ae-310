@@ -8,63 +8,63 @@
  "train_rows": 841,
  "val_rows": 120,
  "trainable": 16384,
- "seconds": 61.0,
+ "seconds": 69.4,
  "peak_gpu_mb": null,
  "curve": [
   {
    "step": 25,
-   "train_loss": 0.0569,
-   "val_loss": 0.0282
+   "train_loss": 0.093,
+   "val_loss": 0.0694
   },
   {
    "step": 50,
-   "train_loss": 0.0384,
-   "val_loss": 0.0198
+   "train_loss": 0.0781,
+   "val_loss": 0.058
   },
   {
    "step": 75,
-   "train_loss": 0.0378,
-   "val_loss": 0.0165
+   "train_loss": 0.0634,
+   "val_loss": 0.0539
   },
   {
    "step": 100,
-   "train_loss": 0.022,
-   "val_loss": 0.0147
+   "train_loss": 0.0503,
+   "val_loss": 0.0537
   },
   {
    "step": 125,
-   "train_loss": 0.0212,
-   "val_loss": 0.0143
+   "train_loss": 0.0509,
+   "val_loss": 0.0529
   },
   {
    "step": 150,
-   "train_loss": 0.0335,
-   "val_loss": 0.0144
+   "train_loss": 0.0585,
+   "val_loss": 0.0521
   },
   {
    "step": 175,
-   "train_loss": 0.0213,
-   "val_loss": 0.0144
+   "train_loss": 0.0549,
+   "val_loss": 0.052
   },
   {
    "step": 200,
-   "train_loss": 0.0208,
-   "val_loss": 0.0143
+   "train_loss": 0.0447,
+   "val_loss": 0.0519
   }
  ],
  "rank": 8,
  "bits": 16,
- "base_memory_mb": 1.911,
+ "base_memory_mb": 1.83,
  "val": {
-  "right": 86,
+  "right": 62,
   "valid": 93,
   "of": 120,
-  "ar": 0.7,
-  "en": 0.7333
+  "ar": 0.4333,
+  "en": 0.6
  },
  "val_slices": {
   "Arabic-Indic digits": {
-   "right": 14,
+   "right": 7,
    "of": 22
   },
   "escalation": {
@@ -72,17 +72,17 @@
    "of": 19
   },
   "plain": {
-   "right": 49,
+   "right": 34,
    "of": 71
   },
   "two numbers": {
-   "right": 6,
+   "right": 3,
    "of": 12
   }
  },
  "teacher_errors": {
   "in_set": 16,
   "copied": 0,
-  "right": 12
+  "right": 6
  }
 }

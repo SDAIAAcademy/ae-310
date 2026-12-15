@@ -1,10 +1,10 @@
-"""Train the course encoder of Lab 1.3, models/qayd-enc-tiny, and the supplied fine-tuned copy (run once; committed).
+"""Train the course encoder of Lab 1.3, models/course-enc-tiny, and the supplied fine-tuned copy (run once; committed).
 
     cd labs
     uv run python _tools/pretrain_encoder.py            # tokeniser, pretraining, fine-tuning
     uv run python _tools/pretrain_encoder.py finetune   # the fine-tuning only
 
-Writes into models/qayd-enc-tiny/:
+Writes into models/course-enc-tiny/:
     tokenizer.json   a byte-pair tokeniser with 3,000 entries, trained on the unlabelled archive
     encoder.pt       the encoder, pretrained by masked-token prediction on the same archive
     desks-full.pt    the encoder fine-tuned for desk routing, every weight trained (Lab 1.3's safety net)

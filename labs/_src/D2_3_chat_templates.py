@@ -14,7 +14,7 @@
 # the model's own template, find the faults and fix them.
 #
 # **Reference state.** `data/tuning/train.jsonl` (the supplied, cleaned tuning set) and the
-# tokeniser of the course model in `models/qayd-tiny/`, which carries a chat template like any model on
+# tokeniser of the course model in `models/course-tiny/`, which carries a chat template like any model on
 # the Hub. No model is loaded and nothing is trained.
 #
 # **Tasks**
@@ -248,7 +248,7 @@ print("round trip holds:", back == raw_text)
 # %%
 try:
     hub = U.load_tokenizer("hub")
-    text = hub.apply_chat_template([{"role": "system", "content": "You are Qayd."}] + example["messages"], tools=C.TOOLS[:1], tokenize=False, enable_thinking=False)
+    text = hub.apply_chat_template([{"role": "system", "content": "You are the registration assistant."}] + example["messages"], tools=C.TOOLS[:1], tokenize=False, enable_thinking=False)
     print(U.HUB_BASE, "renders the example as:")
     print(text[-420:])
 except Exception as error:  # no network, or the Hub did not answer

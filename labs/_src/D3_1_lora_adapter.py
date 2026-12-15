@@ -13,7 +13,7 @@
 #
 # **Two tiers, one code path.** On a notebook GPU (Colab: Runtime → Change runtime type → GPU) the lab
 # trains a small open-weight model from the Hub. On a processor it trains the course's own small model
-# in `models/qayd-tiny/`, with the same code, in a few minutes. The banner says which you have.
+# in `models/course-tiny/`, with the same code, in a few minutes. The banner says which you have.
 #
 # **Reference state.** `data/tuning/train.jsonl` and `data/tuning/val.jsonl` (supplied, cleaned),
 # `data/requests_val.jsonl` for scoring, and `data/reference/d3_1_run.json`, the log of the course's own
@@ -35,7 +35,7 @@ Q.banner("Lab 3.1")
 import tuning as U
 
 TIER = U.tier()
-print("tier:", TIER, "· device:", U.device(), "· base:", "models/qayd-tiny" if TIER == "tiny" else U.HUB_BASE)
+print("tier:", TIER, "· device:", U.device(), "· base:", "models/course-tiny" if TIER == "tiny" else U.HUB_BASE)
 train_rows = U.rows_from(Q.load("tuning/train"))
 val_rows = U.rows_from(Q.load("tuning/val"))
 val = Q.load("requests_val")

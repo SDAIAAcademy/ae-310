@@ -20,7 +20,7 @@ sys.path.insert(0, str(LABS))
 
 import chamber as C  # noqa: E402
 import prepare_data as P  # noqa: E402
-import qayd as Q  # noqa: E402
+import assistant as Q  # noqa: E402
 import tuning as U  # noqa: E402
 
 REF = Q.REFERENCE

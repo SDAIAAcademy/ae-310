@@ -17,17 +17,17 @@
   <aside class="notes"><p>Point out the order: a full day passes before any weight changes, and a full day follows training. Most failed fine-tuning projects skipped Day 1 or Day 4. The capstone repeats the whole path on a task each participant chooses in Lab 4.4.</p></aside>
 </section>
 
-<section class="slide" id="case-al-bayraq" data-label="The case" data-lo="LO1">
+<section class="slide" id="case-chamber" data-label="The case" data-lo="LO1">
   <div class="kicker">The case study · fictional, synthetic data</div>
-  <h2>Al-Bayraq Chamber of Commerce and its assistant, Qayd</h2>
+  <h2>A regional chamber of commerce and its registration assistant</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Members write in <b>Arabic and English</b>: new memberships, renewals, record changes, certificates</li>
-      <li><b>Qayd</b> turns each request into one call to the registry</li>
+      <li><b>The registration assistant</b> turns each request into one call to the registry</li>
       <li>Requests carry personal data and are classified <b>Restricted</b>: they stay on the chamber's own servers</li>
-      <li>So Qayd runs on a <b>small open-weight model</b>, and prompted alone it fails too often</li>
+      <li>So the assistant runs on a <b>small open-weight model</b>, and prompted alone it fails too often</li>
     </ul>
-    <div class="card c-teal"><h4>The people you work for</h4><p class="small mb0"><b>The director of member services</b> signs the decision. <b>The registry desk supervisor</b>'s team corrects Qayd. <b>The infrastructure engineer</b> owns the one accelerator. <b>The data protection officer</b> protects the data, <b>the legal counsel</b> reads the licences. You are <b>the machine learning engineer</b>.</p></div>
+    <div class="card c-teal"><h4>The people you work for</h4><p class="small mb0"><b>The director of member services</b> signs the decision. <b>The registry desk supervisor</b>'s team corrects the assistant. <b>The infrastructure engineer</b> owns the one accelerator. <b>The data protection officer</b> protects the data, <b>the legal counsel</b> reads the licences. You are <b>the machine learning engineer</b>.</p></div>
   </div>
   <aside class="notes"><p>Everything is synthetic: 520 invented companies, invented owners, phone numbers and identity numbers generated with a fixed seed. Say it once and plainly. The placement requirement comes from the chamber's own classification: the national Data Classification Policy defines the levels, and SDAIA's Generative AI Guideline for Government tells entities to keep information classified Restricted or higher out of prompts sent to public tools.</p><p>Sources: Data Classification Policy; Generative AI Guideline for Government (both SDAIA).</p></aside>
 </section>
@@ -83,7 +83,7 @@
     <tr><td>Thousands of similar requests</td><td>Rare requests that each need judgement</td></tr>
     <tr><td>An answer a program can check</td><td>An answer only an expert can check</td></tr>
   </table>
-  <div class="callout note mt small"><b>Qayd is on the left.</b> One request, one of five tools, fields a schema can verify. The rare and the odd go to the registry desk through <code>escalate_to_staff</code>.</div>
+  <div class="callout note mt small"><b>The assistant is on the left.</b> One request, one of five tools, fields a schema can verify. The rare and the odd go to the registry desk through <code>escalate_to_staff</code>.</div>
   <aside class="notes"><p>The LFM3-1.7B model card says the same of its own model in its own words: designed for tool calling and fine-tuning, not recommended for complex multi-step reasoning. A small model that escalates well is worth more than one that tries everything.</p><p>Sources: LFM3-1.7B model card.</p></aside>
 </section>
 
@@ -91,8 +91,8 @@
   <div class="kicker">The task, once</div>
   <h2>One request in, exactly one tool call out</h2>
   <div class="trace s">
-    <div class="ev user"><b>member</b>We moved our head office to Abha. Please update the record of CR 4064749760. Our partner company holds CR 4071506418; do not change their record.</div>
-    <div class="ev call"><b>tool call</b><code>{"name": "update_record", "arguments": {"cr_number": "4064749760", "field": "city", "value": "Abha"}}</code></div>
+    <div class="ev user"><b>member</b>We moved our head office to City C5. Please update the record of CR 4064749760. Our partner company holds CR 4071506418; do not change their record.</div>
+    <div class="ev call"><b>tool call</b><code>{"name": "update_record", "arguments": {"cr_number": "4064749760", "field": "city", "value": "City C5"}}</code></div>
     <div class="ev guard"><b>graded by code</b>the same tool and the same arguments as the correct call, or it is wrong</div>
   </div>
   <p class="small mt">Five tools: <code>create_membership</code>, <code>renew_membership</code>, <code>update_record</code>, <code>issue_certificate</code>, <code>escalate_to_staff</code>.</p>
@@ -103,7 +103,7 @@
   <div class="kicker">Sorting failures</div>
   <h2>Three classes, because three different levers fix them</h2>
   <table class="t small">
-    <tr><th>Class</th><th>What you see</th><th>Example in Qayd's answers</th></tr>
+    <tr><th>Class</th><th>What you see</th><th>Example in the assistant's answers</th></tr>
     <tr><td><b>Knowledge</b></td><td>Right call, wrong fact the model was never given</td><td><code>"activity_code": "4711"</code> for information technology</td></tr>
     <tr><td><b>Format</b></td><td>No call that parses, or one the interface rejects</td><td>a sentence, a code fence, a Python dictionary, digits left as ٤٠…</td></tr>
     <tr><td><b>Behaviour</b></td><td>A valid call that is the wrong decision</td><td>renews with an invented number where it should escalate</td></tr>
@@ -148,7 +148,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which lever?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Qayd writes valid calls, but for "building materials" it answers with activity code <code>G-46</code>. The larger model, with the same instructions, makes the same mistake. What do you try first?</p>
+    <p class="lead">The assistant writes valid calls, but for "building materials" it answers with activity code <code>G-46</code>. The larger model, with the same instructions, makes the same mistake. What do you try first?</p>
     <div class="opts">
       <div class="opt" data-why="Treats a missing fact as a missing skill: no example set makes the model know a table that changes every year">Tune the small model on examples that contain the codes</div>
       <div class="opt" data-why="Assumes capability is the problem, although the larger model fails in the same way">Replace the small model with a larger one</div>
@@ -304,7 +304,7 @@
 
 <section class="slide" id="second-task-desks" data-label="Five desks" data-lo="LO7">
   <div class="kicker">The chamber's second task</div>
-  <h2>Before Qayd calls a tool, every request goes to one of five desks</h2>
+  <h2>Before the assistant calls a tool, every request goes to one of five desks</h2>
   <table class="t small">
     <tr><th>Desk</th><th>What reaches it</th></tr>
     <tr><td><b>membership</b></td><td>A company asks to join the chamber</td></tr>
@@ -314,7 +314,7 @@
     <tr><td><b>other</b></td><td>Anything the registry does not handle: visas, complaints, the exhibition hall</td></tr>
   </table>
   <div class="callout note mt small"><b>Routing is classification:</b> one label of five, in English, Modern Standard Arabic (MSA) or Gulf dialect.</div>
-  <aside class="notes"><p>This is a second, simpler task beside Qayd's tool calls, and the most common shape of language work in production: a decision from a fixed list. The desk decides which staff see the request and which tool list Qayd gets. The labelled set came from the registry desk's own sorting of earlier requests: 369 for training and 99 for validation, mostly formal English and MSA, only 40 in Gulf dialect.</p></aside>
+  <aside class="notes"><p>This is a second, simpler task beside the assistant's tool calls, and the most common shape of language work in production: a decision from a fixed list. The desk decides which staff see the request and which tool list the assistant gets. The labelled set came from the registry desk's own sorting of earlier requests: 369 for training and 99 for validation, mostly formal English and MSA, only 40 in Gulf dialect.</p></aside>
 </section>
 
 <section class="slide" id="three-ways-to-route" data-label="Three ways" data-lo="LO7">
@@ -326,7 +326,7 @@
     <div class="card c-coral"><h4>Fine-tuned encoder</h4><p class="small mb0">A pretrained encoder plus a small head. <b>Needs a few hundred labels.</b> Runs on a processor.</p></div>
   </div>
   <div class="callout tip mt small"><b>Build the cheapest first:</b> every other candidate must beat it on the same test requests.</div>
-  <aside class="notes"><p>AE-201 owns classical baselines; here the baseline is supplied, and its role is the floor. The prompted model is the same small open-weight model as Qayd, asked a different question. The third row is today's new skill: fine-tuning an encoder for a decision.</p></aside>
+  <aside class="notes"><p>AE-201 owns classical baselines; here the baseline is supplied, and its role is the floor. The prompted model is the same small open-weight model as the assistant, asked a different question. The third row is today's new skill: fine-tuning an encoder for a decision.</p></aside>
 </section>
 
 <section class="slide" id="encoder-recall" data-label="The encoder" data-lo="LO7">
@@ -338,7 +338,7 @@
       <li>The output is <b>one vector per token</b>, not a next word</li>
       <li>Pretraining hides 15% of the tokens and predicts them: it needs <b>text, not labels</b></li>
     </ul>
-    <div class="card c-coral"><h4>The course encoder</h4><p class="small mb0">2 layers, 64 numbers per token, 202,752 parameters. It read <b>12,000 unlabelled requests</b> of earlier years, in all three varieties.</p></div>
+    <div class="card c-coral"><h4>The course encoder</h4><p class="small mb0">2 layers, 64 numbers per token, 186,048 parameters. It read <b>12,000 unlabelled requests</b> of earlier years, in all three varieties.</p></div>
   </div>
   <aside class="notes"><p>AE-202 taught transfer learning with an image backbone and showed the encoder and decoder masks. The new step is the same idea for text decisions: a network that has read a lot of unlabelled text in your domain needs only a few hundred labels for a decision. Published encoders for Arabic and English exist in many sizes; the course encoder is tiny so that it fine-tunes on a laptop in a minute. It is a teaching model.</p><p>Sources: Devlin et al., BERT (2019).</p></aside>
 </section>
@@ -371,7 +371,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <li><b>Hide 15% of the input tokens</b> each epoch, so that a few labels are not learnt word by word</li>
     <li><b>Keep the best validation epoch.</b> The test set is read once, at the end</li>
   </ul>
-  <aside class="notes"><p>The course's run: 12 epochs of 369 requests, a few minutes on the authors' laptop while it was busy with other work. Validation macro F1 reached 1.000 at epoch 5 and stayed there, so epoch 5 was kept: 99 validation requests in the phrasings of the training set are too easy to tell later epochs apart, which is worth saying aloud. A large learning rate on a pretrained encoder destroys what pretraining gave it: the early epochs then look like training from scratch. This is full fine-tuning of a small model; Day 3 shows why a large model is tuned with adapters instead.</p></aside>
+  <aside class="notes"><p>The course's run: 12 epochs of 369 requests, under a minute on the authors' laptop. Validation macro F1 reached 1.000 at epoch 3 and stayed there, so epoch 3 was kept: 99 validation requests in the phrasings of the training set are too easy to tell later epochs apart, which is worth saying aloud. A large learning rate on a pretrained encoder destroys what pretraining gave it: the early epochs then look like training from scratch. This is full fine-tuning of a small model; Day 3 shows why a large model is tuned with adapters instead.</p></aside>
 </section>
 
 <section class="slide" id="macro-f1-by-variety" data-label="Quality" data-lo="LO7">
@@ -379,12 +379,12 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
   <h2>Only the encoder clears 0.85 on every variety</h2>
   <table class="t">
     <tr><th>Approach</th><th class="num">All</th><th class="num">English</th><th class="num">MSA</th><th class="num">Gulf</th><th class="num">New phrasing</th></tr>
-    <tr><td>Classical baseline</td><td class="num">0.871</td><td class="num">0.828</td><td class="num">0.856</td><td class="num">0.897</td><td class="num">0.748</td></tr>
-    <tr><td>Prompted small model (stand-in)</td><td class="num">0.902</td><td class="num">0.955</td><td class="num">0.897</td><td class="num">0.849</td><td class="num">0.931</td></tr>
-    <tr><td>Fine-tuned encoder</td><td class="num">0.884</td><td class="num">0.862</td><td class="num">0.864</td><td class="num">0.940</td><td class="num">0.767</td></tr>
+    <tr><td>Classical baseline</td><td class="num">0.903</td><td class="num">0.819</td><td class="num">0.902</td><td class="num">0.942</td><td class="num">0.823</td></tr>
+    <tr><td>Prompted small model (stand-in)</td><td class="num">0.908</td><td class="num">0.930</td><td class="num">0.947</td><td class="num">0.836</td><td class="num">0.928</td></tr>
+    <tr><td>Fine-tuned encoder</td><td class="num">0.951</td><td class="num">0.943</td><td class="num">0.912</td><td class="num">0.991</td><td class="num">0.893</td></tr>
   </table>
   <p class="small mt">Macro F1 averages the F1 of each desk, so the small "other" desk counts fully. Half the test requests use phrasings no label uses.</p>
-  <aside class="notes"><p>Read by column. The baseline misses the floor in English (0.828), where half the test requests use new phrasings. The prompted model is best on new phrasings, because it reads meaning rather than counting words, and weakest in Gulf dialect (0.849). The encoder is never the best in a column and never below 0.85: that is what the rule asks for. The prompted model's row comes from the scripted stand-in when there is no key: it shows the method, not a real model's quality. With a key, the room's row replaces it.</p></aside>
+  <aside class="notes"><p>Read by column. The baseline misses the floor in English (0.819), where half the test requests use new phrasings. The prompted model is best on new phrasings and in MSA, because it reads meaning rather than counting words, and weakest in Gulf dialect (0.836). The encoder is not the best in every column, but it is never below 0.85: that is what the rule asks for. The prompted model's row comes from the scripted stand-in when there is no key: it shows the method, not a real model's quality. With a key, the room's row replaces it.</p></aside>
 </section>
 
 <section class="slide" id="archive-advantage" data-label="Unlabelled text" data-lo="LO7">
@@ -394,7 +394,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
     <div class="card c-teal"><h4>The baseline</h4><p class="small mb0">Has weights only for words in the 369 labelled requests. A new word has <b>no weight</b>.</p></div>
     <div class="card c-coral"><h4>The encoder</h4><p class="small mb0">Learnt from the archive which words appear in the same places, in <b>all three varieties</b>, before any label.</p></div>
   </div>
-  <div class="callout note mt small"><b>Measured:</b> most help in Gulf dialect, with only 40 labels (0.940 against 0.897); little on new phrasings (0.767 against 0.748).</div>
+  <div class="callout note mt small"><b>Measured:</b> help in Gulf dialect, with only 40 labels (0.991 against 0.942), and on new phrasings (0.893 against 0.823).</div>
   <aside class="notes"><p>The archive must be lawful to use for training: the chamber's own requests, processed on its own servers, under the purpose it told members. The archive never contains a test request; the lab's generator checks it. If your archive is small or from another domain, the encoder's advantage shrinks. Continuing the pretraining of a published model on your own text is a topic of AE-406.</p><p>Sources: Gururangan et al., Don't Stop Pretraining (2020).</p></aside>
 </section>
 

@@ -1,12 +1,12 @@
 {
  "16": {
-  "memory_mb": 1.911,
+  "memory_mb": 1.83,
   "val": {
-   "right": 0,
-   "valid": 0,
+   "right": 3,
+   "valid": 3,
    "of": 120,
-   "ar": 0.0,
-   "en": 0.0
+   "ar": 0.0167,
+   "en": 0.0333
   },
   "val_slices": {
    "Arabic-Indic digits": {
@@ -18,7 +18,7 @@
     "of": 19
    },
    "plain": {
-    "right": 0,
+    "right": 3,
     "of": 71
    },
    "two numbers": {
@@ -26,20 +26,20 @@
     "of": 12
    }
   },
-  "val_loss": 0.0571
+  "val_loss": 0.0898
  },
  "legacy": {
-  "right": 85,
+  "right": 41,
   "of": 101
  },
  "4": {
-  "memory_mb": 0.855,
+  "memory_mb": 0.774,
   "val": {
-   "right": 0,
-   "valid": 0,
+   "right": 3,
+   "valid": 3,
    "of": 120,
-   "ar": 0.0,
-   "en": 0.0
+   "ar": 0.0167,
+   "en": 0.0333
   },
   "val_slices": {
    "Arabic-Indic digits": {
@@ -51,7 +51,7 @@
     "of": 19
    },
    "plain": {
-    "right": 0,
+    "right": 3,
     "of": 71
    },
    "two numbers": {
@@ -59,7 +59,7 @@
     "of": 12
    }
   },
-  "val_loss": 0.0581
+  "val_loss": 0.0926
  },
- "parameters": 1001728
+ "parameters": 959232
 }

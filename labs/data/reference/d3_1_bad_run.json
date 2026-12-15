@@ -8,43 +8,43 @@
  "train_rows": 661,
  "val_rows": 120,
  "trainable": 16384,
- "seconds": 127.8,
+ "seconds": 63.9,
  "peak_gpu_mb": null,
  "curve": [
   {
    "step": 25,
-   "train_loss": 6.2185,
-   "val_loss": 5.6994
+   "train_loss": 5.7323,
+   "val_loss": 5.6911
   },
   {
    "step": 50,
-   "train_loss": 5.5717,
-   "val_loss": 5.0656
+   "train_loss": 5.1126,
+   "val_loss": 4.7964
   },
   {
    "step": 75,
-   "train_loss": 4.8561,
-   "val_loss": 4.5583
+   "train_loss": 4.6004,
+   "val_loss": 4.4582
   },
   {
    "step": 100,
-   "train_loss": 4.5991,
-   "val_loss": 4.6305
+   "train_loss": 4.3034,
+   "val_loss": 4.399
   },
   {
    "step": 125,
-   "train_loss": 4.3851,
-   "val_loss": 4.5835
+   "train_loss": 4.5496,
+   "val_loss": 4.8778
   },
   {
    "step": 150,
-   "train_loss": 4.5773,
-   "val_loss": 4.5281
+   "train_loss": 4.6857,
+   "val_loss": 4.7252
   }
  ],
  "rank": 8,
  "bits": 16,
- "base_memory_mb": 1.911,
+ "base_memory_mb": 1.83,
  "val": {
   "right": 0,
   "valid": 0,
