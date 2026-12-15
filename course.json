@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "ae-310",
   "code": "AE-310",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
     "en": "Model Adaptation: Fine-Tuning, Distillation and Small Models",
     "ar": "تكييف النماذج: الضبط الدقيق والتقطير والنماذج الصغيرة"
   },
   "tagline": "Decide when a small model is worth adapting, then tune, distil, evaluate and serve it with numbers you can defend",
-  "description": "Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. AE-301 introduces adapters on an encoder; post-training at scale is AE-406.",
+  "description": "Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, fine-tune a small encoder to route requests and weigh it against a classical baseline and a prompted model, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. Post-training at scale is AE-406.",
   "track": "ai-engineering",
   "level": 300,
   "badge": {
@@ -21,6 +21,8 @@
   "prerequisites": [
     "AE-202 Deep Learning and Generative AI Fundamentals",
     "AE-203 Building Applications on Language Models",
+    "AE-205 Deploying AI Services: Containers, Serving and Monitoring",
+    "AE-207 Responsible and Secure AI Engineering Practice",
     "Fine-tunes a pretrained model with a training loop or a training library",
     "Compares two systems on an evaluation set with a paired test"
   ],
@@ -64,6 +66,12 @@
       "text": "Decide whether to ship the adapted model, weighing quality, cost, licence terms and data placement, given the evaluation and load-test results",
       "level": "Performance",
       "evidence": "a one-page decision memo defended live"
+    },
+    {
+      "id": "LO7",
+      "text": "Fine-tune a pretrained encoder with a classification head and choose between a classical baseline, a prompted model and the fine-tuned encoder by quality on every language variety, latency and cost per thousand requests, given 369 labelled requests, an encoder pretrained without labels and a latency budget",
+      "level": "Applied",
+      "evidence": "a three-row comparison table by variety, latency and cost, and a routing decision with its rule"
     }
   ],
   "case_study": {
@@ -168,42 +176,46 @@
           "summary": "A weak prompt flatters tuning: improve the prompt first, then freeze it with its score"
         },
         {
-          "title": "Licences and terms of open-weight models",
+          "title": "Fine-tuning an encoder for classification",
           "outcomes": [
-            "Distinguish permission to adapt, to deploy and to distribute in a model licence",
-            "Find conditions that depend on who deploys and for what",
-            "Record which candidate models the chamber may adapt and deploy"
+            "Add a classification head to a pretrained encoder and fine-tune it, choosing the epoch on validation",
+            "Compare a classical baseline, a prompted model and a fine-tuned encoder by macro F1 on every language variety",
+            "Choose an approach by a stated rule: a quality floor, a latency budget, then cost per thousand requests"
           ],
           "lo": [
-            "LO6"
+            "LO7"
           ],
           "lab": {
             "id": "1.3",
-            "title": "Three licences",
+            "title": "Baseline, prompted model or fine-tuned encoder",
             "minutes": 25,
-            "summary": "Read the licence sheets of three small models, check the chamber's facts against each condition, and record which models may be adapted and deployed, with the clause that decides.",
-            "href": "D1_3_licences.ipynb",
+            "summary": "Route 294 test requests to five desks three ways: score a supplied classical baseline and a prompted small model, fine-tune the course encoder with a classification head, measure latency and cost per thousand requests, and choose by the chamber's rule.",
+            "href": "D1_3_encoder_choice.ipynb",
             "steps": [
               {
-                "text": "Read three licence sheets",
-                "minutes": 6
+                "text": "Two ways to route, scored on the test set",
+                "minutes": 4
               },
               {
-                "text": "Record adapt, deploy and distribute for each",
+                "text": "A classification head and a training loop",
                 "minutes": 8
               },
               {
-                "text": "Check the chamber's facts against each condition",
-                "minutes": 6
+                "text": "Quality by variety and by phrasing",
+                "minutes": 4
               },
               {
-                "text": "Write the licence line of the memo",
+                "text": "Latency and cost per thousand requests",
                 "minutes": 5
+              },
+              {
+                "text": "Choose, and write the decision",
+                "minutes": 4
               }
             ],
-            "stretch": "Fill a sheet for a fourth model of your choice from its licence text on the Hub"
+            "stretch": "Train the encoder and the baseline on 50 labels and on 150: where does the baseline stop being worse?"
           },
-          "summary": "Open weights are not one licence: what you may adapt, deploy and distribute depends on the text"
+          "summary": "A small encoder that read the archive without labels, a head on top, and one table that weighs it against a classical baseline and a prompted model"
         },
         {
           "title": "Cost and placement of the options",
@@ -244,7 +256,7 @@
           "summary": "What each option costs per thousand requests, and where the data is processed"
         }
       ],
-      "subtitle": "Sort the failures, freeze the baseline, read the licences and count the cost before any training"
+      "subtitle": "Sort the failures, freeze the baseline, choose how to route requests and count the cost before any training"
     },
     {
       "id": "day2",
@@ -433,6 +445,7 @@
           "title": "Low-rank adapters",
           "outcomes": [
             "Configure a low-rank adapter: rank, scaling and target modules",
+            "Measure catastrophic forgetting after narrow fine-tuning, full or with an adapter, on checks the tuning set does not cover",
             "Train an adapter with a short schedule and log the run",
             "Read training and validation loss curves and name what they show"
           ],
@@ -864,6 +877,23 @@
         {
           "title": "Qi et al.: Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To",
           "url": "https://arxiv.org/abs/2310.03693"
+        }
+      ]
+    },
+    {
+      "group": "Encoders for classification",
+      "items": [
+        {
+          "title": "Devlin et al.: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "url": "https://arxiv.org/abs/1810.04805"
+        },
+        {
+          "title": "Gururangan et al.: Don't Stop Pretraining: Adapt Language Models to Domains and Tasks",
+          "url": "https://arxiv.org/abs/2004.10964"
+        },
+        {
+          "title": "Kirkpatrick et al.: Overcoming Catastrophic Forgetting in Neural Networks",
+          "url": "https://arxiv.org/abs/1612.00796"
         }
       ]
     },

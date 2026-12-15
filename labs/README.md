@@ -33,6 +33,8 @@ Run `00_setup_check.ipynb` once before Day 1.
 
 The same code (`tuning.py`: a plain PyTorch training loop with PEFT adapters) runs both. The course model was pretrained by the course (`_tools/pretrain_base.py`) to behave like a small open-weight model in this case: it has a few general abilities, it refuses requests for personal data, and it answers registration requests in an older text format, so that as it is, it fails at the chamber's tool calls. It is a teaching model and is not for use outside the course.
 
+**The course encoder (Lab 1.3).** `models/qayd-enc-tiny` is a two-layer encoder of 202,752 parameters with its own tokeniser of 1,508 entries. The course pretrained it (`_tools/pretrain_encoder.py`) by masked-token prediction on 12,000 unlabelled requests that `_tools/make_desks.py` generates with seed 313 and does not ship; the same script fine-tunes the supplied router `desks-full.pt`. It is a teaching model and is not for use outside the course.
+
 **Time and noise.** On the course model a run of 300 steps with a batch of 8 took about two minutes on the authors' laptop processor, and up to five when the machine was busy. Two runs of the same setting with the same seed do not give the same score on a processor: the supplied run of rank 8 at 0.002 scored 85 of 120 validation requests and the solution notebook of Lab 3.1 scored 89. The labs therefore compare with the supplied numbers in words and assert only what must hold.
 
 **What is supplied for which tier.** Every supplied adapter (`adapters/`), run log and score in `data/reference/` was produced on the `tiny` tier on a processor. On the `hub` tier Labs 3.1 to 3.4 train on your own runtime and compare with your own runs; Labs 4.1 to 4.4 evaluate and serve the supplied course-model artefacts on every machine. No hub-tier results are supplied.
@@ -64,7 +66,7 @@ Free hosted models change often. If a default has gone, choose another free mode
 | 0 | Setup | `00_setup_check.ipynb` | key, course model |
 | 1 | Prompt, retrieve, tune or distil | `D1_1_failure_sort.ipynb` | hosted models or stand-in |
 | 1 | The baseline tuning must beat | `D1_2_prompt_baseline.ipynb` | hosted models or stand-in |
-| 1 | Licences and terms of open-weight models | `D1_3_licences.ipynb` | no model |
+| 1 | Fine-tuning an encoder for classification | `D1_3_encoder_choice.ipynb` | course encoder, prompted model or stand-in |
 | 1 | Cost and placement of the options | `D1_4_cost_placement.ipynb` | no model |
 | 2 | Tuning data from traces and corrections | `D2_1_traces_corrections.ipynb` | no model |
 | 2 | Teacher generation and verifier filtering | `D2_2_teacher_filter.ipynb` | hosted model or stand-in |
@@ -88,13 +90,15 @@ Solutions are in `solutions/`, with `solutions/answer_key.md` for the planted pr
 | `chamber.py` | the registry: cities, activity codes, the five tools and their schema, parsing and grading of a call, the personal-data scan and mask |
 | `qayd.py` | data loading, the hosted-model client with cache and stand-in, grading helpers |
 | `prompts.py` | the prompt versions of Day 1 and the frozen baseline |
+| `desks.py`, `encoder.py` | Lab 1.3: the desk-routing data, the classical baseline, the prompted router, the scores; the course encoder and its classification head |
 | `tuning.py` | base loading (16 and 4 bits), rendering with the chat template, the label mask, adapters, the training loop, generation, scoring |
 | `serve_adapters.py`, `locustfile.py` | the teaching server of Lab 4.3 and its load |
 | `prepare_data.py` | writes every data file from seed 310 |
-| `data/` | requests, traces, corrections, the tuning sets, the checks, licences, prices, planning figures |
+| `data/` | requests, traces, corrections, the tuning sets, the checks, the desk-routing set, prices, planning figures |
 | `data/reference/` | supplied results that the labs compare with and fall back to |
 | `adapters/` | supplied adapters for the course model, each with its run log |
 | `models/qayd-tiny/` | the course model and its tokeniser |
+| `models/qayd-enc-tiny/` | the course encoder, its tokeniser and the supplied fine-tuned router of Lab 1.3 |
 | `templates/` | dataset card, model card and decision memo |
 | `_tools/` | the authors' scripts: notebook builder, pretraining, reference runs |
 

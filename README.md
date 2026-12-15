@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-310 · Level 300
 
 Decide when a small model is worth adapting, then tune, distil, evaluate and serve it with numbers you can defend
 
-Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. AE-301 introduces adapters on an encoder; post-training at scale is AE-406.
+Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, fine-tune a small encoder to route requests and weigh it against a classical baseline and a prompted model, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. Post-training at scale is AE-406.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -30,7 +30,7 @@ Participants decide when adapting a model is worth it and then do it well. For a
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Decide whether to adapt | Prompt, retrieve, tune or distil; The baseline tuning must beat; Licences and terms of open-weight models; Cost and placement of the options | [`slides/day1.html`](slides/day1.html) |
+| Day 1 | Decide whether to adapt | Prompt, retrieve, tune or distil; The baseline tuning must beat; Fine-tuning an encoder for classification; Cost and placement of the options | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Data for tuning | Tuning data from traces and corrections; Teacher generation and verifier filtering; Chat templates and tool-call formats; Deduplication, decontamination and personal data | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Train adapters and distil | Low-rank adapters; Quantised adapters and memory; Settings that matter; Distilling a behaviour | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Evaluate and serve | Paired evaluation against the base; Regressions and safety after tuning; One base, several adapters; Cards and the decision memo | [`slides/day4.html`](slides/day4.html) |
@@ -39,7 +39,7 @@ Participants decide when adapting a model is worth it and then do it well. For a
 
 ## Case study
 
-**Al-Bayraq Chamber of Commerce.** Al-Bayraq Chamber of Commerce is a fictional regional chamber whose members send registration requests in Arabic and English: new memberships, renewals, record changes and certificates. The requests must stay on the chamber's own servers, and Qayd, its assistant on a small open-weight model, fails at field extraction and registry tool calls when it is only prompted. Participants sort the failures, freeze a prompted baseline, build a tuning set from 500 pilot traces, staff corrections and filtered teacher outputs, train low-rank adapters on 16-bit and 4-bit bases, distil a larger model's tool-call behaviour, evaluate with paired statistics by language, check for regressions, and serve two adapters on one quantised base under load. All data is synthetic and generated with a fixed seed.
+**Al-Bayraq Chamber of Commerce.** Al-Bayraq Chamber of Commerce is a fictional regional chamber whose members send registration requests in Arabic and English: new memberships, renewals, record changes and certificates. The requests must stay on the chamber's own servers, and Qayd, its assistant on a small open-weight model, fails at field extraction and registry tool calls when it is only prompted. Participants sort the failures, freeze a prompted baseline, fine-tune a small encoder to route requests to five desks and weigh it against a classical baseline and a prompted model, build a tuning set from 500 pilot traces, staff corrections and filtered teacher outputs, train low-rank adapters on 16-bit and 4-bit bases, distil a larger model's tool-call behaviour, evaluate with paired statistics by language, check for regressions, and serve two adapters on one quantised base under load. All data is synthetic and generated with a fixed seed.
 
 The people of the case, by role: the director of member services (who signs the decision), the registry desk supervisor (whose team corrects the assistant), the infrastructure engineer (who owns the one accelerator), the data protection officer, the legal counsel and the machine learning engineer (the participant's role).
 
@@ -51,7 +51,7 @@ Days 1 and 2 call two free hosted open-weight models, a small one and a larger o
 
 **AI policy.** Assistants are off in the supervised entry and exit checks and in Lab 1.1, the first failure analysis. In the other labs an assistant may explain a library call or an error; it does not write the data pipeline. In the capstone assistants are allowed in full, and the work is defended live.
 
-**Responsible use.** The registration requests are synthetic but shaped like Restricted data: Lab 2.4 scans the tuning set for personal data and masks it, Lab 1.3 checks the licence terms of each candidate model, and Day 4 reports Arabic and English slices and refusal behaviour after tuning, so that a regression is visible before release.
+**Responsible use.** The registration requests are synthetic but shaped like Restricted data: Lab 2.4 scans the tuning set for personal data and masks it, Day 1 records the licence of each model adapted, Lab 1.3 sets a quality floor for every language variety, and Day 4 reports Arabic and English slices and refusal behaviour after tuning, so that a regression is visible before release.
 
 <!-- academy:labs -->
 ## Labs
@@ -62,7 +62,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 |---|---|---|---|
 | 1.1 | Day 1 · Session 1 | Sort the failures | [`D1_1_failure_sort.ipynb`](labs/D1_1_failure_sort.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_1_failure_sort.ipynb) |
 | 1.2 | Day 1 · Session 2 | Freeze the baseline | [`D1_2_prompt_baseline.ipynb`](labs/D1_2_prompt_baseline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_2_prompt_baseline.ipynb) |
-| 1.3 | Day 1 · Session 3 | Three licences | [`D1_3_licences.ipynb`](labs/D1_3_licences.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_licences.ipynb) |
+| 1.3 | Day 1 · Session 3 | Baseline, prompted model or fine-tuned encoder | [`D1_3_encoder_choice.ipynb`](labs/D1_3_encoder_choice.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_3_encoder_choice.ipynb) |
 | 1.4 | Day 1 · Session 4 | Cost of two options | [`D1_4_cost_placement.ipynb`](labs/D1_4_cost_placement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D1_4_cost_placement.ipynb) |
 | 2.1 | Day 2 · Session 1 | Traces to examples | [`D2_1_traces_corrections.ipynb`](labs/D2_1_traces_corrections.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_1_traces_corrections.ipynb) |
 | 2.2 | Day 2 · Session 2 | Teacher and verifier | [`D2_2_teacher_filter.ipynb`](labs/D2_2_teacher_filter.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-310/blob/main/labs/D2_2_teacher_filter.ipynb) |
@@ -117,6 +117,12 @@ Each line is a capability; the examples are interchangeable.
 - [Hinton, Vinyals and Dean: Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
 - [Biderman et al.: LoRA Learns Less and Forgets Less](https://arxiv.org/abs/2405.09673)
 - [Qi et al.: Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To](https://arxiv.org/abs/2310.03693)
+
+### Encoders for classification
+
+- [Devlin et al.: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805)
+- [Gururangan et al.: Don't Stop Pretraining: Adapt Language Models to Domains and Tasks](https://arxiv.org/abs/2004.10964)
+- [Kirkpatrick et al.: Overcoming Catastrophic Forgetting in Neural Networks](https://arxiv.org/abs/1612.00796)
 
 ### Libraries and servers
 

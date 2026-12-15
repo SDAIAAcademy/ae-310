@@ -180,7 +180,7 @@
     <div class="card c-teal"><h4>Format</h4><p class="small mb0">The teacher gets the frozen instructions and examples. Its label must be the exact text the student has to produce, or the student learns someone else's format.</p></div>
     <div class="card c-coral"><h4>Placement</h4><p class="small mb0">The pool in the lab is synthetic. Real members' requests are Restricted: a hosted teacher may not see them. Run the teacher on your own servers, or label masked and synthetic requests only.</p></div>
   </div>
-  <div class="callout warn mt small"><b>The teacher's terms count too.</b> Its licence and its provider's conditions on training another model with its outputs belong in yesterday's licence table.</div>
+  <div class="callout warn mt small"><b>The teacher's terms count too.</b> Its licence and its provider's conditions on training another model with its outputs belong in the licence line of the memo (Day 1).</div>
   <aside class="notes"><p>The placement card is the responsible-use point of the session and it is easy to skip in a lab where everything is synthetic. Say it plainly: the requirement that made the chamber choose a small model also forbids sending the real traces to a hosted teacher.</p></aside>
 </section>
 
@@ -537,7 +537,7 @@ labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
   <p class="lead">The 661 examples meet a model: a low-rank adapter, a 4-bit base, a sweep and a distilled behaviour.</p>
   <ul class="bullets">
     <li>Guided self-study: open a GPU runtime in Colab once and run the setup check, or decide to train the course model on your laptop</li>
-    <li>Recall from AE-301 what a low-rank adapter adds to a layer: tomorrow starts there</li>
+    <li>Recall from AE-202 how a training loop updates weights: tomorrow freezes almost all of them</li>
   </ul>
   <aside class="notes"><p>Tomorrow has two tiers. On a notebook GPU the labs train a small open-weight model; on a processor they train the course's own small model with the same code. Both are supported ways to take the day. Ask who will use which, so that tables can mix.</p></aside>
 </section>

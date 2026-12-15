@@ -4,11 +4,11 @@
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
-<section class="slide" id="five-days" data-label="The course" data-lo="LO1 LO2 LO3 LO4 LO5 LO6">
+<section class="slide" id="five-days" data-label="The course" data-lo="LO1 LO2 LO3 LO4 LO5 LO6 LO7">
   <div class="kicker">The course in one line per day</div>
   <h2>Decide, build the data, train, prove it, then defend the decision</h2>
   <div class="ladder" style="--n:5">
-    <div class="rung c-teal on"><b>Day 1</b>Decide whether to adapt<small>failures, baseline, licence, cost</small></div>
+    <div class="rung c-teal on"><b>Day 1</b>Decide whether to adapt<small>failures, baseline, routing, cost</small></div>
     <div class="rung c-cyan off"><b>Day 2</b>Data for tuning<small>traces, teacher, templates, cleaning</small></div>
     <div class="rung c-coral off"><b>Day 3</b>Train adapters and distil<small>16-bit, 4-bit, settings, a behaviour</small></div>
     <div class="rung c-purple off"><b>Day 4</b>Evaluate and serve<small>paired tests, regressions, load</small></div>
@@ -60,7 +60,7 @@
     <div class="card c-purple"><h4>Distil</h4><p class="small mb0">Tuning whose examples come from a <b>larger model</b>.</p></div>
   </div>
   <div class="callout tip mt"><b>Order of cost.</b> Try them left to right. Each one you skip is a cheaper fix you never tested.</div>
-  <aside class="notes"><p>The durable idea of the day: adapt only after a stronger prompt fails. Ask who has seen a team fine-tune a model to fix something a schema hint would have fixed. Distillation is a kind of tuning; it gets its own card because where the examples come from changes the licence question (session 3) and the errors you inherit (Day 3).</p></aside>
+  <aside class="notes"><p>The durable idea of the day: adapt only after a stronger prompt fails. Ask who has seen a team fine-tune a model to fix something a schema hint would have fixed. Distillation is a kind of tuning; it gets its own card because where the examples come from changes the licence question and the errors you inherit (Day 3).</p></aside>
 </section>
 
 <section class="slide" id="behaviour-not-knowledge" data-label="Behaviour" data-lo="LO1">
@@ -127,7 +127,6 @@
     <ul class="bullets small">
       <li>Where the larger model <b>also fails</b>, capability is not the problem: give the model the fact</li>
       <li>Where it <b>succeeds</b>, the behaviour exists and can be taught to the small model</li>
-      <li>Where both fail on behaviour, look at the task before the model</li>
     </ul>
   </div>
   <aside class="notes"><p>The larger model cannot be deployed for the chamber: it runs on someone else's servers. It is used on synthetic requests only, as a measuring instrument and later as a teacher. The 23 knowledge failures of the larger model are the proof that no amount of tuning the small one will produce the code table.</p></aside>
@@ -221,7 +220,7 @@
     <div class="card c-cyan"><h4>The 100 requests</h4><p class="small mb0">Analysis and the baseline score. An example taken from here is an answer shown in advance.</p></div>
     <div class="card c-coral"><h4>Test set</h4><p class="small mb0">400 requests from companies no other set contains. Opened on Day 4, once.</p></div>
   </div>
-  <div class="callout warn mt"><b>No personal data in an example.</b> An example is sent with every request, for as long as the prompt lives.</div>
+  <div class="callout warn mt"><b>No personal data in an example:</b> it is sent with every request.</div>
   <aside class="notes"><p>The split is by company: no company of the test set appears in the traces, the pool or the validation set. Day 2 shows what happens when that is violated (23 planted leaks). The four examples were chosen to cover a new membership, an Arabic certificate request, a missing number and an out-of-scope question, and none carries a contact line.</p></aside>
 </section>
 
@@ -278,7 +277,7 @@
     </ul>
     <div class="callout tip"><b>Now tuning has a target.</b> Not "make it better": remove the behaviour failures that 33 requests in 100 still show, and reach towards 94.</div>
   </div>
-  <aside class="notes"><p>If the residue had been small, the right decision would be to stop: ship the prompt. Say this explicitly. A course on adaptation must be willing to conclude "do not adapt". The capstone rubric gives full marks for a well-argued decision not to tune, if the baseline evidence supports it.</p></aside>
+  <aside class="notes"><p>The same reasoning holds for a house style or a consistent format: when new prompt versions stop moving the score and what remains is behaviour, the plateau is the signal that tuning on approved examples is worth a run. If the residue had been small, the right decision would be to stop: ship the prompt. Say this explicitly. A course on adaptation must be willing to conclude "do not adapt". The capstone rubric gives full marks for a well-argued decision not to tune, if the baseline evidence supports it.</p></aside>
 </section>
 
 <section class="slide" id="check-baseline" data-lo="LO1">
@@ -304,96 +303,172 @@
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="open-weights-not-one-licence" data-label="Licences" data-lo="LO6">
-  <div class="kicker">Before any training</div>
-  <h2>"Open weights" means you can download it, not what you may do with it</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Every model on the Hub has a licence file. The <b>tag</b> on the card is a label someone typed</li>
-      <li>Licences differ on purpose, on revenue, on field of use and on what you pass on</li>
-      <li>The check costs an hour <b>before</b> training and a project <b>after</b> deployment</li>
-    </ul>
-    <div class="card c-purple"><h4>Who decides</h4><p class="small mb0">You find the clause and the fact it depends on. <b>The chamber's legal counsel</b> decides. "Ask counsel" is a valid entry in your table.</p></div>
-  </div>
-  <aside class="notes"><p>The entry lists "licences before training" among the durable ideas, and model families and their licences among the things to refresh every run. The three sheets in the lab were read on the date written inside each; re-read the licence texts before the cohort. This session is not legal advice and says so: it trains engineers to bring counsel the right question.</p></aside>
-</section>
-
-<section class="slide" id="three-permissions" data-label="Three permissions" data-lo="LO6">
-  <div class="kicker">Read a licence with three questions</div>
-  <h2>Adapt, deploy and distribute are three separate permissions</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Adapt</h4><p class="small mb0">Fine-tune it. The result is a <b>derivative work</b> in most licences.</p></div>
-    <div class="card c-cyan"><h4>Deploy</h4><p class="small mb0">Run it in a service. Here licences ask <b>for what purpose</b> and <b>by whom</b>.</p></div>
-    <div class="card c-coral"><h4>Distribute</h4><p class="small mb0">Give the weights or the adapter to someone else. Conditions travel with it.</p></div>
-  </div>
-  <div class="callout note mt small"><b>The chamber's plan needs all three:</b> tune on its requests, run inside a service members pay fees for, give the adapter to two sister chambers.</div>
-  <aside class="notes"><p>Most restrictive licences allow adapting for research and restrict the other two. Teams discover this after training, when the adapter exists and cannot be used. Whether an adapter alone is a derivative work is a question licences answer differently: one more reason to read the text.</p></aside>
-</section>
-
-<section class="slide" id="three-licence-families" data-label="Three families" data-lo="LO6">
-  <div class="kicker">Lab 1.3 · read on 15 November 2026</div>
-  <h2>Three candidate models, three kinds of licence</h2>
+<section class="slide" id="second-task-desks" data-label="Five desks" data-lo="LO7">
+  <div class="kicker">The chamber's second task</div>
+  <h2>Before Qayd calls a tool, every request goes to one of five desks</h2>
   <table class="t small">
-    <tr><th>Model</th><th>Licence</th><th>The clause that decides</th></tr>
-    <tr><td>Qwen3-0.6B</td><td>Apache License 2.0</td><td>Grants derivative works and redistribution; no clause on purpose or revenue</td></tr>
-    <tr><td>LFM3-1.7B</td><td>LFM Open License v1.0</td><td>Commercial use is licensed only below USD 10 million of annual revenue</td></tr>
-    <tr><td>Command R7B Arabic</td><td>CC BY-NC 4.0, gated</td><td>Every right is for non-commercial purposes; more conditions may sit behind the gate</td></tr>
+    <tr><th>Desk</th><th>What reaches it</th></tr>
+    <tr><td><b>membership</b></td><td>A company asks to join the chamber</td></tr>
+    <tr><td><b>renewals</b></td><td>A member extends its membership by one, two or three years</td></tr>
+    <tr><td><b>records</b></td><td>A member changes its city or its activity</td></tr>
+    <tr><td><b>certificates</b></td><td>A membership certificate or a certificate of origin</td></tr>
+    <tr><td><b>other</b></td><td>Anything the registry does not handle: visas, complaints, the exhibition hall</td></tr>
   </table>
-  <p class="small mt">Names are examples, not endorsements. The slot matters: a permissive licence, one that depends on who you are, one that depends on what for.</p>
-  <aside class="notes"><p>Facts checked on the date shown: the Qwen3-0.6B card's licence field and Apache 2.0 text; the LFM Open License file in the LFM3-1.7B repository, sections 1 and 5; the licence tag and gated status of the Command R7B Arabic repository, whose card the course authors could not read without accepting its conditions, so the sheet says so. Model families and licences are the most perishable facts in this course.</p><p>Sources: Qwen3-0.6B model card; LFM Open License v1.0; Command R7B Arabic model page; Apache License 2.0; CC BY-NC 4.0 legal code.</p></aside>
+  <div class="callout note mt small"><b>Routing is classification:</b> one label of five, in English, Modern Standard Arabic (MSA) or Gulf dialect.</div>
+  <aside class="notes"><p>This is a second, simpler task beside Qayd's tool calls, and the most common shape of language work in production: a decision from a fixed list. The desk decides which staff see the request and which tool list Qayd gets. The labelled set came from the registry desk's own sorting of earlier requests: 369 for training and 99 for validation, mostly formal English and MSA, only 40 in Gulf dialect.</p></aside>
 </section>
 
-<section class="slide" id="conditions-need-facts" data-label="Facts" data-lo="LO6">
-  <div class="kicker">A licence table without facts is an opinion</div>
-  <h2>Two conditions turn on facts about the chamber</h2>
+<section class="slide" id="three-ways-to-route" data-label="Three ways" data-lo="LO7">
+  <div class="kicker">Three candidates, one test set</div>
+  <h2>Count words, ask a model, or fine-tune an encoder</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Classical baseline</h4><p class="small mb0">Word counts and a linear classifier. <b>Needs labels.</b> Milliseconds on a processor.</p></div>
+    <div class="card c-cyan"><h4>Prompted small model</h4><p class="small mb0">A paragraph describes the desks. <b>Needs no labels.</b> Runs on the accelerator.</p></div>
+    <div class="card c-coral"><h4>Fine-tuned encoder</h4><p class="small mb0">A pretrained encoder plus a small head. <b>Needs a few hundred labels.</b> Runs on a processor.</p></div>
+  </div>
+  <div class="callout tip mt small"><b>Build the cheapest first:</b> every other candidate must beat it on the same test requests.</div>
+  <aside class="notes"><p>AE-201 owns classical baselines; here the baseline is supplied, and its role is the floor. The prompted model is the same small open-weight model as Qayd, asked a different question. The third row is today's new skill: fine-tuning an encoder for a decision.</p></aside>
+</section>
+
+<section class="slide" id="encoder-recall" data-label="The encoder" data-lo="LO7">
+  <div class="kicker">Recap from AE-202, then one step further</div>
+  <h2>An encoder reads the whole request at once</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>The revenue threshold</h4><p class="small mb0">The chamber's annual revenue is SAR 62 million, which is USD 16.5 million: <b>above</b> the threshold. Its use is licensed only if it is not "commercial use".</p></div>
-    <div class="card c-purple"><h4>The purpose</h4><p class="small mb0">The chamber is a non-profit body, and its service charges fees. Is that "primarily intended for commercial advantage or monetary compensation"? The text does not say.</p></div>
+    <ul class="bullets small">
+      <li>Every token looks at every other token, both ways</li>
+      <li>The output is <b>one vector per token</b>, not a next word</li>
+      <li>Pretraining hides 15% of the tokens and predicts them: it needs <b>text, not labels</b></li>
+    </ul>
+    <div class="card c-coral"><h4>The course encoder</h4><p class="small mb0">2 layers, 64 numbers per token, 202,752 parameters. It read <b>12,000 unlabelled requests</b> of earlier years, in all three varieties.</p></div>
   </div>
-  <div class="callout tip mt"><b>Write the question down now.</b> "Ask" in the table, with the clause and the fact, is a result. Finding out after deployment is not.</div>
-  <aside class="notes"><p>The chamber's revenue and legal form are fictional facts of the case, in data/chamber_facts.json. The conversion uses SAR 3.75 to the dollar. Make the room argue both sides of the fee question for two minutes; they will not agree, and that is the point: the engineer's job is to surface the question with its clause.</p></aside>
+  <aside class="notes"><p>AE-202 taught transfer learning with an image backbone and showed the encoder and decoder masks. The new step is the same idea for text decisions: a network that has read a lot of unlabelled text in your domain needs only a few hundred labels for a decision. Published encoders for Arabic and English exist in many sizes; the course encoder is tiny so that it fine-tunes on a laptop in a minute. It is a teaching model.</p><p>Sources: Devlin et al., BERT (2019).</p></aside>
 </section>
 
-<section class="slide" id="tag-is-not-text" data-label="Tag and text" data-lo="LO6">
-  <div class="kicker">Three habits</div>
-  <h2>Read the text, record the day, look for a second document</h2>
+<section class="slide" id="classification-head" data-label="The head" data-lo="LO7">
+  <div class="kicker">From token vectors to a desk</div>
+  <h2>A head turns one vector per request into five scores</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Tokens</b>the request, padded</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Encoder</b>one vector per token</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Mean</b>of the real tokens only</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Linear</b>64 → 5 scores</div>
+  </div>
+  <pre class="code s mt" data-file="Lab 1.3, task 2"><code class="language-python">mask = ids != 0                                   # padding is id 0
+h = self.encoder(ids, mask)                       # (batch, tokens, 64)
+pooled = (h * mask[..., None]).sum(1) / mask.sum(1, keepdim=True)
+return self.head(self.drop(pooled))               # (batch, 5): one score per desk</code></pre>
+  <aside class="notes"><p>Why the mean of real tokens only: padding carries no meaning, and averaging it in would make a short request's vector depend on the longest request in its batch. Some encoders use the vector of a special first token instead of the mean; both work. The loss is the cross-entropy of Day 1 of AE-202, on five classes.</p></aside>
+</section>
+
+<section class="slide" id="fine-tune-together" data-label="Fine-tuning" data-lo="LO7">
+  <div class="kicker">Lab 1.3 · task 2</div>
+  <h2>Fine-tuning trains the head and the encoder together, gently</h2>
   <ul class="bullets">
-    <li><b>The text, not the tag.</b> Open the licence file in the repository; a card can say "other" and hide everything</li>
-    <li><b>The day you read it.</b> A later release of the same family can carry different terms</li>
-    <li><b>A second document.</b> An acceptable-use policy, or conditions on a gated page, bind you as well</li>
-    <li><b>The teacher too.</b> On Day 3 a larger model writes your training labels: its terms on using outputs to train another model belong in the same table</li>
+    <li><b>Every weight trains:</b> the head from scratch, the encoder from its pretrained values</li>
+    <li><b>A small learning rate:</b> 0.001 here, about 0.00002 for a published encoder</li>
+    <li><b>Hide 15% of the input tokens</b> each epoch, so that a few labels are not learnt word by word</li>
+    <li><b>Keep the best validation epoch.</b> The test set is read once, at the end</li>
   </ul>
-  <aside class="notes"><p>The fourth bullet is the one teams forget. Check whether the terms say anything about training another model on the outputs. The course's teacher is an open-weight model reached through a hosted API: both the model's licence and the API provider's terms apply. Have the room name the two documents they would check.</p></aside>
+  <aside class="notes"><p>The course's run: 12 epochs of 369 requests, a few minutes on the authors' laptop while it was busy with other work. Validation macro F1 reached 1.000 at epoch 5 and stayed there, so epoch 5 was kept: 99 validation requests in the phrasings of the training set are too easy to tell later epochs apart, which is worth saying aloud. A large learning rate on a pretrained encoder destroys what pretraining gave it: the early epochs then look like training from scratch. This is full fine-tuning of a small model; Day 3 shows why a large model is tuned with adapters instead.</p></aside>
 </section>
 
-<section class="slide" id="licence-line" data-label="The memo line" data-lo="LO6">
-  <div class="kicker">What the director reads</div>
-  <h2>The decision memo carries one licence line</h2>
-  <div class="chat">
-    <div class="msg ai bad"><span class="who">Weak</span>All three models are open source, so licensing is not a concern.</div>
-    <div class="msg ai good"><span class="who">Usable</span>Take Qwen3-0.6B forward: Apache License 2.0, sections 2 and 4, allows adapting, deploying and passing on the adapter with the licence text and a notice of changes. LFM3-1.7B needs counsel's answer on section 5: the chamber is above the revenue threshold.</div>
+<section class="slide" id="macro-f1-by-variety" data-label="Quality" data-lo="LO7">
+  <div class="kicker">Measured: Lab 1.3, 294 test requests</div>
+  <h2>Only the encoder clears 0.85 on every variety</h2>
+  <table class="t">
+    <tr><th>Approach</th><th class="num">All</th><th class="num">English</th><th class="num">MSA</th><th class="num">Gulf</th><th class="num">New phrasing</th></tr>
+    <tr><td>Classical baseline</td><td class="num">0.871</td><td class="num">0.828</td><td class="num">0.856</td><td class="num">0.897</td><td class="num">0.748</td></tr>
+    <tr><td>Prompted small model (stand-in)</td><td class="num">0.902</td><td class="num">0.955</td><td class="num">0.897</td><td class="num">0.849</td><td class="num">0.931</td></tr>
+    <tr><td>Fine-tuned encoder</td><td class="num">0.884</td><td class="num">0.862</td><td class="num">0.864</td><td class="num">0.940</td><td class="num">0.767</td></tr>
+  </table>
+  <p class="small mt">Macro F1 averages the F1 of each desk, so the small "other" desk counts fully. Half the test requests use phrasings no label uses.</p>
+  <aside class="notes"><p>Read by column. The baseline misses the floor in English (0.828), where half the test requests use new phrasings. The prompted model is best on new phrasings, because it reads meaning rather than counting words, and weakest in Gulf dialect (0.849). The encoder is never the best in a column and never below 0.85: that is what the rule asks for. The prompted model's row comes from the scripted stand-in when there is no key: it shows the method, not a real model's quality. With a key, the room's row replaces it.</p></aside>
+</section>
+
+<section class="slide" id="archive-advantage" data-label="Unlabelled text" data-lo="LO7">
+  <div class="kicker">Why the encoder holds up</div>
+  <h2>The encoder read 12,000 requests without labels; the baseline knows 369</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>The baseline</h4><p class="small mb0">Has weights only for words in the 369 labelled requests. A new word has <b>no weight</b>.</p></div>
+    <div class="card c-coral"><h4>The encoder</h4><p class="small mb0">Learnt from the archive which words appear in the same places, in <b>all three varieties</b>, before any label.</p></div>
   </div>
-  <aside class="notes"><p>The usable line names the model, the licence, the sections and the open question. It can be checked by someone who was not in the room. Outcome 6 asks participants to weigh licence terms in the ship decision; this line is that weight, written on Day 1 so that Day 3 trains the right model.</p></aside>
+  <div class="callout note mt small"><b>Measured here:</b> the archive helped most in Gulf dialect, which has only 40 labels (0.940 against 0.897). On new phrasings both stay near 0.75: unlabelled text does not replace labels.</div>
+  <aside class="notes"><p>The archive must be lawful to use for training: the chamber's own requests, processed on its own servers, under the purpose it told members. The archive never contains a test request; the lab's generator checks it. If your archive is small or from another domain, the encoder's advantage shrinks. Continuing the pretraining of a published model on your own text is a topic of AE-406.</p><p>Sources: Gururangan et al., Don't Stop Pretraining (2020).</p></aside>
 </section>
 
-<section class="slide" id="check-licence" data-lo="LO6">
+<section class="slide" id="latency-and-cost" data-label="Latency and cost" data-lo="LO7">
+  <div class="kicker">Measured: Lab 1.3, one request at a time</div>
+  <h2>The encoder is slower than the baseline, and far faster than the prompted model</h2>
+  <table class="t">
+    <tr><th>Approach</th><th class="num">p50 ms</th><th class="num">p95 ms</th><th class="num">Requests per second</th><th class="num">SAR per 1,000</th></tr>
+    <tr><td>Classical baseline (processor)</td><td class="num">1.2</td><td class="num">28</td><td class="num">155</td><td class="num">0.0011</td></tr>
+    <tr><td>Fine-tuned encoder (processor)</td><td class="num">46</td><td class="num">79</td><td class="num">51</td><td class="num">0.0033</td></tr>
+    <tr><td>Prompted small model (accelerator)</td><td class="num">320</td><td class="num">610</td><td class="num">6</td><td class="num">0.36</td></tr>
+  </table>
+  <p class="small mt">p50, p95: median and 95th-percentile time for one request. Cost per 1,000 = SAR per hour ÷ requests per hour × 1,000.</p>
+  <aside class="notes"><p>The processor rows are measured on the authors' laptop with one thread, while it was busy with other work; yours will be faster, and the order will not change. The costs here are at full load; at the chamber's real volume a reserved machine is mostly idle, which session 4 prices. The prompted row is a planning figure of the case: the small model on the chamber's accelerator at SAR 7.75 an hour, 6 requests a second. A processor server is assumed at SAR 0.60 an hour. Both are fictional assumptions in data/desks/planning.json.</p></aside>
+</section>
+
+<section class="slide" id="rule-before-numbers" data-label="The rule" data-lo="LO7">
+  <div class="kicker">Lab 1.3 · task 5</div>
+  <h2>Choose by a rule written before the numbers</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Quality</b>macro F1 ≥ 0.85 on every variety</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Latency</b>p95 ≤ 150 ms</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · Cost</b>the cheapest of what is left</div>
+  </div>
+  <div class="callout tip mt small"><b>The chamber's result:</b> the baseline misses the floor (0.828 in English), the prompted model misses it in Gulf dialect and the budget (p95 610 ms). The encoder meets both, so cost is not even needed.</div>
+  <aside class="notes"><p>The floor is on every variety, not on the average: an average can hide a variety that fails, and Gulf-dialect members are members. The order matters: a cheap approach that misses the floor is not cheap, it is wrong. Writing the rule first stops the team from choosing the approach it built and then finding a rule that fits.</p></aside>
+</section>
+
+<section class="slide" id="when-each-wins" data-label="When each wins" data-lo="LO7">
+  <div class="kicker">The same three, other tasks</div>
+  <h2>Each approach wins somewhere</h2>
+  <table class="t small">
+    <tr><th>Approach</th><th>It wins when</th></tr>
+    <tr><td>Classical baseline</td><td>Labels exist, the words are stable, and a decision must be fast, cheap or easy to explain</td></tr>
+    <tr><td>Prompted model</td><td>There are no labels yet, the list of classes changes often, or volume is low</td></tr>
+    <tr><td>Fine-tuned encoder</td><td>The classes are fixed, a few hundred labels exist, volume is high and latency is tight</td></tr>
+  </table>
+  <div class="callout note mt small"><b>A choice is not permanent:</b> start prompted, collect corrected answers, fine-tune once labels exist.</div>
+  <aside class="notes"><p>A new desk next month is the test of this table: the prompted model routes to it on day one by adding a line to its description; the baseline and the encoder need labelled examples of the new desk and a new run. That is a cost of the encoder that does not show in a cost-per-request column.</p></aside>
+</section>
+
+<section class="slide" id="licence-one-line" data-label="Licences" data-lo="LO6">
+  <div class="kicker">Recap from AE-207, before any training</div>
+  <h2>Every model you adapt carries a licence: record one line for it</h2>
+  <ul class="bullets small">
+    <li>Three permissions in the text: to <b>adapt</b>, to <b>deploy</b>, to <b>distribute</b></li>
+    <li>The teacher of Day 2 too: may its outputs train another model?</li>
+    <li>Record model, licence, clause and date read; counsel decides open questions</li>
+  </ul>
+  <div class="callout note mt small"><b>Lab 4.4's decision memo carries this line.</b></div>
+  <aside class="notes"><p>AE-207 teaches model licences and provider terms; this slide is the reminder of where they enter an adaptation project. The course encoder and the course decoder are the Academy's own teaching models. For a published base, read the licence file in its repository, not only the tag on the card.</p><p>Sources: Qwen3-0.6B model card; LFM Open License v1.0; Apache License 2.0.</p></aside>
+</section>
+
+<section class="slide" id="check-route-choice" data-lo="LO7">
   <div class="kicker">Checkpoint</div>
-  <h2>May we deploy it?</h2>
-  <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A model's licence allows commercial use only to organisations with annual revenue under USD 10 million. The chamber's revenue is above that, and its registration service charges fees. What goes in the "deploy" column?</p>
+  <h2>Which approach meets the rule?</h2>
+  <div class="quiz" data-type="single" data-lo="LO7">
+    <p class="lead">Floor: macro F1 0.85 on every variety. Budget: p95 150 ms. Baseline: worst variety 0.81, p95 4 ms. Prompted model: worst 0.88, p95 600 ms. Encoder: worst 0.87, p95 9 ms. Which approach do you choose?</p>
     <div class="opts">
-      <div class="opt" data-why="Reads the download as the permission: the weights are public, the right to use them commercially is conditional">Yes: the weights are open, so use is free</div>
-      <div class="opt" data-why="Assumes a non-profit body can never make commercial use, which the licence's own definition does not say">Yes: a chamber is a non-profit body, so the limit cannot apply</div>
-      <div class="opt" data-why="Moves the problem instead of answering it: tuning makes a derivative work under the same licence">Yes, once the model is fine-tuned, because the adapter is ours</div>
-      <div class="opt" data-ok>Ask: counsel must decide whether a fee-charging service is commercial use</div>
+      <div class="opt" data-why="Chooses on cost and latency before checking the quality floor, which the baseline misses">The baseline: it is the fastest and the cheapest</div>
+      <div class="opt" data-why="Chooses the best worst-variety score and ignores the latency budget, which it exceeds four times">The prompted model: its worst variety is the best</div>
+      <div class="opt" data-ok>The encoder: it meets the floor and the budget</div>
+      <div class="opt" data-why="Treats a single miss as a failure of the method; one approach meets both conditions">None: collect more labels first</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The clause depends on a fact (above the threshold) and on a judgement (is the use commercial?). The engineer records both; counsel answers.</div>
+    <div class="callout tip why"><b>Why.</b> The baseline misses the floor (0.81). The prompted model misses the budget (600 ms). Only the encoder passes both, so cost is not even needed to decide.</div>
   </div>
-  <aside class="notes"><p>Answer: D. "No" is also defensible as the cautious entry, and the lab accepts it. The three "yes" answers are the three ways teams talk themselves past a licence.</p></aside>
+  <aside class="notes"><p>Answer: C. Follow-up: the budget is raised to 1 second. Now two approaches pass, and cost decides: the encoder on a processor is far cheaper per thousand requests than the accelerator. Ask what would make the prompted model the right answer: a new desk with no labels.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
-  <aside class="notes"><p>The sheets are reading aids written by the course; the addresses lead to the texts. Ask each table to open one licence file and find the section the sheet cites. The gated model's sheet says its page was not read: let the room decide what to write, and accept "ask" or "no". The lab needs nothing from Labs 1.1 and 1.2.</p></aside>
+  <aside class="notes"><p>Start the fine-tuning in task 2 early: it takes a few minutes on a laptop, and the discussion of task 1 fits inside it. A participant who has not finished the exercise gets the supplied fine-tuned encoder, and every later cell runs. Typical problem: averaging over all positions, padding included; the validation score then wobbles with the batch. The lab needs nothing from Labs 1.1 and 1.2.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -406,7 +481,7 @@
     <div class="card c-teal"><h4>Hosted</h4><ul class="bullets small tight"><li>a price per million input and output tokens</li><li>cost grows with volume, starts at zero</li><li>the request leaves your servers</li></ul></div>
     <div class="card c-coral"><h4>Owned</h4><ul class="bullets small tight"><li>purchase over its useful life, power, an engineer's hours</li><li>the same cost at one request or a million</li><li>the request stays where you put the machine</li></ul></div>
   </div>
-  <div class="callout tip mt small"><b>Cost per thousand requests</b> is the unit that makes them comparable, and for the owned machine it depends entirely on volume.</div>
+  <div class="callout tip mt small"><b>Cost per thousand requests</b> makes them comparable; for the owned machine it depends on volume.</div>
   <aside class="notes"><p>AE-205 covers sizing and cost of a service in general. The addition here is the token: a prompted model pays for its instructions on every request, a tuned model does not. Keep the room to the two options the entry names: a large hosted model, and a tuned small model on the chamber's own accelerator.</p></aside>
 </section>
 
@@ -488,9 +563,9 @@
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Sort before you train</h4><p class="small mb0">Knowledge goes to the context, format to the prompt first, behaviour to tuning or distillation. With counts.</p></div>
     <div class="card c-coral"><h4>Freeze a strong baseline</h4><p class="small mb0">The adapter is compared with the best prompt on the same model, never with the first one.</p></div>
-    <div class="card c-purple"><h4>Licence and cost come first</h4><p class="small mb0">Read the text before training. State what the option costs and why it is chosen anyway.</p></div>
+    <div class="card c-purple"><h4>Choose by a rule</h4><p class="small mb0">A quality floor on every variety, a latency budget, then cost, and the price of the choice stated.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one number from today they would put in a memo. Collect them. Then say what today produced: a decision table, a frozen baseline, a licence line and a cost table. Four of the six sections of Lab 4.4's memo already exist.</p></aside>
+  <aside class="notes"><p>Ask each table for the one number from today they would put in a memo. Collect them. Then say what today produced: a decision table, a frozen baseline, a routing decision and a cost table. Four of the six sections of Lab 4.4's memo already exist.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

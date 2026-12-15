@@ -180,7 +180,7 @@ memo_facts = {
     **m_facts, "decision": decision.upper(), "conditions": "\n".join(f"- {c}" for c in conditions) or "- none",
     "hosted_cost": f"{hosted:.2f}", "owned_cost": f"{load['sar_per_1000_expected']:,.2f}", "monthly": f"{load['monthly_sar']:,.0f}",
     "capacity_cost": f"{load['sar_per_1000_capacity']:.4f}", "measured_here": "measured on this machine" if load.get("measured_here") else "the course's own measurement",
-    "licence_line": "Course model: the Academy's own. For a real base, the licence table of Lab 1.3 decides: Apache-2.0 allows the chamber's three uses; a revenue-capped or non-commercial licence does not.",
+    "licence_line": "Course model: the Academy's own. For a real base, the licence line of Day 1 decides: Apache-2.0 allows the chamber's three uses; a revenue-capped or non-commercial licence does not.",
     "placement_line": "Members' requests are classified Restricted and stay on the chamber's servers: the hosted larger model is not an option for production, only a reference."}
 memo = fill("decision_memo.md", memo_facts)
 (out / "decision_memo.md").write_text(memo, encoding="utf-8")
