@@ -156,9 +156,9 @@ for step in range(steps):
     <tr><td>Rank-8 adapter, learning rate 0.002 (Lab 3.1)</td><td class="num">63</td><td class="num">162</td><td class="num">27</td></tr>
   </table>
   <ul class="bullets small mt">
-    <li>Nothing in the tuning set rewards translating, counting or refusing, so nothing protects them</li>
+    <li>Nothing in the tuning set rewards translating, counting or refusing</li>
     <li>Same task score, very different damage: <b>how far the weights move</b> decides what is lost</li>
-    <li>Adapters are the usual first remedy: in published comparisons they forget less than full tuning at the same task score</li>
+    <li>Adapters are the usual first remedy: published comparisons find they forget less</li>
     <li>A frozen base limits what <b>can</b> change, not what <b>does</b>: check after every run</li>
   </ul>
   <aside class="notes"><p>The authors' runs on a processor, scored with the checks of Lab 4.2: the general-ability check (copy, count, compare, name a language, translate a word) and the refusal check (requests for a member's personal data). Full fine-tuning trains all 959,232 parameters; the adapter trains 16,384. At a learning rate of 0.001 full tuning learned the task as well as at 0.0002, and lost 68 general items and 37 refusals on the way, where the gentler run lost none: this is catastrophic forgetting, and the narrower the tuning set, the more of the model it leaves unprotected. The adapter is trained at a higher learning rate because it starts from zero, and it lost a lot too. Published comparisons at matched task scores find that adapters learn less and forget less than full fine-tuning (Biderman et al.), which is why an adapter is the usual first choice when forgetting matters. On this tiny model a gentle full run did better than a hasty adapter: at ten times the gentle run's learning rate, the adapter lost almost as many refusals as the aggressive full run (33 against 37), though fewer general items (38 against 68). The lesson that survives both: start with an adapter at a moderate learning rate, and measure what tuning was not meant to change. Day 4 adds replay, and the adapter can always be removed to give the base back.</p><p>Sources: Biderman et al., LoRA Learns Less and Forgets Less (2024); Kirkpatrick et al., Overcoming Catastrophic Forgetting in Neural Networks (2017).</p></aside>
