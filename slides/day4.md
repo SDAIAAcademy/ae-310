@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Report paired differences with a bootstrap interval, overall and by language
 - State what an interval that includes zero allows you to claim
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#three-systems] Three systems answer the same 400 held-out requests
 
 *The comparison the decision needs*
@@ -160,6 +162,8 @@ Compare the tuned model, its base and the larger prompted model on the held-out 
 - Measure forgetting with a general-ability check before and after tuning
 - Check refusal behaviour after tuning
 - List regressions and name a mitigation for each
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#what-tuning-was-not-meant-to-change] Measure what tuning was not meant to change
 
@@ -275,6 +279,8 @@ Run the general-ability and refusal checks on the base and on a supplied adapter
 - Load-test a model server and read throughput and latency percentiles
 - Compute cost per thousand requests at a target rate
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#one-base-many-adapters] One base in memory, one small adapter for each task
 
 *Why adapters change the cost of serving*
@@ -383,6 +389,8 @@ Serve a quantised base with two adapters behind one endpoint, load-test it at th
 - Write a dataset card and a model card from measured results
 - Write a one-page decision memo that weighs quality, cost, licence terms and data placement
 - Choose a capstone task with a baseline and a test set
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#three-documents] Two cards let someone check the work; one memo lets someone decide
 

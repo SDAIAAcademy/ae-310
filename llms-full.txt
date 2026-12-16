@@ -90,6 +90,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Sort the failures of a prompted model into knowledge, format and behaviour
 - Assign each failure class to an approach, with counts
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#four-levers] Each lever changes a different part of the system
 
 *Four ways to change what a model does*
@@ -211,6 +213,8 @@ Run the small model and the larger reference model on 100 requests, grade every 
 - Improve a prompt with schema hints, context and examples, one change at a time
 - Report a score on 100 requests with an interval
 - Freeze a baseline: the prompt, the set and the score
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#weak-baseline-flatters] A weak prompt flatters tuning
 
@@ -337,6 +341,8 @@ Score five versions of the instructions on the same 100 requests, one change at 
 - Add a classification head to a pretrained encoder and fine-tune it, choosing the epoch on validation
 - Compare a classical baseline, a prompted model and a fine-tuned encoder by macro F1 on every language variety
 - Choose an approach by a stated rule: a quality floor, a latency budget, then cost per thousand requests
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#second-task-desks] Before the assistant calls a tool, every request goes to one of five desks
 
@@ -499,6 +505,8 @@ Route 294 test requests to five desks three ways: score a supplied classical bas
 - Spread the one-off cost of tuning over the requests one version serves, and price what the shorter request saves
 - State where the data is processed under each option
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#cost-recall] At the chamber's volume the hosted model is far cheaper than an owned accelerator
 
 *In brief; AE-312 teaches the method*
@@ -649,6 +657,8 @@ Each lab starts from a supplied file, so the four can be done in any order and n
 - Join staff corrections to traces and reject corrections the interface refuses
 - Write tuning examples in chat format with a tool call
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#trace-anatomy] A trace is a request, the model's answer and what a person did next
 
 *The raw material*
@@ -777,6 +787,8 @@ Turn 500 pilot traces and the registry desk's corrections into chat-format examp
 - Filter teacher outputs with schema checks and rule checks
 - Measure yield and estimate the errors a verifier lets through
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#why-a-teacher] A larger model can label requests nobody corrected
 
 *Labels for what the desk never saw*
@@ -880,6 +892,8 @@ Label 300 unlabelled requests with the larger model, filter the outputs with sch
 - Render a conversation with a model's own chat template
 - Find formatting faults that harm training: a turn that never ends, a foreign tool-call format, unmasked labels
 - Check rendered examples token by token before training
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#model-sees-one-string] The model never sees your messages: it sees one string
 
@@ -1009,6 +1023,8 @@ Render examples with the model's chat template, then find and fix three faults i
 - Remove near-duplicates with a stated rule and threshold
 - Report overlap with the test set, separating leaks from template collisions
 - Scan a tuning set for personal data and mask it
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#three-silent-problems] Duplicates inflate, leaks flatter, personal data does not belong in weights
 
@@ -1202,6 +1218,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Train an adapter with a short schedule and log the run
 - Read training and validation loss curves and name what they show
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#what-the-base-does] The base writes calls in the wrong form, and often copies the number wrong
 
 *Before any training*
@@ -1364,6 +1382,8 @@ Train a low-rank adapter on the supplied tuning set, read its training and valid
 - Train an adapter on a 4-bit base
 - Compare memory, time and score of a 16-bit and a 4-bit run
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#memory-arithmetic] Whether a model fits is arithmetic: parameters times bits
 
 *Do this before you rent anything*
@@ -1458,6 +1478,8 @@ Do the memory arithmetic for 16 and 4 bits, train the same adapter on a 4-bit ba
 - Explain what rank, scaling, learning rate and schedule each control
 - Read a sweep and separate a real difference from noise
 - Choose a setting on the validation set, never on the test set
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#settings-ranked] A few settings decide the run; most can stay at a sensible value
 
@@ -1560,6 +1582,8 @@ Read the supplied sweep of rank and learning rate, predict and run the one setti
 - Distinguish distilling outputs from distilling logits
 - Distil a larger model's tool-call behaviour into a small student
 - Compare a distilled adapter with a corrections-only adapter on behaviour slices
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#what-distillation-is] Distillation: the student learns from the teacher's answers
 
@@ -1714,6 +1738,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Report paired differences with a bootstrap interval, overall and by language
 - State what an interval that includes zero allows you to claim
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#three-systems] Three systems answer the same 400 held-out requests
 
 *The comparison the decision needs*
@@ -1821,6 +1847,8 @@ Compare the tuned model, its base and the larger prompted model on the held-out 
 - Measure forgetting with a general-ability check before and after tuning
 - Check refusal behaviour after tuning
 - List regressions and name a mitigation for each
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#what-tuning-was-not-meant-to-change] Measure what tuning was not meant to change
 
@@ -1936,6 +1964,8 @@ Run the general-ability and refusal checks on the base and on a supplied adapter
 - Load-test a model server and read throughput and latency percentiles
 - Compute cost per thousand requests at a target rate
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#one-base-many-adapters] One base in memory, one small adapter for each task
 
 *Why adapters change the cost of serving*
@@ -2044,6 +2074,8 @@ Serve a quantised base with two adapters behind one endpoint, load-test it at th
 - Write a dataset card and a model card from measured results
 - Write a one-page decision memo that weighs quality, cost, licence terms and data placement
 - Choose a capstone task with a baseline and a test set
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#three-documents] Two cards let someone check the work; one memo lets someone decide
 

@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T16:41:37Z",
     "version": "2027.2.0",
@@ -60,7 +60,7 @@
       "n": 6,
       "session": 1,
       "title": "Prompt, retrieve, tune or distil",
-      "text": "Session 1 Prompt, retrieve, tune or distil Name what prompting, retrieval, tuning and distillation each change in a system Sort the failures of a prompted model into knowledge, format and behaviour Assign each failure class to an approach, with counts 01",
+      "text": "Session 1 Prompt, retrieve, tune or distil Name what prompting, retrieval, tuning and distillation each change in a system Sort the failures of a prompted model into knowledge, format and behaviour Assign each failure class to an approach, with counts 01 Day 1 Decide whether to adapt You are here Day 2 Data for tuning Day 3 Train adapters and distil Day 4 Evaluate and serve Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -150,7 +150,7 @@
       "n": 16,
       "session": 2,
       "title": "The baseline tuning must beat",
-      "text": "Session 2 The baseline tuning must beat Improve a prompt with schema hints, context and examples, one change at a time Report a score on 100 requests with an interval Freeze a baseline: the prompt, the set and the score 02",
+      "text": "Session 2 The baseline tuning must beat Improve a prompt with schema hints, context and examples, one change at a time Report a score on 100 requests with an interval Freeze a baseline: the prompt, the set and the score 02 Day 1 Decide whether to adapt You are here Day 2 Data for tuning Day 3 Train adapters and distil Day 4 Evaluate and serve Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -249,7 +249,7 @@
       "n": 27,
       "session": 3,
       "title": "Fine-tuning an encoder for classification",
-      "text": "Session 3 Fine-tuning an encoder for classification Add a classification head to a pretrained encoder and fine-tune it, choosing the epoch on validation Compare a classical baseline, a prompted model and a fine-tuned encoder by macro F1 on every language variety Choose an approach by a stated rule: a quality floor, a latency budget, then cost per thousand requests 03",
+      "text": "Session 3 Fine-tuning an encoder for classification Add a classification head to a pretrained encoder and fine-tune it, choosing the epoch on validation Compare a classical baseline, a prompted model and a fine-tuned encoder by macro F1 on every language variety Choose an approach by a stated rule: a quality floor, a latency budget, then cost per thousand requests 03 Day 1 Decide whether to adapt You are here Day 2 Data for tuning Day 3 Train adapters and distil Day 4 Evaluate and serve Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -375,7 +375,7 @@
       "n": 41,
       "session": 4,
       "title": "Cost and placement of the options",
-      "text": "Session 4 Cost and placement of the options Estimate tokens and cost per request from measured requests Spread the one-off cost of tuning over the requests one version serves, and price what the shorter request saves State where the data is processed under each option 04",
+      "text": "Session 4 Cost and placement of the options Estimate tokens and cost per request from measured requests Spread the one-off cost of tuning over the requests one version serves, and price what the shorter request saves State where the data is processed under each option 04 Day 1 Decide whether to adapt You are here Day 2 Data for tuning Day 3 Train adapters and distil Day 4 Evaluate and serve Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -501,7 +501,7 @@
       "n": 5,
       "session": 1,
       "title": "Tuning data from traces and corrections",
-      "text": "Session 1 Tuning data from traces and corrections Read a trace and say which label, if any, it carries Join staff corrections to traces and reject corrections the interface refuses Write tuning examples in chat format with a tool call 01",
+      "text": "Session 1 Tuning data from traces and corrections Read a trace and say which label, if any, it carries Join staff corrections to traces and reject corrections the interface refuses Write tuning examples in chat format with a tool call 01 Day 1 Decide whether to adapt Day 2 Data for tuning You are here Day 3 Train adapters and distil Day 4 Evaluate and serve Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -591,7 +591,7 @@
       "n": 15,
       "session": 2,
       "title": "Teacher generation and verifier filtering",
-      "text": "Session 2 Teacher generation and verifier filtering Generate labels with a larger model under frozen instructions Filter teacher outputs with schema checks and rule checks Measure yield and estimate the errors a verifier lets through 02",
+      "text": "Session 2 Teacher generation and verifier filtering Generate labels with a larger model under frozen instructions Filter teacher outputs with schema checks and rule checks Measure yield and estimate the errors a verifier lets through 02 Day 1 Decide whether to adapt Day 2 Data for tuning You are here Day 3 Train adapters and distil Day 4 Evaluate and serve Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -672,7 +672,7 @@
       "n": 24,
       "session": 3,
       "title": "Chat templates and tool-call formats",
-      "text": "Session 3 Chat templates and tool-call formats Render a conversation with a model's own chat template Find formatting faults that harm training: a turn that never ends, a foreign tool-call format, unmasked labels Check rendered examples token by token before training 03",
+      "text": "Session 3 Chat templates and tool-call formats Render a conversation with a model's own chat template Find formatting faults that harm training: a turn that never ends, a foreign tool-call format, unmasked labels Check rendered examples token by token before training 03 Day 1 Decide whether to adapt Day 2 Data for tuning You are here Day 3 Train adapters and distil Day 4 Evaluate and serve Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -762,7 +762,7 @@
       "n": 34,
       "session": 4,
       "title": "Deduplication, decontamination and personal data",
-      "text": "Session 4 Deduplication, decontamination and personal data Remove near-duplicates with a stated rule and threshold Report overlap with the test set, separating leaks from template collisions Scan a tuning set for personal data and mask it 04",
+      "text": "Session 4 Deduplication, decontamination and personal data Remove near-duplicates with a stated rule and threshold Report overlap with the test set, separating leaks from template collisions Scan a tuning set for personal data and mask it 04 Day 1 Decide whether to adapt Day 2 Data for tuning You are here Day 3 Train adapters and distil Day 4 Evaluate and serve Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -915,7 +915,7 @@
       "n": 5,
       "session": 1,
       "title": "Low-rank adapters",
-      "text": "Session 1 Low-rank adapters Configure a low-rank adapter: rank, scaling and target modules Measure catastrophic forgetting after narrow fine-tuning, full or with an adapter, on checks the tuning set does not cover Train an adapter with a short schedule and log the run Read training and validation loss curves and name what they show 01",
+      "text": "Session 1 Low-rank adapters Configure a low-rank adapter: rank, scaling and target modules Measure catastrophic forgetting after narrow fine-tuning, full or with an adapter, on checks the tuning set does not cover Train an adapter with a short schedule and log the run Read training and validation loss curves and name what they show 01 Day 1 Decide whether to adapt Day 2 Data for tuning Day 3 Train adapters and distil You are here Day 4 Evaluate and serve Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -1023,7 +1023,7 @@
       "n": 17,
       "session": 2,
       "title": "Quantised adapters and memory",
-      "text": "Session 2 Quantised adapters and memory Estimate memory from parameter counts and precision Train an adapter on a 4-bit base Compare memory, time and score of a 16-bit and a 4-bit run 02",
+      "text": "Session 2 Quantised adapters and memory Estimate memory from parameter counts and precision Train an adapter on a 4-bit base Compare memory, time and score of a 16-bit and a 4-bit run 02 Day 1 Decide whether to adapt Day 2 Data for tuning Day 3 Train adapters and distil You are here Day 4 Evaluate and serve Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 25,
       "session": 3,
       "title": "Settings that matter",
-      "text": "Session 3 Settings that matter Explain what rank, scaling, learning rate and schedule each control Read a sweep and separate a real difference from noise Choose a setting on the validation set, never on the test set 03",
+      "text": "Session 3 Settings that matter Explain what rank, scaling, learning rate and schedule each control Read a sweep and separate a real difference from noise Choose a setting on the validation set, never on the test set 03 Day 1 Decide whether to adapt Day 2 Data for tuning Day 3 Train adapters and distil You are here Day 4 Evaluate and serve Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1176,7 +1176,7 @@
       "n": 34,
       "session": 4,
       "title": "Distilling a behaviour",
-      "text": "Session 4 Distilling a behaviour Distinguish distilling outputs from distilling logits Distil a larger model's tool-call behaviour into a small student Compare a distilled adapter with a corrections-only adapter on behaviour slices 04",
+      "text": "Session 4 Distilling a behaviour Distinguish distilling outputs from distilling logits Distil a larger model's tool-call behaviour into a small student Compare a distilled adapter with a corrections-only adapter on behaviour slices 04 Day 1 Decide whether to adapt Day 2 Data for tuning Day 3 Train adapters and distil You are here Day 4 Evaluate and serve Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1302,7 +1302,7 @@
       "n": 4,
       "session": 1,
       "title": "Paired evaluation against the base",
-      "text": "Session 1 Paired evaluation against the base Compare a tuned model with its base and with a larger prompted model on the same requests Report paired differences with a bootstrap interval, overall and by language State what an interval that includes zero allows you to claim 01",
+      "text": "Session 1 Paired evaluation against the base Compare a tuned model with its base and with a larger prompted model on the same requests Report paired differences with a bootstrap interval, overall and by language State what an interval that includes zero allows you to claim 01 Day 1 Decide whether to adapt Day 2 Data for tuning Day 3 Train adapters and distil Day 4 Evaluate and serve You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1383,7 +1383,7 @@
       "n": 13,
       "session": 2,
       "title": "Regressions and safety after tuning",
-      "text": "Session 2 Regressions and safety after tuning Measure forgetting with a general-ability check before and after tuning Check refusal behaviour after tuning List regressions and name a mitigation for each 02",
+      "text": "Session 2 Regressions and safety after tuning Measure forgetting with a general-ability check before and after tuning Check refusal behaviour after tuning List regressions and name a mitigation for each 02 Day 1 Decide whether to adapt Day 2 Data for tuning Day 3 Train adapters and distil Day 4 Evaluate and serve You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1464,7 +1464,7 @@
       "n": 22,
       "session": 3,
       "title": "One base, several adapters",
-      "text": "Session 3 One base, several adapters Serve one quantised base with several adapters chosen per request Load-test a model server and read throughput and latency percentiles Compute cost per thousand requests at a target rate 03",
+      "text": "Session 3 One base, several adapters Serve one quantised base with several adapters chosen per request Load-test a model server and read throughput and latency percentiles Compute cost per thousand requests at a target rate 03 Day 1 Decide whether to adapt Day 2 Data for tuning Day 3 Train adapters and distil Day 4 Evaluate and serve You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1545,7 +1545,7 @@
       "n": 31,
       "session": 4,
       "title": "Cards and the decision memo",
-      "text": "Session 4 Cards and the decision memo Write a dataset card and a model card from measured results Write a one-page decision memo that weighs quality, cost, licence terms and data placement Choose a capstone task with a baseline and a test set 04",
+      "text": "Session 4 Cards and the decision memo Write a dataset card and a model card from measured results Write a one-page decision memo that weighs quality, cost, licence terms and data placement Choose a capstone task with a baseline and a test set 04 Day 1 Decide whether to adapt Day 2 Data for tuning Day 3 Train adapters and distil Day 4 Evaluate and serve You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

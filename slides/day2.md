@@ -65,6 +65,8 @@ Each lab starts from a supplied file, so the four can be done in any order and n
 - Join staff corrections to traces and reject corrections the interface refuses
 - Write tuning examples in chat format with a tool call
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#trace-anatomy] A trace is a request, the model's answer and what a person did next
 
 *The raw material*
@@ -193,6 +195,8 @@ Turn 500 pilot traces and the registry desk's corrections into chat-format examp
 - Filter teacher outputs with schema checks and rule checks
 - Measure yield and estimate the errors a verifier lets through
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#why-a-teacher] A larger model can label requests nobody corrected
 
 *Labels for what the desk never saw*
@@ -296,6 +300,8 @@ Label 300 unlabelled requests with the larger model, filter the outputs with sch
 - Render a conversation with a model's own chat template
 - Find formatting faults that harm training: a turn that never ends, a foreign tool-call format, unmasked labels
 - Check rendered examples token by token before training
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#model-sees-one-string] The model never sees your messages: it sees one string
 
@@ -425,6 +431,8 @@ Render examples with the model's chat template, then find and fix three faults i
 - Remove near-duplicates with a stated rule and threshold
 - Report overlap with the test set, separating leaks from template collisions
 - Scan a tuning set for personal data and mask it
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#three-silent-problems] Duplicates inflate, leaks flatter, personal data does not belong in weights
 

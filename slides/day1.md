@@ -73,6 +73,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Sort the failures of a prompted model into knowledge, format and behaviour
 - Assign each failure class to an approach, with counts
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#four-levers] Each lever changes a different part of the system
 
 *Four ways to change what a model does*
@@ -194,6 +196,8 @@ Run the small model and the larger reference model on 100 requests, grade every 
 - Improve a prompt with schema hints, context and examples, one change at a time
 - Report a score on 100 requests with an interval
 - Freeze a baseline: the prompt, the set and the score
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#weak-baseline-flatters] A weak prompt flatters tuning
 
@@ -320,6 +324,8 @@ Score five versions of the instructions on the same 100 requests, one change at 
 - Add a classification head to a pretrained encoder and fine-tune it, choosing the epoch on validation
 - Compare a classical baseline, a prompted model and a fine-tuned encoder by macro F1 on every language variety
 - Choose an approach by a stated rule: a quality floor, a latency budget, then cost per thousand requests
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#second-task-desks] Before the assistant calls a tool, every request goes to one of five desks
 
@@ -481,6 +487,8 @@ Route 294 test requests to five desks three ways: score a supplied classical bas
 - Estimate tokens and cost per request from measured requests
 - Spread the one-off cost of tuning over the requests one version serves, and price what the shorter request saves
 - State where the data is processed under each option
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#cost-recall] At the chamber's volume the hosted model is far cheaper than an owned accelerator
 

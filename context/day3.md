@@ -63,6 +63,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Train an adapter with a short schedule and log the run
 - Read training and validation loss curves and name what they show
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#what-the-base-does] The base writes calls in the wrong form, and often copies the number wrong
 
 *Before any training*
@@ -225,6 +227,8 @@ Train a low-rank adapter on the supplied tuning set, read its training and valid
 - Train an adapter on a 4-bit base
 - Compare memory, time and score of a 16-bit and a 4-bit run
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#memory-arithmetic] Whether a model fits is arithmetic: parameters times bits
 
 *Do this before you rent anything*
@@ -319,6 +323,8 @@ Do the memory arithmetic for 16 and 4 bits, train the same adapter on a 4-bit ba
 - Explain what rank, scaling, learning rate and schedule each control
 - Read a sweep and separate a real difference from noise
 - Choose a setting on the validation set, never on the test set
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#settings-ranked] A few settings decide the run; most can stay at a sensible value
 
@@ -421,6 +427,8 @@ Read the supplied sweep of rank and learning rate, predict and run the one setti
 - Distinguish distilling outputs from distilling logits
 - Distil a larger model's tool-call behaviour into a small student
 - Compare a distilled adapter with a corrections-only adapter on behaviour slices
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#what-distillation-is] Distillation: the student learns from the teacher's answers
 
