@@ -82,7 +82,7 @@
 
 <section class="slide" id="corrections-have-errors" data-label="Corrections" data-lo="LO2">
   <div class="kicker">Corrections, as the desk typed them</div>
-  <h2>Would the registry accept these three values?</h2>
+  <h2>What would the registry refuse in these three values?</h2>
   <table class="t small">
     <tr><th>What the desk typed</th><th>What the registry says</th></tr>
     <tr><td><code>"cr_number": "403158269"</code></td><td class="frag" data-frag="a">No: nine digits, not ten</td></tr>
@@ -90,7 +90,7 @@
     <tr><td><code>"cr_number": "٤٠٥٠٥٢٢٦٨٧"</code></td><td class="frag" data-frag="c">No: not Western digits</td></tr>
   </table>
   <div class="callout tip mt small frag" data-frag="d"><b>Validate every label against the tool interface.</b> 12 of the 123 corrections are rejected.</div>
-  <aside class="notes"><p>Ask for a verdict on each row. Press 1: the first. Press 2: the second. Press 3: the third. Press 4: the rule, and how many it rejects.</p><p>A correction is typed by a person at a busy desk. The desk knew what it meant in every one of the twelve. Do not repair them silently: a repair is your guess entering the training set without a source. Send them back, or drop them and count them. The lab asserts that the count is twelve.</p></aside>
+  <aside class="notes"><p>For each row, ask what is wrong with the value. Press 1: the first. Press 2: the second. Press 3: the third. Press 4: the rule, and how many it rejects.</p><p>A correction is typed by a person at a busy desk. The desk knew what it meant in every one of the twelve. Do not repair them silently: a repair is your guess entering the training set without a source. Send them back, or drop them and count them. The lab asserts that the count is twelve.</p></aside>
 </section>
 
 <section class="slide" id="validate-labels" data-label="Validate" data-lo="LO2">
@@ -169,18 +169,18 @@
     </ul>
     <div class="card c-coral frag" data-frag="b"><h4>The price</h4><p class="small mb0">On Day 1 it was wrong on 6 in 100. Whatever enters the set is what the student learns.</p></div>
   </div>
-  <aside class="notes"><p>Start with the 900 requests. Press 1: the idea and its two names. Then ask what could go wrong when a model writes the labels. Press 2: the price.</p><p>On Day 1 the larger model was right on 94 in 100 with the frozen instructions. This is distillation through data: the student learns from the teacher's outputs. Day 3, Session 4 returns to it as a method; today it is a data source like the other two, with its own kinds of error. The stand-in teacher's error rate was written into the script; a real teacher's must be measured.</p></aside>
+  <aside class="notes"><p>Start with the 900 requests. Press 1: the idea and its two names. Then ask from memory: of 100 labels it writes, how many will be wrong? Press 2: the price.</p><p>On Day 1 the larger model was right on 94 in 100 with the frozen instructions. This is distillation through data: the student learns from the teacher's outputs. Day 3, Session 4 returns to it as a method; today it is a data source like the other two, with its own kinds of error. The stand-in teacher's error rate was written into the script; a real teacher's must be measured.</p></aside>
 </section>
 
 <section class="slide" id="teacher-same-format" data-label="Before the call" data-lo="LO2">
   <div class="kicker">Before the first call</div>
-  <h2>What must be settled before you ask the teacher?</h2>
+  <h2>The instructions are frozen. What else must be settled?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal frag"><h4>Format</h4><p class="small mb0">Give it the frozen instructions. Its label must be the exact text the student has to produce.</p></div>
+    <div class="card c-teal"><h4>Format</h4><p class="small mb0">Give it the frozen instructions. Its label must be the exact text the student has to produce.</p></div>
     <div class="card c-coral frag"><h4>Placement</h4><p class="small mb0">Real requests are Restricted: a hosted teacher may not see them. Use your own servers, or masked or synthetic requests.</p></div>
     <div class="card c-purple frag"><h4>Terms</h4><p class="small mb0">May its outputs train another model? That goes in the licence line of the memo.</p></div>
   </div>
-  <aside class="notes"><p>Ask the heading's question and collect answers. Press 1: the format; otherwise the student learns someone else's. Press 2: where the requests go. Press 3: the licence and the provider's conditions.</p><p>The placement card is easy to skip in a lab where everything is synthetic, so say it plainly: the requirement that made the chamber choose a small model also forbids sending the real traces to a hosted teacher.</p></aside>
+  <aside class="notes"><p>Read the first card: without the frozen instructions the student learns someone else's format. Ask the heading's question and collect answers. Press 1: where the requests go. Press 2: the licence and the provider's conditions.</p><p>The placement card is easy to skip in a lab where everything is synthetic, so say it plainly: the requirement that made the chamber choose a small model also forbids sending the real traces to a hosted teacher.</p></aside>
 </section>
 
 <section class="slide" id="verifier-two-layers" data-label="Verifier" data-lo="LO2">
@@ -197,7 +197,7 @@
     <div class="step c-navy frag" data-frag="b"><b>Kept</b>293</div>
   </div>
   <div class="callout tip mt frag" data-frag="c"><b>A schema knows the interface, not the request.</b> <code>"cr_number": "4000000000"</code> is valid, and an invention.</div>
-  <aside class="notes"><p>Ask what a program could check without knowing the right answer. Press 1: the schema. Press 2: rules that read the request, and what is left. Press 3: why one layer is not enough.</p><p>Counts from Lab 2.2 with the stand-in teacher. A second model can also judge the first; depth on calibrating such a grader is in AE-303. Code checks come first because they are free, always give the same answer and can be explained.</p></aside>
+  <aside class="notes"><p>Ask for one wrong label that a program could catch without knowing the right answer. Press 1: the schema. Press 2: rules that read the request, and what is left. Press 3: why one layer is not enough.</p><p>Counts from Lab 2.2 with the stand-in teacher. A second model can also judge the first; depth on calibrating such a grader is in AE-303. Code checks come first because they are free, always give the same answer and can be explained.</p></aside>
 </section>
 
 <section class="slide" id="rule-check-code" data-label="Rule checks" data-lo="LO2">
@@ -341,7 +341,7 @@ Paris
     <div class="card c-purple"><h4>2 · A foreign call</h4><p class="small"><code>str(call)</code>: single quotes, no tags.</p><p class="small mb0 frag" data-frag="b">It is taught a format failure: the registry cannot parse it.</p></div>
     <div class="card c-amber"><h4>3 · Loss on everything</h4><p class="small">The loss counts every token.</p><p class="small mb0 frag" data-frag="c">A third of the training goes into predicting members' requests.</p></div>
   </div>
-  <aside class="notes"><p>For each fault, ask what the tuned model will do when it serves members. Press 1: it keeps writing. Press 2: it writes Python dictionaries, one of the format failures of Lab 1.1. Press 3: it learns to write requests as well as answers.</p><p>All three are in the colleague's code in Lab 2.3, and all three are common in real projects. Fault 1 also raises cost: a model that does not stop bills the maximum output on every request. Fault 3 on the lab's example: 82 tokens, 56 of them in the answer; unmasked, 32% of the loss is spent on the request.</p></aside>
+  <aside class="notes"><p>For each fault, ask what the tuned model will do when it serves members; for the first, ask when its answer will stop. Press 1: only at the token limit. Press 2: it writes Python dictionaries, one of the format failures of Lab 1.1. Press 3: it learns to write requests as well as answers.</p><p>All three are in the colleague's code in Lab 2.3, and all three are common in real projects. Fault 1 also raises cost: a model that does not stop bills the maximum output on every request. Fault 3 on the lab's example: 82 tokens, 56 of them in the answer; unmasked, 32% of the loss is spent on the request.</p></aside>
 </section>
 
 <section class="slide" id="label-mask" data-label="Label mask" data-lo="LO2">
@@ -434,14 +434,14 @@ labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
 
 <section class="slide" id="leak-or-collision" data-label="Remove or keep" data-lo="LO2">
   <div class="kicker">Overlap with the test set</div>
-  <h2>Each of these rows matches a test request. Remove both?</h2>
+  <h2>Two rows match test requests. Which one is a leak?</h2>
   <table class="t small">
     <tr><th>Row in the tuning set</th><th>What it is</th><th>In the lab</th></tr>
     <tr><td>"We are M16 Supplies Est. from City C3 … CR 4001995900"</td><td class="frag" data-frag="a"><b>A leak:</b> a test case, with the same registration number</td><td class="frag" data-frag="a">18 removed</td></tr>
     <tr><td>"We need a membership certificate as soon as possible."</td><td class="frag" data-frag="b"><b>A <dfn>template collision</dfn>:</b> a short text that many members write alike</td><td class="frag" data-frag="b">31 kept, and counted</td></tr>
   </table>
   <p class="small mt frag" data-frag="c">Removing the second would delete a whole kind of request from training.</p>
-  <aside class="notes"><p>Take a vote on each row. Press 1: the first goes. Press 2: the second stays. Press 3: why.</p><p>The split by company was applied to the test set and not to the pilot traces: members of test-set companies wrote again during the pilot. 23 near-copies were planted in the 500 traces; 18 reach this step with a registration number and are removed, the others have no number or were dropped earlier. The distinction between leak and collision is a judgement: state it in the report and let the reader decide whether 31 collisions worry them.</p></aside>
+  <aside class="notes"><p>Take a vote. Press 1: the first is the leak, and it goes. Ask what to do with the second. Press 2: it stays. Press 3: why.</p><p>The split by company was applied to the test set and not to the pilot traces: members of test-set companies wrote again during the pilot. 23 near-copies were planted in the 500 traces; 18 reach this step with a registration number and are removed, the others have no number or were dropped earlier. The distinction between leak and collision is a judgement: state it in the report and let the reader decide whether 31 collisions worry them.</p></aside>
 </section>
 
 <section class="slide" id="personal-data-scan" data-label="Personal data" data-lo="LO2">

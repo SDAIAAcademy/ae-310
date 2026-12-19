@@ -42,13 +42,13 @@
     <div class="msg ai"><span class="who">base</span>CALL issue_certificate cr_number=4042480051 kind=membership</div>
     <div class="msg ai frag" data-frag="a"><span class="who">wanted</span>&lt;tool_call&gt; {"name": "issue_certificate", "arguments": {"cr_number": "4042480051", "kind": "membership"}} &lt;/tool_call&gt;</div>
   </div>
-  <p class="small mt frag" data-frag="b">On the 120 validation requests it writes <b>3 valid calls</b>. Reading its old format instead, 46 of its 60 misses are a registration number copied wrong.</p>
+  <p class="small mt frag" data-frag="b">On the 120 validation requests it writes <b>3 valid calls</b>. Reading its old format instead, it misses 60 of the 101 that need a call, 46 of them by copying the registration number wrong.</p>
   <aside class="notes"><p>Ask the heading's question; Day 1's three classes are the vocabulary. Press 1: the form the registry takes; the content was right, so this is a format failure. Press 2: the same on all 120.</p><p>In its old format the base has the content right on 41 of the 101 requests that need a registry call. It also answers a request with no number in polite prose instead of escalating, which is a behaviour failure. A format is exactly what a few hundred examples can move. The adapter of Lab 3.1 gets 63 of 120 right, and of its 30 wrong calls that parse, 24 again carry a registration number copied wrong. A larger base copies numbers far more reliably; on this course model, copying is the weak point to watch.</p></aside>
 </section>
 
 <section class="slide" id="full-tuning-cost" data-label="Full tuning" data-lo="LO3">
   <div class="kicker">Before we train</div>
-  <h2>Why not simply train every weight?</h2>
+  <h2>What does it cost to train every weight?</h2>
   <div class="callout recap small"><b>Recap.</b> A gradient says, for each weight, which way lowers the loss; the optimiser uses it to take the step.</div>
   <div class="cols cols-2 mt">
     <ul class="bullets">
@@ -58,7 +58,7 @@
     </ul>
     <div class="card c-teal frag"><h4>The adapter's bet</h4><p class="small mb0">The change a task needs is small. Freeze the base, so that its weights no longer move, and train a small correction beside it.</p></div>
   </div>
-  <aside class="notes"><p>Read the recap, then ask the heading's question. Press 1: memory, several times that of the weights. Press 2: storage. Press 3: damage. Press 4: the bet that answers the first two directly and the third only partly; a slide later in this session measures it beside full fine-tuning.</p><p>For a network as small as the encoder of Day 1, training every weight was the right choice; at the size of a language model it stops being free.</p><p>Sources: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021).</p></aside>
+  <aside class="notes"><p>Read the recap. The section slide already named forgetting; ask for two other costs. Press 1: memory, several times that of the weights. Press 2: storage. Press 3: damage. Press 4: the bet that answers the first two directly and the third only partly; a slide later in this session measures it beside full fine-tuning.</p><p>For a network as small as the encoder of Day 1, training every weight was the right choice; at the size of a language model it stops being free.</p><p>Sources: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021).</p></aside>
 </section>
 
 <section class="slide" id="lora-idea" data-label="The idea" data-lo="LO3">
@@ -109,7 +109,8 @@ for step in range(steps):
     opt.step(); opt.zero_grad()
     if (step + 1) % 25 == 0:
         log(step, loss, loss_on(model, validation))</code></pre>
-  <aside class="notes"><p>Read it line by line: choose what trains, take a batch, compute the loss, take a step, log. The code comments name two things explained later: the schedule (the step size rises, then falls) comes back in Session 3.</p><p>A plain loop on purpose: nothing today is hidden in a trainer class. Libraries such as TRL wrap exactly this and add checkpointing, logging and mixed precision; use them in a project, and know what they wrap. Point at the two lines that come from Day 2: the template and the label mask live in next_batch.</p></aside>
+  <p class="small mt">The <dfn>schedule</dfn>: how the step size changes over the run.</p>
+  <aside class="notes"><p>Read it line by line: choose what trains, take a batch, compute the loss, take a step, log. Read the line under the code when you reach the schedule: here the step size rises for a few steps (warm-up), then falls along a cosine. Session 3 asks which settings matter.</p><p>A plain loop on purpose: nothing today is hidden in a trainer class. Libraries such as TRL wrap exactly this and add checkpointing, logging and mixed precision; use them in a project, and know what they wrap. Point at the two lines that come from Day 2: the template and the label mask live in next_batch.</p></aside>
 </section>
 
 <section class="slide" id="two-curves" data-label="Two curves" data-lo="LO3">
@@ -157,6 +158,7 @@ for step in range(steps):
     <tr><td>Full fine-tuning, learning rate 0.001</td><td class="num">67</td><td class="num frag" data-frag="b">132</td><td class="num frag" data-frag="b">23</td></tr>
     <tr><td>Rank-8 adapter, learning rate 0.002</td><td class="num">63</td><td class="num frag" data-frag="c">162</td><td class="num frag" data-frag="c">27</td></tr>
   </table>
+  <p class="small mt">General check: copy, count, compare, name a language, translate. Refusals: requests for personal data.</p>
   <ul class="bullets small mt">
     <li class="frag" data-frag="d"><dfn>Catastrophic forgetting</dfn>: training on one thing wears away what the examples never practise. How far the weights move decides how much</li>
     <li class="frag" data-frag="e">An adapter is the usual first remedy, not a guarantee: freezing the base limits what <b>can</b> change, not what <b>does</b></li>
@@ -305,7 +307,7 @@ rounded = levels[nearest] * scale                     # what the model computes 
     <tr><td>Alpha</td><td>Scale of the adapter's change</td><td class="frag" data-frag="a">2 × rank</td></tr>
     <tr><td>Rank</td><td>Capacity of the adapter, and its size</td><td class="frag" data-frag="a"><b>swept</b></td></tr>
     <tr><td>Steps</td><td>How long it trains</td><td class="frag" data-frag="a">300</td></tr>
-    <tr><td>Batch and <dfn>schedule</dfn></td><td>Examples a step; how the step size changes over the run</td><td class="frag" data-frag="a">8; up, then down</td></tr>
+    <tr><td>Batch and schedule</td><td>Examples a step; how the step size changes over the run</td><td class="frag" data-frag="a">8; up, then down</td></tr>
   </table>
   <aside class="notes"><p>Read the six rows and take a vote for two. Press 1: today's values; the learning rate and the rank are swept, the rest keep a sensible value.</p><p>The order to explore them in: learning rate, then steps (read from the validation curve, not guessed), then rank. Alpha and the learning rate do related jobs; change one at a time. The schedule warms up over the first 6% of the steps and then decays along a cosine. Dropout on the adapter is left at zero in the course: with a few hundred examples and a short run, stopping in time is enough.</p></aside>
 </section>
@@ -328,15 +330,15 @@ rounded = levels[nearest] * scale                     # what the model computes 
 
 <section class="slide" id="noise-in-a-sweep" data-label="65 or 63" data-lo="LO3">
   <div class="kicker">One run per cell, one seed</div>
-  <h2>Is a run with 65 right better than one with 63?</h2>
+  <h2>65 right against 63: how would you test that difference?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li class="frag" data-frag="a"><b>The table cannot say.</b> The same setting, run twice here, scored 63 and 64</li>
+      <li class="frag" data-frag="a"><b>Repeat a run.</b> The same setting, run twice here, scored 63 and 64: the table cannot say</li>
       <li class="frag" data-frag="a">An honest table has several seeds per cell, or an interval</li>
     </ul>
     <div class="card c-teal frag" data-frag="b"><h4>So choose by a rule</h4><p class="small mb0">Among runs <b>within 4 requests of the best</b>, take the one with the fewest parameters to train.</p></div>
   </div>
-  <aside class="notes"><p>Take a vote. Press 1: a few requests in 120 is not a difference; a sweep read to the last digit chooses noise. Ask how you would choose, then. Press 2: the lab's rule, written before the table is read; that is what makes it a rule.</p><p>"Within 4" is a judgement about noise on 120 requests, and two sources of that noise can be measured here: rank 8 at 0.002 with seed 310 scored 63 in the supplied run and 64 when the solution notebook of Lab 3.1 ran it again on the same laptop, because the order of a processor's arithmetic is not fixed between runs; and a score near 60 of 120 has a standard error of about 5 requests from the choice of the 120 requests alone. A participant may defend a different margin. What is not defensible is choosing a cell because it is one request ahead. For after the lab: the rule chooses rank 2 at 0.02, with 65 of 120.</p></aside>
+  <aside class="notes"><p>Ask the heading's question. Press 1: run it again; a few requests in 120 is not a difference; a sweep read to the last digit chooses noise. Ask how you would choose, then. Press 2: the lab's rule, written before the table is read; that is what makes it a rule.</p><p>"Within 4" is a judgement about noise on 120 requests, and two sources of that noise can be measured here: rank 8 at 0.002 with seed 310 scored 63 in the supplied run and 64 when the solution notebook of Lab 3.1 ran it again on the same laptop, because the order of a processor's arithmetic is not fixed between runs; and a score near 60 of 120 has a standard error of about 5 requests from the choice of the 120 requests alone. A participant may defend a different margin. What is not defensible is choosing a cell because it is one request ahead. For after the lab: the rule chooses rank 2 at 0.02, with 65 of 120.</p></aside>
 </section>
 
 <section class="slide" id="choose-on-validation" data-label="Validation" data-lo="LO3">
@@ -404,7 +406,7 @@ rounded = levels[nearest] * scale                     # what the model computes 
 
 <section class="slide" id="what-distillation-is" data-label="Distillation" data-lo="LO3">
   <div class="kicker">The fourth lever of Day 1</div>
-  <h2>In distillation, what does the student see of its teacher?</h2>
+  <h2>The student learns from its teacher's filtered answers</h2>
   <div class="flow">
     <div class="step c-purple"><b>Teacher</b>a larger model, prompted</div>
     <div class="arrow">→</div>
@@ -415,11 +417,11 @@ rounded = levels[nearest] * scale                     # what the model computes 
     <div class="step c-navy"><b>Student</b>the small model with an adapter</div>
   </div>
   <ul class="bullets small mt">
-    <li class="frag"><b>Here, only its final answers:</b> the same training as any other tuning set</li>
+    <li class="frag"><b>Nothing else changes:</b> the training is the same as with any other tuning set</li>
     <li class="frag"><b>The classic form</b> uses the teacher's <dfn>logits</dfn>, its scores for every possible next token: richer, but you need the teacher's weights and the same vocabulary</li>
     <li class="frag">Either way one <b>behaviour</b> passes over; the student does not become the teacher</li>
   </ul>
-  <aside class="notes"><p>Walk the flow and ask the heading's question. Press 1: the answers that passed the verifier. Ask what else a teacher could give, if you could look inside it. Press 2: its scores for every token. Press 3: what distillation does not do.</p><p>With hosted teachers and tool calls, training on verified outputs is the practical form, and the only difference from Day 2's other sources is who wrote the label.</p><p>Sources: Hinton, Vinyals and Dean, Distilling the Knowledge in a Neural Network (2015).</p></aside>
+  <aside class="notes"><p>Walk the flow: the student sees only the final answers that passed the verifier. Press 1: so the training is the one you know. The classic form learns from the teacher's scores for every possible next token; ask what you would need to get them. Press 2: the teacher's own weights, and the same vocabulary. Press 3: what distillation does not do.</p><p>With hosted teachers and tool calls, training on verified outputs is the practical form, and the only difference from Day 2's other sources is who wrote the label.</p><p>Sources: Hinton, Vinyals and Dean, Distilling the Knowledge in a Neural Network (2015).</p></aside>
 </section>
 
 <section class="slide" id="two-sets-compared" data-label="Two sets" data-lo="LO3">

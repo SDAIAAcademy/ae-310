@@ -1839,7 +1839,7 @@
       "prompt": "A permits office routes requests to six teams. None of its test requests appears in any training data. A word-count baseline trained on 400 labelled requests scores macro F1 0.91 on requests phrased like the training set, and 0.62 on requests in new phrasings. An encoder pretrained on 20,000 unlabelled past requests, then fine-tuned on the same 400, scores 0.90 and 0.84. What best explains the encoder's smaller drop?",
       "options": [
         "The encoder has more parameters, so it memorised more of the 400 labelled requests",
-        "The baseline trained for too long and learned the phrasings of its training set by heart",
+        "The baseline trained for too many epochs; stopped earlier, it would have kept its score on new phrasings",
         "The encoder saw the test requests during pretraining, so its score on them is inflated",
         "Pretraining on unlabelled requests placed new phrasings near known ones before any label"
       ],
@@ -1849,7 +1849,7 @@
       "explanation": "The baseline drops 0.91 − 0.62 = 0.29; the encoder drops 0.90 − 0.84 = 0.06. The baseline has weights only for the words of its 400 labelled requests. From 20,000 unlabelled requests the encoder learned which words occur in the same places, so a new phrasing of a known request already sits near it.",
       "misconceptions": [
         "Memorising the labelled requests helps on those requests, not on phrasings they do not contain",
-        "The fact that decides is what each model saw before any label: the baseline saw no other phrasing, however long it trained",
+        "False: fewer passes give no weight to words that the 400 labelled requests never contain",
         "The facts rule this out: no test request is in any training data",
         ""
       ],

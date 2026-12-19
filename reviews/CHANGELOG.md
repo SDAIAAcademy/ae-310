@@ -5,7 +5,7 @@
 Pacing revision: the course now stands on its own, names each term only after the problem it solves, and reveals its points step by step.
 
 - Added: two slides on Day 1, `course-map` (the week on one page) and `course-assumes` (what the course expects you to know). Every other slide keeps its id, its outcome and its place.
-- Changed: each term is defined once, on the slide where it is first needed (53 terms, listed in `course.json` under `terms`). Earlier slides, checkpoints and practice items no longer use a term before its definition.
+- Changed: each term is defined once, on the slide where it is first needed (54 terms, listed in `course.json` under `terms`). Earlier slides, checkpoints and practice items no longer use a term before its definition.
 - Changed: content slides reveal their points in steps, five at most, and the notes say what each press shows and what to ask first. Headings that gave the answer away are now questions.
 - Changed: wording on all four days is tighter, so that each day stays within its time. No figure changed.
 - Changed: other courses are named only as places to go deeper, and lab and task numbers moved from the slides to the notes.
