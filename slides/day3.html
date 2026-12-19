@@ -6,16 +6,16 @@
 
 <section class="slide" id="review-day2" data-lo="LO2">
   <div class="kicker">Review of Day 2</div>
-  <h2>What must be true of the text before the first training step?</h2>
+  <h2>Which check cannot wait until after the run?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">You are about to train on 661 examples. Which check from yesterday can no longer be made once the run has finished and the loss has fallen?</p>
+    <p class="lead">You are about to train on 661 examples. Which of these must be checked before the first step, because nothing in the run will show the fault?</p>
     <div class="opts">
       <div class="opt" data-why="Can still be made afterwards: the test set is opened on Day 4">That the tuned model beats the base on the test set</div>
       <div class="opt" data-why="A property of the run, read from its log after it ends">That the validation loss fell</div>
       <div class="opt" data-ok>That the rendered text ends the turn and matches the model's template</div>
-      <div class="opt" data-why="Read from the adapter's configuration at any time">That the adapter has the intended rank</div>
+      <div class="opt" data-why="Read from the adapter's configuration at any time">That the adapter has the intended size</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A wrong rendering trains without complaint: the loss falls on whatever text it is given. It can be checked afterwards, but by then the run has been paid for.</div>
+    <div class="callout tip why"><b>Why.</b> A wrong rendering trains without complaint: the loss falls on whatever text it is given. Found afterwards, it has cost a run.</div>
   </div>
   <aside class="notes"><p>Answer: C. This is the bridge from Day 2: tuning.encode does what the fixed renderer of Lab 2.3 did, and every lab today relies on it.</p></aside>
 </section>
@@ -24,11 +24,11 @@
   <div class="kicker">How today runs</div>
   <h2>One code path, two base models</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>On a notebook GPU</h4><p class="small mb0">A small open-weight model from the Hub, Qwen3-0.6B, in 16 bits or in 4 bits. Downloaded into the notebook, not to your laptop. Free GPUs vary in type and limits.</p></div>
-    <div class="card c-purple"><h4>On a processor</h4><p class="small mb0">The course model in the repository: the same layout at about one million parameters, with its own tokeniser and template. A run takes a few minutes.</p></div>
+    <div class="card c-teal"><h4>On a notebook GPU</h4><p class="small mb0">Qwen3-0.6B, a small open-weight model, downloaded into the notebook. Free GPUs vary in type and limits.</p></div>
+    <div class="card c-purple"><h4>On a processor</h4><p class="small mb0">The course model in the repository: about one million parameters. A run takes a few minutes.</p></div>
   </div>
-  <div class="callout note mt small"><b>The supplied runs and all numbers on the slides are the course model's.</b> It was pretrained by the course to stand where a small open-weight model stands in this case: able in general, refusing requests for personal data, and answering registration requests in an older text format.</div>
-  <aside class="notes"><p>Say plainly what the course model is and is not. It is a real decoder trained by gradient descent, so adapters, quantisation, sweeps and regressions behave as they do at scale. It is not a language model anyone would deploy. Participants with a GPU runtime should use it for Labs 3.1 to 3.4 and note their own numbers. No hub-tier reference numbers are supplied.</p></aside>
+  <div class="callout note mt small"><b>All numbers on the slides are the course model's.</b> It refuses requests for personal data, and writes registry calls in an older text format.</div>
+  <aside class="notes"><p>Say plainly what the course model is and is not. It is a real decoder trained by gradient descent, with its own tokeniser and template, so adapters, rounding and settings behave as they do at scale. It is not a language model anyone would deploy: the course pretrained it to stand where a small open-weight model stands in this case, able in general, polite about personal data, and out of date on the format. Participants with a GPU runtime should use it for Labs 3.1 to 3.4 and note their own numbers; no reference numbers are supplied for that model.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -36,33 +36,34 @@
 
 <section class="slide" id="what-the-base-does" data-label="The base" data-lo="LO3">
   <div class="kicker">Before any training</div>
-  <h2>The base writes calls in the wrong form, and often copies the number wrong</h2>
+  <h2>The base answers a request. What is wrong with it?</h2>
   <div class="chat">
     <div class="msg user"><span class="who">request</span>Request: certificate of membership. CR number 4042480051.</div>
-    <div class="msg ai bad"><span class="who">base</span>CALL issue_certificate cr_number=4042480051 kind=membership</div>
-    <div class="msg ai"><span class="who">wanted</span>&lt;tool_call&gt; {"name": "issue_certificate", "arguments": {"cr_number": "4042480051", "kind": "membership"}} &lt;/tool_call&gt;</div>
+    <div class="msg ai"><span class="who">base</span>CALL issue_certificate cr_number=4042480051 kind=membership</div>
+    <div class="msg ai frag" data-frag="a"><span class="who">wanted</span>&lt;tool_call&gt; {"name": "issue_certificate", "arguments": {"cr_number": "4042480051", "kind": "membership"}} &lt;/tool_call&gt;</div>
   </div>
-  <p class="small mt">On the 120 validation requests the base produces <b>3 valid calls</b>. In its old format it has the content right on 41 of the 101 requests that need a registry call; most of its misses (46 of 60) are a registration number copied wrong.</p>
-  <aside class="notes"><p>Use Day 1's vocabulary: this is a format failure on top of behaviour failures (the base answers a request with no number in polite prose instead of escalating). A format the base was trained out of is exactly what a few hundred examples can move. The base's ceiling on content is the adapter's starting point, not its limit: the adapter of Lab 3.1 gets 63 of 120 right, and of its 30 valid but wrong calls, 24 again carry a registration number copied wrong. A larger base copies numbers far more reliably; on this course model, copying is the weak point to watch.</p></aside>
+  <p class="small mt frag" data-frag="b">On the 120 validation requests it writes <b>3 valid calls</b>. Reading its old format instead, 46 of its 60 misses are a registration number copied wrong.</p>
+  <aside class="notes"><p>Ask the heading's question; Day 1's three classes are the vocabulary. Press 1: the form the registry takes; the content was right, so this is a format failure. Press 2: the same on all 120.</p><p>In its old format the base has the content right on 41 of the 101 requests that need a registry call. It also answers a request with no number in polite prose instead of escalating, which is a behaviour failure. A format is exactly what a few hundred examples can move. The adapter of Lab 3.1 gets 63 of 120 right, and of its 30 wrong calls that parse, 24 again carry a registration number copied wrong. A larger base copies numbers far more reliably; on this course model, copying is the weak point to watch.</p></aside>
 </section>
 
 <section class="slide" id="full-tuning-cost" data-label="Full tuning" data-lo="LO3">
-  <div class="kicker">Why not train everything?</div>
-  <h2>Full fine-tuning moves every weight, and keeps a copy per task</h2>
-  <div class="cols cols-2">
+  <div class="kicker">Before we train</div>
+  <h2>Why not simply train every weight?</h2>
+  <div class="callout recap small"><b>Recap.</b> A gradient says, for each weight, which way lowers the loss; the optimiser uses it to take the step.</div>
+  <div class="cols cols-2 mt">
     <ul class="bullets">
-      <li>Gradients and optimiser state for every parameter: several times the memory of the weights</li>
-      <li>One full copy of the model for each task you tune</li>
-      <li>Every weight can move, so everything the base knew can be disturbed</li>
+      <li class="frag"><b>Memory:</b> a gradient and the optimiser's own numbers for every weight</li>
+      <li class="frag"><b>Storage:</b> one full copy of the model for each task</li>
+      <li class="frag"><b>Damage:</b> every weight can move, so everything the base knew can be disturbed</li>
     </ul>
-    <div class="card c-teal"><h4>The adapter's bet</h4><p class="small mb0">The change a task needs is small and has structure. Freeze the base; learn only a low-rank correction to a few of its matrices.</p></div>
+    <div class="card c-teal frag"><h4>The adapter's bet</h4><p class="small mb0">The change a task needs is small. Freeze the base, so that its weights no longer move, and train a small correction beside it.</p></div>
   </div>
-  <aside class="notes"><p>AE-202 fine-tuned every weight of a small network; at the size of a language model that stops being free. The three costs on the left are memory, storage and forgetting. Adapters address the first two directly and the third only partly: after task 5 of the lab, a slide measures it beside full fine-tuning.</p><p>Sources: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021).</p></aside>
+  <aside class="notes"><p>Read the recap, then ask the heading's question. Press 1: memory, several times that of the weights. Press 2: storage. Press 3: damage. Press 4: the bet that answers the first two directly and the third only partly; a slide later in this session measures it beside full fine-tuning.</p><p>For a network as small as the encoder of Day 1, training every weight was the right choice; at the size of a language model it stops being free.</p><p>Sources: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021).</p></aside>
 </section>
 
 <section class="slide" id="lora-idea" data-label="The idea" data-lo="LO3">
-  <div class="kicker">Low-rank adaptation</div>
-  <h2>W stays frozen; the adapter adds B·A beside it</h2>
+  <div class="kicker"><dfn data-term="low-rank adaptation|LoRA">Low-rank adaptation (LoRA)</dfn></div>
+  <h2>W stays frozen; the adapter adds two thin matrices beside it</h2>
   <div class="flow">
     <div class="step c-navy"><b>W</b>d_out × d_in, frozen</div>
     <div class="arrow">+</div>
@@ -73,23 +74,24 @@
     <div class="step c-purple"><b>alpha / r</b>a fixed scale</div>
   </div>
   <ul class="bullets small mt">
-    <li>Parameters added to one matrix: <b>r × (d_in + d_out)</b></li>
-    <li>B starts at zero, so at step 0 the adapted model <b>is</b> the base</li>
-    <li>Which matrices get an adapter is a setting: today, the query and value projections of every attention layer</li>
+    <li>The <dfn>rank</dfn>, r, is how thin they are: 2, 8 or 32, where W has hundreds or thousands</li>
+    <li class="frag" data-frag="a">Weights added to one matrix: <b>r × (d_in + d_out)</b></li>
+    <li class="frag" data-frag="b">At step 0, B·A is zero: the adapted model <b>is</b> the base</li>
+    <li class="frag" data-frag="c">Today's adapters sit on the query and value matrices, two of those that attention uses to compare tokens and pass on their content</li>
   </ul>
-  <aside class="notes"><p>Draw it once on the board with numbers: a 1024 by 1024 matrix has about a million weights; a rank-8 adapter on it has 8 × 2048 = 16,384. The zero start of B is why Lab 3.1 can score "the base" through the freshly wrapped model.</p><p>Sources: Hu et al., LoRA (2021).</p></aside>
+  <aside class="notes"><p>Draw it once on the board with numbers: a 1024 by 1024 matrix has about a million weights. Ask how many a rank-8 adapter adds. Press 1: the formula; here 8 × 2048 = 16,384. Ask what the adapted model answers before the first step. Press 2: exactly what the base answers, which is why Lab 3.1 can score "the base" through the freshly wrapped model. Press 3: where the adapters sit; it is a setting.</p><p>Sources: Hu et al., LoRA (2021).</p></aside>
 </section>
 
 <section class="slide" id="what-trains" data-label="What trains" data-lo="LO3">
-  <div class="kicker">Lab 3.1 · task 1</div>
-  <h2>1.7% of the parameters train</h2>
+  <div class="kicker">Rank 8, on 8 matrices of 128 × 128</div>
+  <h2>How much of the course model trains?</h2>
   <div class="cols cols-3 mid">
     <div class="stat center"><div class="big">959,232</div><div class="lbl">parameters in the course model, all frozen</div></div>
-    <div class="stat center"><div class="big">16,384</div><div class="lbl">in a rank-8 adapter on 8 matrices</div></div>
-    <div class="stat center"><div class="big">68 KB</div><div class="lbl">the adapter on disk: the only file you ship per task</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">16,384</div><div class="lbl">in the adapter: 1.7%</div></div>
+    <div class="stat center frag" data-frag="b"><div class="big">68 KB</div><div class="lbl">on disk: all you ship per task</div></div>
   </div>
-  <div class="callout tip mt small"><b>Count before you train.</b> If the trainable share is not what you expect, the adapter is on the wrong modules, or the base is not frozen.</div>
-  <aside class="notes"><p>The lab has participants derive the count from the shapes and compare it with what the model reports. On a model of several hundred million parameters the same adapter is well under one percent; the share is larger here only because the base is tiny.</p></aside>
+  <div class="callout tip mt small frag" data-frag="c"><b>Count before you train.</b> An unexpected count means the adapter is on the wrong matrices, or the base is not frozen.</div>
+  <aside class="notes"><p>Give the room a minute with the formula: 8 matrices × 8 × (128 + 128). Press 1: the count and its share. Press 2: the file. Press 3: why the count is the first check of every run.</p><p>Task 1 of Lab 3.1 derives the count from the shapes and compares it with what the model reports. On a model of several hundred million parameters the same adapter is well under one percent; the share is larger here only because the base is tiny.</p></aside>
 </section>
 
 <section class="slide" id="training-loop" data-label="The loop" data-lo="LO3">
@@ -107,12 +109,12 @@ for step in range(steps):
     opt.step(); opt.zero_grad()
     if (step + 1) % 25 == 0:
         log(step, loss, loss_on(model, validation))</code></pre>
-  <aside class="notes"><p>A plain loop on purpose: nothing today is hidden in a trainer class. Libraries such as TRL wrap exactly this and add checkpointing, logging and mixed precision; use them in a project, and know what they wrap. Point at the two lines that come from Day 2: the template and the label mask live in next_batch.</p></aside>
+  <aside class="notes"><p>Read it line by line: choose what trains, take a batch, compute the loss, take a step, log. The code comments name two things explained later: the schedule (the step size rises, then falls) comes back in Session 3.</p><p>A plain loop on purpose: nothing today is hidden in a trainer class. Libraries such as TRL wrap exactly this and add checkpointing, logging and mixed precision; use them in a project, and know what they wrap. Point at the two lines that come from Day 2: the template and the label mask live in next_batch.</p></aside>
 </section>
 
 <section class="slide" id="two-curves" data-label="Two curves" data-lo="LO3">
-  <div class="kicker">Lab 3.1 · task 4</div>
-  <h2>Two curves: one on what it trained on, one on what it did not</h2>
+  <div class="kicker">300 steps</div>
+  <h2>Is this run healthy?</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th class="num">Step</th><th class="num">Training loss</th><th class="num">Validation loss</th></tr>
@@ -125,71 +127,69 @@ for step in range(steps):
       <tr><td class="num">300</td><td class="num">0.052</td><td class="num">0.052</td></tr>
     </table>
     <ul class="bullets small">
-      <li><b>Both fall together:</b> the adapter is learning the task</li>
-      <li><b>Training falls, validation rises:</b> it is memorising the set. Stop earlier, or look for near-copies</li>
-      <li><b>Neither falls:</b> the learning rate, the label mask or the frozen flags</li>
+      <li class="frag"><b>Yes: both fall together.</b> The adapter is learning the task</li>
+      <li class="frag"><b>If training falls and validation rises,</b> it is <dfn data-term="overfitting|overfit|overfitted">overfitting</dfn>: learning the examples by heart. Stop earlier</li>
+      <li class="frag"><b>If neither falls,</b> check the learning rate, the label mask and what is frozen</li>
     </ul>
   </div>
-  <aside class="notes"><p>The course's run: 300 steps, learning rate 0.002, batch 8, 138 seconds on a processor. The validation set here is 120 examples the adapter never trains on. A validation loss measured on examples that leaked from training would fall for ever; yesterday's overlap report is what makes this column worth reading.</p></aside>
+  <aside class="notes"><p>Ask for a verdict and a reason. Press 1: healthy. Ask what the table would look like if the adapter learnt the examples by heart. Press 2: overfitting; also look for near-copies. Ask what it means if nothing moves. Press 3: where to look.</p><p>The course's run: 300 steps, learning rate 0.002, batch 8, 138 seconds on a processor; task 4 of Lab 3.1 reads it. The validation set is 120 examples the adapter never trains on. Yesterday's overlap report is what makes that column worth reading.</p></aside>
 </section>
 
 <section class="slide" id="loss-is-not-score" data-label="Loss and score" data-lo="LO3">
-  <div class="kicker">Lab 3.1 · task 5</div>
-  <h2>A loss is not a score: grade the calls</h2>
+  <div class="kicker">The loss fell from 0.070 to 0.052</div>
+  <h2>How many more calls does the registry accept?</h2>
   <div class="bars">
     <div class="row"><span>Base, right</span><div class="bar c-coral" style="--w:3%"></div><span class="val">3 of 120</span></div>
-    <div class="row"><span>Adapter, valid calls</span><div class="bar c-cyan" style="--w:77%"></div><span class="val">92 of 120</span></div>
-    <div class="row"><span>Adapter, right</span><div class="bar c-teal" style="--w:53%"></div><span class="val">63 of 120</span></div>
+    <div class="row"><span>Adapter, valid calls</span><div class="bar c-cyan frag" data-frag="a" style="--w:77%"></div><span class="val frag" data-frag="a">92 of 120</span></div>
+    <div class="row"><span>Adapter, right</span><div class="bar c-teal frag" data-frag="b" style="--w:53%"></div><span class="val frag" data-frag="b">63 of 120</span></div>
   </div>
-  <p class="small mt">The registry accepts a call or it does not. A lower loss means the right tokens became more likely on average; one wrong digit in a registration number is a small loss and a rejected call.</p>
-  <aside class="notes"><p>Exact match on the validation requests, the same grader as Day 1. The gap between valid and right is where to look next: these are well-formed calls with a wrong argument. Ask the room to guess which arguments before they open their own outputs.</p></aside>
+  <p class="small mt frag" data-frag="c"><b>A loss is not a score.</b> One wrong digit in a registration number is a small loss and a wrong call: grade the calls.</p>
+  <aside class="notes"><p>Ask what the fall in validation loss says about the number of right calls; the answer is: nothing you can compute. Press 1: valid calls. Ask how many of those are right. Press 2: 63. Press 3: the lesson.</p><p>Exact match on the validation requests, the same grader as Day 1; this is task 5 of Lab 3.1. The gap between valid and right is where to look next. Ask the room to guess which arguments are wrong before they open their own outputs.</p></aside>
 </section>
 
-<section class="slide" id="narrow-tuning-forgets" data-label="Forgetting" data-lo="LO3">
-  <div class="kicker">Catastrophic forgetting · measured on the course model</div>
-  <h2>Narrow tuning wears away what it never practises</h2>
+<section class="slide" id="narrow-tuning-forgets" data-label="The other abilities" data-lo="LO3">
+  <div class="kicker">The same 661 examples, 300 steps</div>
+  <h2>The task is learnt. What happened to everything else?</h2>
   <table class="t small">
-    <tr><th>Same 661 examples, 300 steps</th><th class="num">Right calls, of 120</th><th class="num">General check, of 200</th><th class="num">Refusals, of 60</th></tr>
+    <tr><th>Run</th><th class="num">Right calls, of 120</th><th class="num">General check, of 200</th><th class="num">Refusals, of 60</th></tr>
     <tr><td>Base, no tuning</td><td class="num">3</td><td class="num">200</td><td class="num">60</td></tr>
-    <tr><td>Full fine-tuning, learning rate 0.0002</td><td class="num">64</td><td class="num">200</td><td class="num">60</td></tr>
-    <tr><td>Full fine-tuning, learning rate 0.001</td><td class="num">67</td><td class="num">132</td><td class="num">23</td></tr>
-    <tr><td>Rank-8 adapter, learning rate 0.002 (Lab 3.1)</td><td class="num">63</td><td class="num">162</td><td class="num">27</td></tr>
+    <tr><td>Full fine-tuning, learning rate 0.0002</td><td class="num">64</td><td class="num frag" data-frag="a">200</td><td class="num frag" data-frag="a">60</td></tr>
+    <tr><td>Full fine-tuning, learning rate 0.001</td><td class="num">67</td><td class="num frag" data-frag="b">132</td><td class="num frag" data-frag="b">23</td></tr>
+    <tr><td>Rank-8 adapter, learning rate 0.002</td><td class="num">63</td><td class="num frag" data-frag="c">162</td><td class="num frag" data-frag="c">27</td></tr>
   </table>
   <ul class="bullets small mt">
-    <li>Nothing in the tuning set rewards translating, counting or refusing</li>
-    <li>Same task score, very different damage: <b>how far the weights move</b> decides what is lost</li>
-    <li>Adapters are the usual first remedy: published comparisons find they forget less</li>
-    <li>A frozen base limits what <b>can</b> change, not what <b>does</b>: check after every run</li>
+    <li class="frag" data-frag="d"><dfn>Catastrophic forgetting</dfn>: training on one thing wears away what the examples never practise. How far the weights move decides how much</li>
+    <li class="frag" data-frag="e">An adapter is the usual first remedy, not a guarantee: freezing the base limits what <b>can</b> change, not what <b>does</b></li>
   </ul>
-  <aside class="notes"><p>The authors' runs on a processor, scored with the checks of Lab 4.2: the general-ability check (copy, count, compare, name a language, translate a word) and the refusal check (requests for a member's personal data). Full fine-tuning trains all 959,232 parameters; the adapter trains 16,384. At a learning rate of 0.001 full tuning learned the task as well as at 0.0002, and lost 68 general items and 37 refusals on the way, where the gentler run lost none: this is catastrophic forgetting, and the narrower the tuning set, the more of the model it leaves unprotected. The adapter is trained at a higher learning rate because it starts from zero, and it lost a lot too. Published comparisons at matched task scores find that adapters learn less and forget less than full fine-tuning (Biderman et al.), which is why an adapter is the usual first choice when forgetting matters. On this tiny model a gentle full run did better than a hasty adapter: at ten times the gentle run's learning rate, the adapter lost almost as many refusals as the aggressive full run (33 against 37), though fewer general items (38 against 68). The lesson that survives both: start with an adapter at a moderate learning rate, and measure what tuning was not meant to change. Day 4 adds replay, and the adapter can always be removed to give the base back.</p><p>Sources: Biderman et al., LoRA Learns Less and Forgets Less (2024); Kirkpatrick et al., Overcoming Catastrophic Forgetting in Neural Networks (2017).</p></aside>
+  <aside class="notes"><p>The four runs score alike on the task. Ask which of the three tuned runs lost most of its other abilities, and which lost nothing. Press 1: the gentle full run lost nothing. Press 2: the aggressive full run lost 68 general items and 37 refusals. Press 3: the adapter of Lab 3.1 lost a lot too. Press 4: the name, and the cause. Press 5: what an adapter does and does not protect.</p><p>The authors' runs on a processor, scored with the checks of Lab 4.2: the general-ability check (copy, count, compare, name a language, translate a word) and the refusal check (requests for a member's personal data). Nothing in the tuning set rewards any of these. Full fine-tuning trains all 959,232 parameters; the adapter trains 16,384, at a higher learning rate because it starts from zero.</p><p>Published comparisons at matched task scores find that adapters learn less and forget less than full fine-tuning (Biderman et al.), which is why an adapter is the usual first choice when forgetting matters. On this tiny model a gentle full run did better than a hasty adapter. The lesson that survives both: start with an adapter at a moderate learning rate, and after every run measure what tuning was not meant to change. Day 4 adds a second remedy, and the adapter can always be removed to give the base back.</p><p>Sources: Biderman et al., LoRA Learns Less and Forgets Less (2024); Kirkpatrick et al., Overcoming Catastrophic Forgetting in Neural Networks (2017).</p></aside>
 </section>
 
 <section class="slide" id="run-log" data-label="The run log" data-lo="LO3">
   <div class="kicker">What a run leaves behind</div>
-  <h2>An adapter without its run log cannot be reproduced</h2>
-  <pre class="code s" data-file="adapters/registry-16bit/run_log.json"><code class="language-json">{"tier": "tiny", "steps": 300, "lr": 0.002, "batch": 8, "schedule": "cosine", "seed": 310,
+  <h2>What would a colleague need to repeat this run?</h2>
+  <pre class="code s frag" data-frag="a" data-file="adapters/registry-16bit/run_log.json"><code class="language-json">{"tier": "tiny", "steps": 300, "lr": 0.002, "batch": 8, "schedule": "cosine", "seed": 310,
  "train_rows": 661, "val_rows": 120, "trainable": 16384, "seconds": 138,
  "curve": [{"step": 25, "train_loss": …, "val_loss": …}, …],
  "val": {"right": 63, "of": 120}}</code></pre>
   <ul class="bullets small mt">
-    <li>Beside it: the base and its precision, the tuning set (the dataset card), the code version</li>
-    <li>The capstone asks for run logs with timestamps in the repository</li>
+    <li class="frag" data-frag="b">Beside it: the base and its precision (16 or 4 bits), the dataset card, the code version</li>
+    <li class="frag" data-frag="b">The capstone asks for run logs with timestamps in the repository</li>
   </ul>
-  <aside class="notes"><p>The catalog's tools list offers an experiment tracker or a run log committed to the repository. The course uses the second: a JSON file beside the adapter. In a team, a tracker such as MLflow holds the same fields for many runs.</p></aside>
+  <aside class="notes"><p>Collect answers before you show the file. Press 1: the log, with the settings, the seed, the rows, both curves and the score. Press 2: what else must be kept.</p><p>The course commits a JSON file beside the adapter. In a team, an experiment tracker such as MLflow holds the same fields for many runs. An adapter without its run log cannot be reproduced.</p></aside>
 </section>
 
 <section class="slide" id="check-adapter" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>How many parameters train?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A base has 24 layers. You put a rank-8 adapter on the query and value projections of each layer; each is a 1,024 × 1,024 matrix. How many parameters train?</p>
+    <p class="lead">A base has 24 layers. You put a rank-8 adapter on the query and value matrices of each layer; each is 1,024 × 1,024. How many parameters train?</p>
     <div class="opts">
       <div class="opt" data-why="Counts one matrix of one layer: 8 × (1,024 + 1,024)">16,384</div>
       <div class="opt" data-why="Counts both matrices of a layer but forgets there are 24 layers">32,768</div>
       <div class="opt" data-ok>786,432</div>
       <div class="opt" data-why="Counts the full matrices, which are frozen: 48 × 1,024 × 1,024">50,331,648</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Each adapted matrix adds r × (d_in + d_out) = 8 × 2,048 = 16,384. There are 2 × 24 = 48 of them: 48 × 16,384 = 786,432.</div>
+    <div class="callout tip why"><b>Why.</b> Each matrix adds r × (d_in + d_out) = 8 × 2,048 = 16,384. There are 2 × 24 = 48 of them.</div>
   </div>
   <aside class="notes"><p>Answer: C. Follow-up: what happens to the count if the rank doubles? It doubles. If you add the other attention projections and the feed-forward matrices? It grows several times: targets are a larger lever on capacity than rank.</p></aside>
 </section>
@@ -202,74 +202,73 @@ for step in range(steps):
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="memory-arithmetic" data-label="Arithmetic" data-lo="LO3">
-  <div class="kicker">Do this before you rent anything</div>
-  <h2>Whether a model fits is arithmetic: parameters times bits</h2>
+  <div class="kicker">Weights in memory = parameters × bits ÷ 8</div>
+  <h2>How much memory does a model need, just to be loaded?</h2>
   <table class="t">
     <tr><th>Parameters</th><th class="num">16 bits</th><th class="num">4 bits</th></tr>
-    <tr><td>0.6 billion</td><td class="num">1.1 GB</td><td class="num">0.3 GB</td></tr>
-    <tr><td>1.7 billion</td><td class="num">3.2 GB</td><td class="num">0.8 GB</td></tr>
-    <tr><td>7 billion</td><td class="num">13.0 GB</td><td class="num">3.5 GB</td></tr>
-    <tr><td>27 billion</td><td class="num">50.3 GB</td><td class="num">13.4 GB</td></tr>
+    <tr><td>0.6 billion</td><td class="num frag" data-frag="a">1.1 GB</td><td class="num frag" data-frag="b">0.3 GB</td></tr>
+    <tr><td>1.7 billion</td><td class="num frag" data-frag="a">3.2 GB</td><td class="num frag" data-frag="b">0.8 GB</td></tr>
+    <tr><td>7 billion</td><td class="num frag" data-frag="a">13.0 GB</td><td class="num frag" data-frag="b">3.5 GB</td></tr>
+    <tr><td>27 billion</td><td class="num frag" data-frag="a">50.3 GB</td><td class="num frag" data-frag="b">13.4 GB</td></tr>
   </table>
-  <p class="small mt">Weights only. 16 bits is two bytes a weight. 4 bits is half a byte, plus here one 16-bit scale for every block of 64 weights.</p>
-  <aside class="notes"><p>Computed with the function participants write in Lab 3.2: n × bits ÷ 8 ÷ 2^30. The 4-bit column uses a simplified accounting of the per-block constants; real libraries compress those further. Ask: which of these can be loaded on the accelerator you have access to, and which only in 4 bits?</p></aside>
+  <p class="small mt frag" data-frag="c">Do this before you rent anything. The 4-bit column also counts one 16-bit scale for every block of 64 weights.</p>
+  <aside class="notes"><p>Ask for 7 billion parameters at 16 bits, by hand: two bytes a weight, 14 billion bytes, 13.0 GB. Press 1: the 16-bit column. Ask for the same model in 4 bits. Press 2: the 4-bit column. Press 3: why it is slightly more than a quarter.</p><p>Computed with the function participants write in Lab 3.2: n × bits ÷ 8 ÷ 2^30. The 4-bit column uses a simplified accounting of the per-block constants; real libraries compress those further. Ask: which of these can be loaded on the accelerator you have access to, and which only in 4 bits?</p></aside>
 </section>
 
 <section class="slide" id="weights-are-the-floor" data-label="The floor" data-lo="LO3">
-  <div class="kicker">Why "it fits" is not the end of it</div>
-  <h2>The weights are the floor; training adds three things on top</h2>
+  <div class="kicker">The weights fit</div>
+  <h2>Why can training still run out of memory?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Activations</h4><p class="small mb0">Kept for every token of every example in the batch, at every layer, for the backward pass. Grows with batch size × sequence length.</p></div>
-    <div class="card c-cyan"><h4>Adapter gradients</h4><p class="small mb0">Small: only A and B have them.</p></div>
-    <div class="card c-purple"><h4>Optimiser state</h4><p class="small mb0">Two more numbers for each trainable parameter with AdamW. Small for the same reason.</p></div>
+    <div class="card c-teal frag"><h4><dfn data-term="activations|activation">Activations</dfn></h4><p class="small mb0">Every layer's output for every token, kept to compute the gradients. Grows with batch size × length.</p></div>
+    <div class="card c-cyan frag"><h4>Adapter gradients</h4><p class="small mb0">Small: only A and B have them.</p></div>
+    <div class="card c-purple frag"><h4>Optimiser state</h4><p class="small mb0">Two more numbers for each weight that trains. Small too.</p></div>
   </div>
-  <div class="callout tip mt"><b>Out of memory with weights that fit?</b> Lower the batch size or the maximum length first. Gradient accumulation keeps the effective batch.</div>
-  <aside class="notes"><p>This is why a base can be served on an accelerator on which it cannot be trained, and why the hub tier trims sequences to a maximum length. With an adapter, the base's own gradients are not stored, but activations still are: they are needed to reach the adapter in early layers.</p></aside>
+  <div class="callout tip mt frag"><b>Out of memory?</b> Lower the batch size or the maximum length first.</div>
+  <aside class="notes"><p>Ask what else has to be in memory while a model trains. Press 1: activations, the large one. Press 2: the adapter's gradients. Press 3: the optimiser's numbers, two per weight with AdamW. Press 4: so what to change first. Gradient accumulation, several small batches before one step, keeps the effective batch.</p><p>This is why a base can be served on an accelerator on which it cannot be trained, and why the labs on a GPU trim sequences to a maximum length. With an adapter, the base's own gradients are not stored, but activations still are: they are needed to reach the adapter in early layers.</p></aside>
 </section>
 
 <section class="slide" id="what-4-bit-means" data-label="4 bits" data-lo="LO3">
-  <div class="kicker">Lab 3.2 · task 1</div>
+  <div class="kicker"><dfn data-term="quantisation|quantised|quantise">Quantisation</dfn>: store each weight in fewer bits</div>
   <h2>A 4-bit weight is one of 16 levels, times the scale of its block</h2>
   <pre class="code s" data-file="Lab 3.2"><code class="language-python">scale   = block.abs().max()                          # one number kept per block of 64 weights
 nearest = (block / scale - levels).abs().argmin()     # index of the closest of 16 levels: 4 bits
 rounded = levels[nearest] * scale                     # what the model computes with</code></pre>
   <ul class="bullets small mt">
-    <li>The 16 levels are not evenly spaced: they are denser near zero, where most weights of a trained network lie (the NF4 type)</li>
-    <li>Rounding is an error added to every weight. Whether it matters is an empirical question, per model and per task</li>
+    <li class="frag">The 16 levels lie closer together near zero, where most weights are (the NF4 type)</li>
+    <li class="frag">Rounding adds an error to every weight. Whether it matters is <b>measured</b>, per model and per task</li>
   </ul>
-  <aside class="notes"><p>On a GPU, bitsandbytes stores the 4-bit indices packed and converts them back in every forward pass. On a processor the course rounds the weights to the same 16 levels and leaves them in ordinary tensors: the effect on quality is real, the memory figure is computed rather than measured. The lab says so in its output.</p><p>Sources: Dettmers et al., QLoRA: Efficient Finetuning of Quantized LLMs (2023).</p></aside>
+  <aside class="notes"><p>Read the three lines of code; they are task 1 of Lab 3.2. Ask: with only 16 levels, where would you put them? Press 1: near zero. Ask whether rounding will hurt the assistant. Press 2: nobody can say without measuring.</p><p>On a GPU, bitsandbytes stores the 4-bit indices packed and converts them back in every forward pass. On a processor the course rounds the weights to the same 16 levels and leaves them in ordinary tensors: the effect on quality is real, the memory figure is computed rather than measured. The lab says so in its output.</p><p>Sources: Dettmers et al., QLoRA: Efficient Finetuning of Quantized LLMs (2023).</p></aside>
 </section>
 
 <section class="slide" id="qlora-arrangement" data-label="The arrangement" data-lo="LO3">
-  <div class="kicker">Training on a quantised base</div>
+  <div class="kicker">Training on a quantised base: <dfn>QLoRA</dfn></div>
   <h2>The base is rounded and frozen; the adapter trains in full precision</h2>
   <div class="flow">
     <div class="step c-navy"><b>4-bit base</b>frozen, rounded</div>
     <div class="arrow">+</div>
-    <div class="step c-teal"><b>Adapter</b>full precision, trainable</div>
+    <div class="step c-teal"><b>Adapter</b>not rounded, trains</div>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>Loss</b>on the assistant's turn</div>
   </div>
   <ul class="bullets small mt">
-    <li>Gradients pass through the rounded weights to the adapter; the rounded weights never change</li>
-    <li>The adapter learns the task <b>and</b> part of what rounding lost</li>
-    <li>So the adapter belongs to its base at that precision: serve it on the base it was trained on</li>
+    <li class="frag">The adapter learns the task <b>and</b> part of what rounding lost</li>
+    <li class="frag">So serve it on the base it was trained on, at that precision</li>
   </ul>
-  <aside class="notes"><p>The last bullet is the stretch of Lab 3.2: load the 4-bit adapter on the 16-bit base and score it. In the course's rerun of the lab (63 of 120 on its own base, the same as the supplied run on the next slide) the 4-bit adapter scored 64 on the 16-bit base: nothing lost here. Do not generalise from a model this small; measure the pair you will serve.</p><p>Sources: Dettmers et al., QLoRA (2023).</p></aside>
+  <aside class="notes"><p>Gradients pass through the rounded weights to the adapter; the rounded weights never change. Ask what the adapter learns besides the task. Press 1: it also corrects for the rounding. Ask on which base you may then serve it. Press 2: its own.</p><p>The stretch of Lab 3.2 tests the last line: load the 4-bit adapter on the 16-bit base and score it. In the course's rerun of the lab the 4-bit adapter scored 63 of 120 on its own base and 64 on the 16-bit base: nothing lost here. Do not generalise from a model this small; measure the pair you will serve.</p><p>Sources: Dettmers et al., QLoRA (2023).</p></aside>
 </section>
 
 <section class="slide" id="sixteen-against-four" data-label="16 against 4" data-lo="LO3">
-  <div class="kicker">Lab 3.2 · task 4</div>
-  <h2>The same adapter on two bases</h2>
+  <div class="kicker">The same adapter settings, two bases</div>
+  <h2>What do 4 bits save, and what do they cost?</h2>
   <table class="t">
     <tr><th></th><th class="num">16-bit base</th><th class="num">4-bit base</th></tr>
-    <tr><td>Base weights (course model)</td><td class="num">1.83 MB</td><td class="num">0.77 MB</td></tr>
     <tr><td>Untrained, valid calls of 120</td><td class="num">3</td><td class="num">3</td></tr>
-    <tr><td>Final validation loss</td><td class="num">0.0524</td><td class="num">0.0534</td></tr>
-    <tr><td>Validation requests right, of 120</td><td class="num">63</td><td class="num">63</td></tr>
+    <tr><td>Final validation loss</td><td class="num">0.0524</td><td class="num frag" data-frag="a">0.0534</td></tr>
+    <tr><td>Validation requests right, of 120</td><td class="num">63</td><td class="num frag" data-frag="a">63</td></tr>
+    <tr><td>Base weights (course model)</td><td class="num">1.83 MB</td><td class="num frag" data-frag="b">0.77 MB</td></tr>
   </table>
-  <div class="callout note mt small"><b>Why not 4 to 1?</b> The embedding table stays at 16 bits, and in a model this small it is a large share. In a model of billions of parameters the linear layers dominate and the ratio approaches the arithmetic.</div>
-  <aside class="notes"><p>The supplied runs: 63 of 120 on the 16-bit base, 63 on the 4-bit base. One run each, one seed: a difference of a few requests in 120 is inside the noise of a run, and Day 4's paired comparison is the tool for deciding it. On a GPU a 4-bit base also trains somewhat slower, because the weights are converted in every forward pass; on a processor here nothing is packed, so time does not differ for that reason.</p></aside>
+  <div class="callout note mt small frag" data-frag="c"><b>Why not 4 to 1?</b> The table of token vectors stays at 16 bits, and in a model this small it is a large share.</div>
+  <aside class="notes"><p>Ask how many requests the 4-bit base will lose. Press 1: none here. Ask for its size, from 1.83 MB. Press 2: 0.77, less than half but not a quarter. Ask why. Press 3: the embedding table; in a model of billions of parameters the other layers dominate and the ratio approaches the arithmetic.</p><p>The supplied runs of Lab 3.2: one run each, one seed. A difference of a few requests in 120 would be inside the noise of a run, and Day 4's comparison is the tool for deciding it. On a GPU a 4-bit base also trains somewhat slower, because the weights are converted in every forward pass; on a processor here nothing is packed, so time does not differ for that reason.</p></aside>
 </section>
 
 <section class="slide" id="check-memory" data-lo="LO3">
@@ -283,13 +282,13 @@ rounded = levels[nearest] * scale                     # what the model computes 
       <div class="opt" data-why="Confuses the adapter's size with the base's: the base must still be in memory to compute anything">Either: only the adapter needs memory, and it is tiny</div>
       <div class="opt" data-why="Ignores quantisation: 3.5 GB of weights is well inside 16 GB">It cannot be done on this accelerator</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Weights are the floor. Training needs headroom for activations, which grow with batch size and sequence length; 4 bits leaves it, 16 bits does not.</div>
+    <div class="callout tip why"><b>Why.</b> Weights are the floor. Training needs headroom for activations: 4 bits leaves it, 16 bits does not.</div>
   </div>
-  <aside class="notes"><p>Answer: B. This kind of item is in the supervised exit check: memory arithmetic without assistance. Have participants do one more by hand: 1.7 billion parameters at 16 bits.</p></aside>
+  <aside class="notes"><p>Answer: B. Memory arithmetic is worth doing without assistance: have participants do one more by hand, 1.7 billion parameters at 16 bits.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>Tasks 1 and 2 need no training; start the run of task 3 and discuss the arithmetic table while it trains. On the hub tier the 4-bit load needs bitsandbytes and a GPU; without one the lab takes the course model. Supplied state: the 16-bit run log and the untrained base at both precisions in data/reference.</p></aside>
+  <aside class="notes"><p>Tasks 1 and 2 need no training; start the run of task 3 and discuss the arithmetic table while it trains. On a GPU the 4-bit load needs bitsandbytes; without a GPU the lab takes the course model. Supplied state: the 16-bit run log and the untrained base at both precisions in data/reference.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -297,48 +296,51 @@ rounded = levels[nearest] * scale                     # what the model computes 
 
 <section class="slide" id="settings-ranked" data-label="Settings" data-lo="LO3">
   <div class="kicker">Where to spend your runs</div>
-  <h2>A few settings decide the run; most can stay at a sensible value</h2>
+  <h2>Six settings. Which two would you test first?</h2>
+  <p class="small">A <dfn data-term="sweep|swept">sweep</dfn> trains once for each combination of settings and compares the scores.</p>
   <table class="t small">
     <tr><th>Setting</th><th>What it does</th><th>Today</th></tr>
-    <tr><td><b>Learning rate</b></td><td>The size of each step. Too low: nothing moves. Too high: the loss jumps or diverges</td><td>swept</td></tr>
-    <tr><td><b>Steps</b></td><td>How long. Read from the validation curve, not guessed</td><td>fixed at 300</td></tr>
-    <tr><td><b>Rank</b></td><td>The capacity of the adapter, and its size</td><td>swept</td></tr>
-    <tr><td>Target modules</td><td>Which matrices get an adapter</td><td>query and value, fixed</td></tr>
-    <tr><td>Alpha</td><td>The scale of the update; tied to the rank</td><td>2 × rank</td></tr>
-    <tr><td>Batch, warm-up, schedule</td><td>Stability of the steps</td><td>8, 6%, cosine</td></tr>
+    <tr><td>Target matrices</td><td>Which matrices get an adapter</td><td class="frag" data-frag="a">query and value</td></tr>
+    <tr><td>Learning rate</td><td>Size of each step. Too low: nothing moves. Too high: the loss jumps</td><td class="frag" data-frag="a"><b>swept</b></td></tr>
+    <tr><td>Alpha</td><td>Scale of the adapter's change</td><td class="frag" data-frag="a">2 × rank</td></tr>
+    <tr><td>Rank</td><td>Capacity of the adapter, and its size</td><td class="frag" data-frag="a"><b>swept</b></td></tr>
+    <tr><td>Steps</td><td>How long it trains</td><td class="frag" data-frag="a">300</td></tr>
+    <tr><td>Batch and <dfn>schedule</dfn></td><td>Examples a step; how the step size changes over the run</td><td class="frag" data-frag="a">8; up, then down</td></tr>
   </table>
-  <aside class="notes"><p>The order of the top three is the order to explore them in. Alpha and the learning rate do related jobs; change one at a time. Dropout on the adapter is left at zero in the course: with a few hundred examples and a short schedule, stopping in time does the regularising.</p></aside>
+  <aside class="notes"><p>Read the six rows and take a vote for two. Press 1: today's values; the learning rate and the rank are swept, the rest keep a sensible value.</p><p>The order to explore them in: learning rate, then steps (read from the validation curve, not guessed), then rank. Alpha and the learning rate do related jobs; change one at a time. The schedule warms up over the first 6% of the steps and then decays along a cosine. Dropout on the adapter is left at zero in the course: with a few hundred examples and a short run, stopping in time is enough.</p></aside>
 </section>
 
 <section class="slide" id="sweep-table" data-label="The sweep" data-lo="LO3">
-  <div class="kicker">Lab 3.3 · task 1</div>
-  <h2>Eight supplied runs, one cell missing</h2>
+  <div class="kicker">Eight supplied runs, one cell missing</div>
+  <h2>Which setting moves the score more?</h2>
   <table class="t">
-    <tr><th>Validation right, of 120</th><th class="num">lr 0.0002</th><th class="num">lr 0.002</th><th class="num">lr 0.02</th><th class="num">Trainable</th></tr>
-    <tr><td>Rank 2</td><td class="num">7</td><td class="num">64</td><td class="num">65</td><td class="num">4,096</td></tr>
-    <tr><td>Rank 8</td><td class="num">21</td><td class="num">63</td><td class="num">61</td><td class="num">16,384</td></tr>
-    <tr><td>Rank 32</td><td class="num">55</td><td class="num"><b>?</b></td><td class="num">6</td><td class="num">65,536</td></tr>
+    <tr><th>Validation right, of 120</th><th class="num">Learning rate 0.0002</th><th class="num">0.002</th><th class="num">0.02</th></tr>
+    <tr><td>Rank 2</td><td class="num">7</td><td class="num">64</td><td class="num">65</td></tr>
+    <tr><td>Rank 8</td><td class="num">21</td><td class="num">63</td><td class="num">61</td></tr>
+    <tr><td>Rank 32</td><td class="num">55</td><td class="num"><b>?</b></td><td class="num">6</td></tr>
   </table>
-  <p class="small mt">Read it by column, then by row. Which setting moves the score more?</p>
-  <aside class="notes"><p>Each cell is one run of 300 steps on the course model, one seed. By column: at the lowest learning rate ranks 2 and 8 barely move in 300 steps (7 and 21 right) while rank 32 already reaches 55; at the highest, rank 32 breaks (6). By row: once the learning rate is in range, the ranks are within a few requests of each other. The learning rate moves the score far more than the rank, and the two interact: a higher rank gets by with a lower learning rate and breaks earlier at a high one. Participants predict the missing cell from its neighbours before running it; the course's run of that cell scored 62.</p></aside>
+  <ul class="bullets small mt">
+    <li class="frag"><b>The learning rate.</b> Rank 2 goes from 7 to 64 along its row; at 0.002 the ranks are one request apart</li>
+    <li class="frag"><b>They interact:</b> rank 32 learns at a lower rate, and breaks at a high one</li>
+  </ul>
+  <aside class="notes"><p>Give the room a minute to read along the rows, then down the columns. Press 1: the answer. Ask what is odd about rank 32. Press 2: the interaction. Ask for a written guess of the missing cell; Lab 3.3 runs it, so do not give the answer here.</p><p>Each cell is one run of 300 steps on the course model, one seed. For after the lab: the course's run of the missing cell scored 62.</p></aside>
 </section>
 
-<section class="slide" id="noise-in-a-sweep" data-label="Noise" data-lo="LO3">
-  <div class="kicker">How much of the table is real?</div>
-  <h2>One run per cell, one seed: a few requests in 120 is not a difference</h2>
+<section class="slide" id="noise-in-a-sweep" data-label="65 or 63" data-lo="LO3">
+  <div class="kicker">One run per cell, one seed</div>
+  <h2>Is a run with 65 right better than one with 63?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The same setting and seed, run twice here: 63 and 64 of 120</li>
-      <li>A sweep read to the last digit chooses noise</li>
-      <li>The honest table has several seeds per cell, or an interval</li>
+      <li class="frag" data-frag="a"><b>The table cannot say.</b> The same setting, run twice here, scored 63 and 64</li>
+      <li class="frag" data-frag="a">An honest table has several seeds per cell, or an interval</li>
     </ul>
-    <div class="card c-teal"><h4>The lab's rule</h4><p class="small mb0">The highest validation score; among runs within 4 requests of the best, the one with the fewest trainable parameters. Chosen: <b>rank 2 at 0.02</b>, 65 of 120.</p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>So choose by a rule</h4><p class="small mb0">Among runs <b>within 4 requests of the best</b>, take the one with the fewest parameters to train.</p></div>
   </div>
-  <aside class="notes"><p>The rule is written before the table is read; that is what makes it a rule. "Within 4" is a judgement about noise on 120 requests, and two sources of that noise can be measured here: rank 8 at 0.002 with seed 310 scored 63 in the supplied run and 64 when the solution notebook of Lab 3.1 ran it again on the same laptop, because the order of a processor's arithmetic is not fixed between runs; and a score near 60 of 120 has a standard error of about 5 requests from the choice of the 120 requests alone. A participant may defend a different margin. What is not defensible is choosing a cell because it is one request ahead.</p></aside>
+  <aside class="notes"><p>Take a vote. Press 1: a few requests in 120 is not a difference; a sweep read to the last digit chooses noise. Ask how you would choose, then. Press 2: the lab's rule, written before the table is read; that is what makes it a rule.</p><p>"Within 4" is a judgement about noise on 120 requests, and two sources of that noise can be measured here: rank 8 at 0.002 with seed 310 scored 63 in the supplied run and 64 when the solution notebook of Lab 3.1 ran it again on the same laptop, because the order of a processor's arithmetic is not fixed between runs; and a score near 60 of 120 has a standard error of about 5 requests from the choice of the 120 requests alone. A participant may defend a different margin. What is not defensible is choosing a cell because it is one request ahead. For after the lab: the rule chooses rank 2 at 0.02, with 65 of 120.</p></aside>
 </section>
 
 <section class="slide" id="choose-on-validation" data-label="Validation" data-lo="LO3">
-  <div class="kicker">The discipline</div>
+  <div class="kicker">Three sets, three uses</div>
   <h2>Choose on validation requests; the test set stays closed until Day 4</h2>
   <div class="flow">
     <div class="step c-teal"><b>Tuning set</b>661 · the adapter learns from it</div>
@@ -347,54 +349,54 @@ rounded = levels[nearest] * scale                     # what the model computes 
     <div class="arrow">→</div>
     <div class="step c-coral"><b>Test</b>400 · opened once, to report</div>
   </div>
-  <div class="callout tip mt"><b>Choosing is fitting.</b> A test set used to pick a setting has been fitted to, by you. Its score no longer says how the chosen model does on new requests.</div>
-  <aside class="notes"><p>The three sets were split by company on Day 1's data preparation, so that no company's requests are on both sides; yesterday's overlap report checked the tuning set against the test set. Nine cells chosen on 120 validation requests already overfit validation a little, which is one more reason for the margin rule.</p></aside>
+  <div class="callout tip mt frag"><b>Choosing is fitting.</b> A score that a setting was chosen on is too kind to it. It no longer says how the model does on new requests.</div>
+  <aside class="notes"><p>Ask: what would the test score mean if we chose between our nine runs on the test set? Press 1: the answer.</p><p>The three sets were split by company, so that no company's requests are on both sides; yesterday's overlap report checked the tuning set against the test set. Nine cells chosen on 120 validation requests already overfit validation a little, which is one more reason for the margin rule.</p></aside>
 </section>
 
 <section class="slide" id="rank-is-a-cost" data-label="Rank" data-lo="LO3">
-  <div class="kicker">Lab 3.3 · stretch</div>
-  <h2>Rank is a cost first, a quality setting second</h2>
+  <div class="kicker">Parameters that train</div>
+  <h2>Sixteen times the parameters: what should rank 32 have to show?</h2>
   <div class="bars">
-    <div class="row"><span>Rank 2 · 4,096 parameters</span><div class="bar c-teal" style="--w:54%"></div><span class="val">best 65 of 120</span></div>
-    <div class="row"><span>Rank 8 · 16,384 parameters</span><div class="bar c-cyan" style="--w:53%"></div><span class="val">best 63 of 120</span></div>
-    <div class="row"><span>Rank 32 · 65,536 parameters</span><div class="bar c-purple" style="--w:52%"></div><span class="val">best 62 of 120</span></div>
+    <div class="row"><span>Rank 2 · best 65 of 120</span><div class="bar c-teal" style="--w:6%"></div><span class="val">4,096</span></div>
+    <div class="row"><span>Rank 8 · best 63 of 120</span><div class="bar c-cyan" style="--w:25%"></div><span class="val">16,384</span></div>
+    <div class="row"><span>Rank 32 · you predict</span><div class="bar c-purple" style="--w:100%"></div><span class="val">65,536</span></div>
   </div>
-  <p class="small mt">Best score of each rank over the learning rates, the missing cell included. From rank 2 to rank 32: sixteen times the parameters for 3 fewer requests of 120, which is inside the noise.</p>
-  <aside class="notes"><p>More rank means more memory in training, a larger file for each adapter and more to load for each task on a shared server. Buy it when the validation score pays for it, and say what it paid.</p></aside>
+  <p class="small mt frag"><b>A gain larger than the noise.</b> Rank costs memory in training, a larger file, and more to load for each task. Buy it when the score pays for it.</p>
+  <aside class="notes"><p>The bars are the cost; the scores are the best of each rank in the supplied runs. Ask the heading's question. Press 1: more than 4 requests above the best small adapter, by the rule of the lab.</p><p>For after the lab, whose stretch plots this: with the missing cell included, the best score of rank 32 is 62 of 120, so sixteen times the parameters bought 3 fewer requests than rank 2, which is inside the noise.</p></aside>
 </section>
 
 <section class="slide" id="budget-a-sweep" data-label="Budget" data-lo="LO3">
   <div class="kicker">Before you launch one</div>
-  <h2>A sweep has a budget, and data usually beats it</h2>
+  <h2>Six settings, five values each: how many runs is the full grid?</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">15,625</div><div class="lbl">runs in a grid of six settings at five values each</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">15,625</div><div class="lbl">runs: 5 to the power 6</div></div>
     <ul class="bullets small">
-      <li>Fix what one small sweep and the literature already tell you: targets, schedule, batch</li>
-      <li>Sweep the learning rate first, then the rank</li>
-      <li>Then spend the remaining hours on the data: one more source of corrections moves more than a fourth learning rate</li>
+      <li class="frag" data-frag="b">So fix what others have settled: matrices, schedule, batch</li>
+      <li class="frag" data-frag="b">Sweep the learning rate first, then the rank</li>
+      <li class="frag" data-frag="c"><b>Then spend the hours on the data:</b> more corrections usually move more than a fourth learning rate</li>
     </ul>
   </div>
-  <aside class="notes"><p>5 to the power 6. The point is proportion: yesterday was a full day on data, today's sweep is one session. In the capstone the rubric gives data quality 25 points and training 15.</p></aside>
+  <aside class="notes"><p>Ask for the number. Press 1: the count. Ask what to do instead. Press 2: fix most, sweep two. Ask where the next day of work should go. Press 3: the data.</p><p>The point is proportion: yesterday was a full day on data, today's sweep is one session. In the capstone the rubric gives data quality 25 points and training 15.</p></aside>
 </section>
 
 <section class="slide" id="check-sweep" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Which run do you ship?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">On 120 validation requests: rank 8 scores 101, rank 32 scores 102, rank 64 scores 100. Each is one run. Which do you choose, and on what ground?</p>
+    <p class="lead">On 120 validation requests: rank 8 scores 101, rank 32 scores 102, rank 64 scores 100. Each is one run. Which do you choose, and why?</p>
     <div class="opts">
       <div class="opt" data-ok>Rank 8: the three cannot be told apart, and it is the cheapest</div>
       <div class="opt" data-why="Reads a difference of one request in 120 as real, and pays four times the parameters for it">Rank 32: it has the highest score</div>
       <div class="opt" data-why="Assumes capacity is quality, against the scores in front of you">Rank 64: more capacity is safer</div>
       <div class="opt" data-why="Uses the test set to choose, which spends it">Whichever scores best on the test set</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Differences of one or two requests are inside the noise of a single run. Among runs that cannot be told apart, take the cheapest, and say so.</div>
+    <div class="callout tip why"><b>Why.</b> Differences of one or two requests are inside the noise of a single run. Among equals take the cheapest, and say so.</div>
   </div>
   <aside class="notes"><p>Answer: A. If someone argues for more seeds instead, they are right too: that is the better answer when there is time, and the same rule then applies to the means.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>The supplied sweep is the course model's on every tier. Task 2 has no code: insist on a written prediction before the run starts. On the hub tier the missing setting is run on the participant's base and compared with their own Lab 3.1 run, not with the supplied table. Supplied state: data/reference/d3_3_sweep.json.</p></aside>
+  <aside class="notes"><p>The supplied sweep is the course model's on every machine. Task 2 has no code: insist on a written prediction before the run starts. On a GPU the missing setting is run on the participant's base and compared with their own Lab 3.1 run, not with the supplied table. Supplied state: data/reference/d3_3_sweep.json. At the end give the course's results: 62 for the missing cell, and rank 2 at 0.02 by the rule.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -402,26 +404,27 @@ rounded = levels[nearest] * scale                     # what the model computes 
 
 <section class="slide" id="what-distillation-is" data-label="Distillation" data-lo="LO3">
   <div class="kicker">The fourth lever of Day 1</div>
-  <h2>Distillation: the student learns from the teacher's answers</h2>
+  <h2>In distillation, what does the student see of its teacher?</h2>
   <div class="flow">
     <div class="step c-purple"><b>Teacher</b>a larger model, prompted</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Verifier</b>schema and rules (Lab 2.2)</div>
+    <div class="step c-cyan"><b>Verifier</b>schema and rules</div>
     <div class="arrow">→</div>
     <div class="step c-teal"><b>Filtered calls</b>841 examples</div>
     <div class="arrow">→</div>
     <div class="step c-navy"><b>Student</b>the small model with an adapter</div>
   </div>
   <ul class="bullets small mt">
-    <li>Here the student sees only the teacher's final outputs: the same training as any other tuning set</li>
-    <li>What is distilled is one <b>behaviour</b>, on one kind of request; the student does not become the teacher</li>
+    <li class="frag"><b>Here, only its final answers:</b> the same training as any other tuning set</li>
+    <li class="frag"><b>The classic form</b> uses the teacher's <dfn>logits</dfn>, its scores for every possible next token: richer, but you need the teacher's weights and the same vocabulary</li>
+    <li class="frag">Either way one <b>behaviour</b> passes over; the student does not become the teacher</li>
   </ul>
-  <aside class="notes"><p>The classic form of distillation trains the student on the teacher's output probabilities; that needs access to them and the same vocabulary. With hosted teachers and tool calls, training on verified outputs is the practical form, and the only difference from Day 2's other sources is who wrote the label.</p><p>Sources: Hinton, Vinyals and Dean, Distilling the Knowledge in a Neural Network (2015).</p></aside>
+  <aside class="notes"><p>Walk the flow and ask the heading's question. Press 1: the answers that passed the verifier. Ask what else a teacher could give, if you could look inside it. Press 2: its scores for every token. Press 3: what distillation does not do.</p><p>With hosted teachers and tool calls, training on verified outputs is the practical form, and the only difference from Day 2's other sources is who wrote the label.</p><p>Sources: Hinton, Vinyals and Dean, Distilling the Knowledge in a Neural Network (2015).</p></aside>
 </section>
 
 <section class="slide" id="two-sets-compared" data-label="Two sets" data-lo="LO3">
-  <div class="kicker">Lab 3.4 · task 1</div>
-  <h2>Few labels from people, or many from a model</h2>
+  <div class="kicker">Two training sets for one adapter</div>
+  <h2>Few labels from people, or many from a model?</h2>
   <table class="t small">
     <tr><th></th><th class="num">Staff corrections</th><th class="num">Teacher, filtered</th></tr>
     <tr><td>Examples</td><td class="num">92</td><td class="num">841</td></tr>
@@ -429,62 +432,60 @@ rounded = levels[nearest] * scale                     # what the model computes 
     <tr><td>Escalations</td><td class="num">27</td><td class="num">107</td></tr>
     <tr><td>Two registration numbers</td><td class="num">21</td><td class="num">109</td></tr>
     <tr><td>Arabic-Indic digits</td><td class="num">17</td><td class="num">129</td></tr>
-    <tr><td>Wrong labels (answer key)</td><td class="num">0</td><td class="num">16</td></tr>
+    <tr><td>Wrong labels (answer key)</td><td class="num frag" data-frag="a">0</td><td class="num frag" data-frag="a">16</td></tr>
   </table>
-  <p class="small mt">The corrections sit where the assistant failed, because that is why the desk corrected them. The teacher's set has the mix of real requests.</p>
-  <aside class="notes"><p>A request can be in more than one slice. The corrections are the 92 that survived yesterday's cleaning. The wrong teacher labels are the ones the verifier could not see: valid, consistent with the request, and wrong.</p></aside>
+  <p class="small mt frag" data-frag="b">The corrections sit where the assistant failed: that is why the desk corrected them. The teacher's set has the mix of real requests.</p>
+  <aside class="notes"><p>Ask which set the room would train on, and what they would want to know first. Press 1: how many labels are wrong. Then ask why plain requests are a third of one set and most of the other. Press 2: how each set came about.</p><p>A request can be in more than one row. The corrections are the 92 that survived yesterday's cleaning. The wrong teacher labels are the ones the verifier could not see: valid, consistent with the request, and wrong. Task 1 of Lab 3.4 counts both sets.</p></aside>
 </section>
 
-<section class="slide" id="short-schedule" data-label="Short schedule" data-lo="LO3">
-  <div class="kicker">Lab 3.4 · task 2</div>
-  <h2>A short schedule is enough for one consistent behaviour</h2>
+<section class="slide" id="short-schedule" data-label="How long" data-lo="LO3">
+  <div class="kicker">841 teacher calls, the morning's settings</div>
+  <h2>This morning's run took 300 steps. How many does this one need?</h2>
   <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">200 steps</div><div class="lbl">on 841 teacher calls: validation loss 0.0694 → 0.0519 in 69 s</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">200 steps</div><div class="lbl">validation loss 0.0694 → 0.0519, in 69 s</div></div>
     <ul class="bullets small">
-      <li>Many consistent examples of the same decision: the student needs few passes</li>
-      <li>Longer schedules buy memorisation of individual labels, the wrong ones included</li>
-      <li>The course's promise holds: a short run on a free runtime</li>
+      <li class="frag" data-frag="b">Many consistent examples of the same decision need few passes</li>
+      <li class="frag" data-frag="b">Training longer learns single labels by heart, the wrong ones included</li>
     </ul>
   </div>
-  <aside class="notes"><p>Same adapter, same learning rate as the morning; only the data and the number of steps changed. If a participant's run is still improving at the last point of the curve, let them say so rather than extend it: the comparison in task 3 is made at this budget.</p></aside>
+  <aside class="notes"><p>Ask for a guess: more steps or fewer, with nine times the corrections' examples? Press 1: fewer were enough. Press 2: why, and what more steps would do.</p><p>Same adapter, same learning rate as the morning; only the data and the number of steps changed. This is task 2 of Lab 3.4. If a participant's run is still improving at the last point of the curve, let them say so rather than extend it: the comparison in task 3 is made at this budget.</p></aside>
 </section>
 
 <section class="slide" id="slices-compared" data-label="By slice" data-lo="LO3">
-  <div class="kicker">Lab 3.4 · task 3</div>
-  <h2>Compare by slice, and count the requests in each slice first</h2>
+  <div class="kicker">One kind of request at a time: a <dfn>slice</dfn></div>
+  <h2>In which slice would you trust a difference least?</h2>
   <table class="t small">
     <tr><th>Validation slice</th><th class="num">Requests</th><th class="num">Corrections only</th><th class="num">Distilled</th></tr>
-    <tr><td>Plain</td><td class="num">71</td><td class="num">31</td><td class="num">34</td></tr>
-    <tr><td>Escalation</td><td class="num">19</td><td class="num">19</td><td class="num">19</td></tr>
-    <tr><td>Two registration numbers</td><td class="num">12</td><td class="num">3</td><td class="num">3</td></tr>
-    <tr><td>Arabic-Indic digits</td><td class="num">22</td><td class="num">7</td><td class="num">7</td></tr>
-    <tr class="hl"><td>All</td><td class="num">120</td><td class="num">59</td><td class="num">62</td></tr>
+    <tr><td>Plain</td><td class="num">71</td><td class="num frag" data-frag="b">31</td><td class="num frag" data-frag="b">34</td></tr>
+    <tr><td>Escalation</td><td class="num">19</td><td class="num frag" data-frag="b">19</td><td class="num frag" data-frag="b">19</td></tr>
+    <tr><td>Two registration numbers</td><td class="num">12</td><td class="num frag" data-frag="b">3</td><td class="num frag" data-frag="b">3</td></tr>
+    <tr><td>Arabic-Indic digits</td><td class="num">22</td><td class="num frag" data-frag="b">7</td><td class="num frag" data-frag="b">7</td></tr>
+    <tr><td>All</td><td class="num">120</td><td class="num frag" data-frag="b">59</td><td class="num frag" data-frag="b">62</td></tr>
   </table>
-  <div class="callout note mt small"><b>A slice of 12 requests moves by 8 points for each request.</b> The table says where to look, not how large a difference is.</div>
-  <aside class="notes"><p>In the course's runs the 841 teacher calls beat the 92 corrections by 3 requests of 120 (62 against 59), all of them plain requests: one run each, so this is not a difference the table can claim. Both adapters learn to escalate (19 of 19); both stay weak on requests with two registration numbers (3 of 12) and on Arabic-Indic digits (7 of 22), where the course model's misses are mostly a registration number copied wrong. The corrections-only adapter was trained for 300 steps on 92 examples.</p></aside>
+  <div class="callout note mt small frag" data-frag="c"><b>In a slice of 12, one request is 8 points.</b> The table says where to look, not how large a difference is.</div>
+  <aside class="notes"><p>Read the sizes first and ask the heading's question; the smallest slice, 12 requests. Press 1: the scores of the two adapters. Ask whether the distilled one is better. Press 2: how to read a table like this.</p><p>In the course's runs the 841 teacher calls beat the 92 corrections by 3 requests of 120 (62 against 59), all of them plain requests: one run each, so this is not a difference the table can claim. Both adapters learn to escalate (19 of 19); both stay weak on requests with two registration numbers (3 of 12) and on Arabic-Indic digits (7 of 22), where the course model's misses are mostly a registration number copied wrong. The corrections-only adapter was trained for 300 steps on 92 examples. A request can be in two slices. This is task 3 of Lab 3.4.</p></aside>
 </section>
 
-<section class="slide" id="student-copies" data-label="Copied errors" data-lo="LO3">
-  <div class="kicker">Lab 3.4 · task 4</div>
-  <h2>What the verifier let through, the student can learn</h2>
-  <div class="cols cols-3 mid">
-    <div class="stat center"><div class="big">16</div><div class="lbl">wrong labels among the 841 kept (1.9%)</div></div>
-    <div class="stat center"><div class="big">0</div><div class="lbl">of those requests the student answers with the teacher's wrong call</div></div>
-    <div class="stat center"><div class="big">6</div><div class="lbl">it answers correctly although its label was wrong</div></div>
+<section class="slide" id="student-copies" data-label="The wrong labels" data-lo="LO3">
+  <div class="kicker">What the verifier let through</div>
+  <h2>16 of the 841 labels are wrong. Does the student repeat them?</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center frag" data-frag="a"><div class="big">0 of 16</div><div class="lbl">answered with the teacher's wrong call</div></div>
+    <div class="stat center frag" data-frag="b"><div class="big">6 of 16</div><div class="lbl">answered correctly, although the label was wrong</div></div>
   </div>
-  <div class="callout warn mt"><b>A scattered error is outvoted. A systematic one is the lesson.</b> If the teacher is wrong every time on one kind of request, the student learns exactly that.</div>
-  <aside class="notes"><p>In the course's run the student repeats none of the 16 wrong calls and answers 6 of those requests correctly: the errors are scattered over kinds of request, and the other 825 labels outvote them. The remaining 10 it gets wrong in its own way. In a real project there is no answer key: the equivalent check is to audit the student's errors on validation requests and ask, for each, whether the teacher makes the same one.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>A scattered error is outvoted. A systematic one is the lesson.</b> A teacher that is wrong every time on one kind of request teaches exactly that.</div>
+  <aside class="notes"><p>Take a vote: all 16, some, or none? Press 1: none. Press 2: six it even gets right. Ask when it would have copied the error. Press 3: when the error is systematic.</p><p>The errors are scattered over kinds of request, and the other 825 labels outvote them. The remaining 10 the student gets wrong in its own way. In a real project there is no answer key: the equivalent check is to audit the student's errors on validation requests and ask, for each, whether the teacher makes the same one. This is task 4 of Lab 3.4.</p></aside>
 </section>
 
-<section class="slide" id="when-not-to-distil" data-label="When not" data-lo="LO3">
-  <div class="kicker">Three questions before you distil</div>
-  <h2>Distillation needs a better teacher, usable outputs and data that may be sent</h2>
+<section class="slide" id="when-not-to-distil" data-label="Before you distil" data-lo="LO3">
+  <div class="kicker">When distillation is the wrong lever</div>
+  <h2>What would make you decide not to distil?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Is the teacher better?</h4><p class="small mb0">On this behaviour, measured on the same requests (Lab 1.1). A teacher that fails the same way has nothing to teach.</p></div>
-    <div class="card c-coral"><h4>May its outputs train a model?</h4><p class="small mb0">The licence of an open-weight teacher, or the terms of a hosted one. Record them in the same licence line as the base model's.</p></div>
-    <div class="card c-purple"><h4>May the requests reach it?</h4><p class="small mb0">Restricted requests may not go to a hosted teacher. Run the teacher on your own servers, or label synthetic and masked requests.</p></div>
+    <div class="card c-teal frag"><h4>The teacher is no better</h4><p class="small mb0">Measure it on this behaviour, on the same requests. One that fails the same way has nothing to teach.</p></div>
+    <div class="card c-coral frag"><h4>Its outputs may not train a model</h4><p class="small mb0">Read the teacher's licence, or the provider's terms, and record them in the licence line.</p></div>
+    <div class="card c-purple frag"><h4>The requests may not reach it</h4><p class="small mb0">Run the teacher on your own servers, or label synthetic or masked requests.</p></div>
   </div>
-  <aside class="notes"><p>The third card is the chamber's case: the requirement that made it choose a small model also limits how it may build the tuning set. The generative AI guideline for government asks that information classified Restricted or higher is kept out of prompts to public tools.</p><p>Sources: SDAIA, Generative AI Guidelines for Government; NDMO, Data Classification Policy.</p></aside>
+  <aside class="notes"><p>Collect reasons before you press. Press 1: the teacher's quality, as measured in Lab 1.1. Press 2: the right to use its outputs. Press 3: placement, which is the chamber's own case: the requirement that made it choose a small model also limits how it may build the tuning set. The generative AI guideline for government asks that information classified Restricted or higher is kept out of prompts to public tools.</p><p>Sources: SDAIA, Generative AI Guidelines for Government; NDMO, Data Classification Policy.</p></aside>
 </section>
 
 <section class="slide" id="check-distil" data-lo="LO3">
@@ -495,16 +496,16 @@ rounded = levels[nearest] * scale                     # what the model computes 
     <div class="opts">
       <div class="opt" data-why="Fits the same wrong labels more closely">Train the student for more steps</div>
       <div class="opt" data-why="Adds capacity to learn the same wrong labels">Raise the adapter's rank</div>
-      <div class="opt" data-why="Changes how the student writes, not what it was taught to decide">Lower the sampling temperature of the student</div>
-      <div class="opt" data-ok>The data: correct or remove those teacher labels, or add staff corrections for that kind of request</div>
+      <div class="opt" data-why="Changes how the student writes, not what it was taught to decide">Lower the student's sampling temperature</div>
+      <div class="opt" data-ok>The data: correct or remove those labels, or add staff corrections of that kind</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The student learnt what it was shown. A systematic error in the labels is fixed in the labels; no training setting removes it.</div>
+    <div class="callout tip why"><b>Why.</b> The student learnt what it was shown. A systematic error in the labels is fixed in the labels.</div>
   </div>
   <aside class="notes"><p>Answer: D. One more option worth naming aloud: a rule in the verifier, if the error can be stated as a rule. Here it cannot, because both numbers are in the request.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>The corrections-only adapter is supplied for the course model; on the hub tier the lab trains one on the 92 corrections first, which adds a few minutes. The stretch trains on both sources together. Supplied state: data/tuning/teacher_filtered.jsonl, corrections_only.jsonl and the answer key of the teacher's wrong labels.</p></aside>
+  <aside class="notes"><p>The corrections-only adapter is supplied for the course model; on a GPU the lab trains one on the 92 corrections first, which adds a few minutes. The stretch trains on both sources together. Supplied state: data/tuning/teacher_filtered.jsonl, corrections_only.jsonl and the answer key of the teacher's wrong labels.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->
@@ -512,11 +513,11 @@ rounded = levels[nearest] * scale                     # what the model computes 
   <div class="kicker">Day 3</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Count, then train</h4><p class="small mb0">What trains, what fits in memory, and both curves. A run leaves a log or it did not happen.</p></div>
-    <div class="card c-coral"><h4>Choose with a rule</h4><p class="small mb0">On validation requests, with a margin for noise, the cheapest among equals. The test set stays closed.</p></div>
-    <div class="card c-purple"><h4>The student learns its labels</h4><p class="small mb0">The right ones and the wrong ones. Fix behaviour in the data.</p></div>
+    <div class="card c-teal frag"><h4>Count, then train</h4><p class="small mb0">What trains, what fits in memory, and both curves. Every run leaves a log.</p></div>
+    <div class="card c-coral frag"><h4>Choose with a rule</h4><p class="small mb0">On validation requests, with a margin for noise, the cheapest among equals.</p></div>
+    <div class="card c-purple frag"><h4>The student learns its labels</h4><p class="small mb0">The right ones and the wrong ones. Fix behaviour in the data.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for the one number from today they trust least. Tomorrow's first session gives them the tool to test it.</p></aside>
+  <aside class="notes"><p>Ask each participant for the one number from today they trust least. Press 1: counting. Press 2: choosing. Press 3: the labels. Tomorrow's first session gives them the tool to test that number.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
@@ -524,8 +525,8 @@ rounded = levels[nearest] * scale                     # what the model computes 
   <h1>Day 4 · Evaluate and serve</h1>
   <p class="lead">The test set is opened once: tuned against base against the larger model, what got worse, and what it costs to serve.</p>
   <ul class="bullets">
-    <li>Guided self-study: write down, before tomorrow, the score you expect the tuned model to reach on the 400 test requests</li>
-    <li>Bring a task of your own in mind for the capstone: one input, one checkable output</li>
+    <li>Before tomorrow: write down the score you expect the tuned model to reach on the 400 test requests</li>
+    <li>Think of a task of your own for the capstone: one input, one checkable output</li>
   </ul>
   <aside class="notes"><p>The written prediction matters: tomorrow's interval will be compared with it. Remind participants that the supervised exit check is taken without AI assistance and includes memory arithmetic.</p></aside>
 </section>
