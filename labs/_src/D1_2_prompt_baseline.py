@@ -215,4 +215,4 @@ print(f"room above the baseline: {k_large - results['v4']} requests in 100")
 # </details>
 #
 # **Carry forward.** `artifacts/1.2/baseline.json`. The supplied copy of this baseline's instructions is
-# `prompts.FROZEN` with `prompts.EXAMPLE_IDS`: Day 2 uses them for the traces and the teacher.
+# `prompts.FROZEN` with `prompts.EXAMPLE_IDS`: Day 2 uses them again.

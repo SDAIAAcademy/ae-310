@@ -142,7 +142,7 @@ assert len(kept) == REF["examples"] and len(rejected) == REF["dropped"]["correct
 # ## 4 · Write chat-format examples (5')
 #
 # A tuning example is a short conversation: the member's request, then the assistant's turn holding the
-# tool call. This is the structure a chat template renders (Lab 2.3), and it is the same structure the
+# tool call. Lab 2.3 turns this structure into the text a model reads, and it is the same structure the
 # server will receive in production:
 #
 # ```json

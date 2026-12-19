@@ -75,7 +75,7 @@
       "correct": [
         3
       ],
-      "explanation": "The decision is right and its wrapping is wrong: a schema hint, an example or tuning on the format fixes it.",
+      "explanation": "The decision is right and its wrapping is wrong: a clearer instruction, an example or tuning on the format fixes it.",
       "misconceptions": [
         "Forgets that the registry only accepts what parses",
         "Sees a rejected call and assumes a missing fact",
@@ -130,7 +130,7 @@
         "A comparison with a model twice the size, tuned alike",
         "The score of the best prompt on the same model",
         "A larger training set",
-        "The training loss curve"
+        "The curves of the training run"
       ],
       "correct": [
         1
@@ -245,7 +245,7 @@
     {
       "id": "q-licence-02",
       "type": "single",
-      "prompt": "A model card shows the licence tag \"other\". What is the next step before choosing the model?",
+      "prompt": "A model's page shows the licence tag \"other\". What is the next step before choosing the model?",
       "options": [
         "Assume it is permissive, since the weights are public",
         "Open the licence file, read it and record the date",
@@ -518,7 +518,7 @@
       "prompt": "After tuning, a model writes the correct tool call and then continues generating until the token limit. The training loss fell normally. What is the most likely cause?",
       "options": [
         "The learning rate was too low",
-        "The adapter rank was too small to learn where an answer stops",
+        "The adapter was too small to learn where an answer stops",
         "The tuning set held too few examples",
         "The training text had no end-of-turn token after the answer"
       ],
@@ -699,7 +699,7 @@
       "options": [
         "None: the model ignores digits",
         "Inputs unlike the training data, and personal data in the logs",
-        "Training must be repeated with a larger rank to absorb the digits",
+        "Training must be repeated with a larger adapter to absorb the digits",
         "The adapter no longer loads on the base model"
       ],
       "correct": [
@@ -1385,7 +1385,7 @@
     {
       "id": "q-regress-05",
       "type": "single",
-      "prompt": "A general check of five tasks shows no regression after tuning. Which statement may the model card make?",
+      "prompt": "A general check of five tasks shows no regression after tuning. Which statement may the report make?",
       "options": [
         "\"General abilities improved\"",
         "\"Tuning did not affect any of the other abilities\"",
@@ -1745,10 +1745,10 @@
     {
       "id": "q-baseline-04",
       "type": "multi",
-      "prompt": "A team reports that tuning beat prompting by 19 points. Its evaluation log reads:\nBaseline: prompt version 1, written on the first day; 52 of 100 test requests right.\nPrompt version 4: written later with a schema hint; never run on the test set.\nTuned model: 71 of 100 on the same test requests.\nEpoch choice: the epoch with the best score on the same test requests.\nWhich TWO facts make the 19-point gain unreliable? (Choose TWO.)",
+      "prompt": "A team reports that tuning beat prompting by 19 points. Its evaluation log reads:\nBaseline: prompt version 1, written on the first day; 52 of 100 test requests right.\nPrompt version 4: written later with a schema hint; never run on the test set.\nTuned model: 71 of 100 on the same test requests.\nTraining length: the number of passes over the data with the best score on the same test requests.\nWhich TWO facts make the 19-point gain unreliable? (Choose TWO.)",
       "options": [
         "The baseline is an early prompt, and the later prompt with a schema hint was never measured",
-        "The tuned model's epoch was chosen on the test requests it is now scored on",
+        "The tuned model's training length was chosen on the test requests it is now scored on",
         "Both systems were scored on the same 100 test requests rather than on separate ones",
         "A test set of 100 requests is too small to compare two systems at all"
       ],
@@ -1756,7 +1756,7 @@
         0,
         1
       ],
-      "explanation": "71 − 52 = 19 points, but against a weak prompt, and with an epoch picked on the test set itself. Run prompt version 4 on the test set, choose the epoch on validation data, then compare once. Scoring both systems on the same requests is right: it allows a paired test. With 100 requests the interval is wide, and the report should state it; the comparison is still possible.",
+      "explanation": "71 − 52 = 19 points, but against a weak prompt, and with a training length picked on the test set itself. Run prompt version 4 on the test set, choose the training length on validation data, then compare once. Scoring both systems on the same requests is right: it allows a paired test. With 100 requests the interval is wide, and the report should state it; the comparison is still possible.",
       "misconceptions": [
         "",
         "",
@@ -1780,7 +1780,7 @@
       "options": [
         "Padding tokens get no vectors from the encoder, so there is nothing to average",
         "Averaging padding in makes a request's vector depend on the other requests in its batch",
-        "Padding tokens hold the labels during training, so including them would leak the answer",
+        "Padding tokens hold the labels during training, so including them would give the answer away",
         "Leaving padding out makes training faster, but it gives the same predictions as including it"
       ],
       "correct": [
@@ -1839,7 +1839,7 @@
       "prompt": "A permits office routes requests to six teams. None of its test requests appears in any training data. A word-count baseline trained on 400 labelled requests scores macro F1 0.91 on requests phrased like the training set, and 0.62 on requests in new phrasings. An encoder pretrained on 20,000 unlabelled past requests, then fine-tuned on the same 400, scores 0.90 and 0.84. What best explains the encoder's smaller drop?",
       "options": [
         "The encoder has more parameters, so it memorised more of the 400 labelled requests",
-        "The baseline trained for too many epochs and overfitted the phrasings of its training set",
+        "The baseline trained for too long and learned the phrasings of its training set by heart",
         "The encoder saw the test requests during pretraining, so its score on them is inflated",
         "Pretraining on unlabelled requests placed new phrasings near known ones before any label"
       ],
@@ -1849,7 +1849,7 @@
       "explanation": "The baseline drops 0.91 − 0.62 = 0.29; the encoder drops 0.90 − 0.84 = 0.06. The baseline has weights only for the words of its 400 labelled requests. From 20,000 unlabelled requests the encoder learned which words occur in the same places, so a new phrasing of a known request already sits near it.",
       "misconceptions": [
         "Memorising the labelled requests helps on those requests, not on phrasings they do not contain",
-        "Overfitting would also lower the baseline's score on familiar phrasings, and that score is 0.91",
+        "The fact that decides is what each model saw before any label: the baseline saw no other phrasing, however long it trained",
         "The facts rule this out: no test request is in any training data",
         ""
       ],
@@ -1992,18 +1992,18 @@
         "Run B trained on text that does not match what the server sends at inference",
         "Run B's hand-written template made each example longer, so fewer examples fitted",
         "Run B's loss also trained the model to write the prompts, not only the answers",
-        "600 examples are too few to teach tool calls without a larger adapter rank"
+        "600 examples are too few to teach tool calls without a larger adapter"
       ],
       "correct": [
         0,
         2
       ],
-      "explanation": "A model learns the strings it is trained on. Run B learned its calls after a template the server never sends, and spent part of its loss on predicting prompts. Run A reaches 81 of 100 with the same 600 examples and settings, so neither data size nor rank explains the 47-point gap.",
+      "explanation": "A model learns the strings it is trained on. Run B learned its calls after a template the server never sends, and spent part of its loss on predicting prompts. Run A reaches 81 of 100 with the same 600 examples and settings, so neither data size nor adapter size explains the 47-point gap.",
       "misconceptions": [
         "",
         "Both runs used all 600 examples; length changes the tokens per step, not the examples seen",
         "",
-        "Run A reaches 81 of 100 with the same 600 examples and the same rank"
+        "Run A reaches 81 of 100 with the same 600 examples and the same adapter size"
       ],
       "lo": [
         "LO2"

@@ -215,7 +215,7 @@ print("behaviour failures of the small model by language:", dict(by_lang) or "wr
 # <details><summary>Answers</summary>
 #
 # 1. That capability is the problem. A bigger or a tuned model still has not seen the chamber's table.
-# 2. The decision inside the fence is right; only its wrapping is wrong. A parser, a schema hint or an
+# 2. The decision inside the fence is right; only its wrapping is wrong. A parser, a clearer instruction or an
 #    example fixes it without changing what the model decides.
 # 3. The table is revised, the adapter still answers with last year's codes, and nobody notices until a
 #    member is registered under the wrong activity. A table that changes belongs in context.

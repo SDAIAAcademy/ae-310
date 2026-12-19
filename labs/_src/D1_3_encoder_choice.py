@@ -93,7 +93,8 @@ print("prompted answers that name no desk:", sum(p == "unparsed" for p in pred_p
 #
 # ✏️ **Exercise** · Complete `Router.forward`: run the encoder, average the hidden states over the
 # positions where `ids != 0`, apply dropout and the head. Then complete `train_epoch(model, opt, x, y)`:
-# one pass over the shuffled data in batches of 32 with cross-entropy; return the mean loss.
+# one pass over the shuffled data in batches of 32 with cross-entropy; return the mean loss (how far the
+# scores are from the right desks: lower is better).
 
 # %%
 class Router(nn.Module):

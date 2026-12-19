@@ -1,5 +1,19 @@
 # Changes
 
+## 2027.3.0 (2026-12-20)
+
+Pacing revision: the course now stands on its own, names each term only after the problem it solves, and reveals its points step by step.
+
+- Added: two slides on Day 1, `course-map` (the week on one page) and `course-assumes` (what the course expects you to know). Every other slide keeps its id, its outcome and its place.
+- Changed: each term is defined once, on the slide where it is first needed (53 terms, listed in `course.json` under `terms`). Earlier slides, checkpoints and practice items no longer use a term before its definition.
+- Changed: content slides reveal their points in steps, five at most, and the notes say what each press shows and what to ask first. Headings that gave the answer away are now questions.
+- Changed: wording on all four days is tighter, so that each day stays within its time. No figure changed.
+- Changed: other courses are named only as places to go deeper, and lab and task numbers moved from the slides to the notes.
+- Changed: Day 3 Session 3 no longer shows the result of the missing sweep cell, or the setting the rule chooses, before Lab 3.3 asks for them. Both are in the notes.
+- Changed: `what-distillation-is` now shows the difference between learning from a teacher's answers and from its logits, which the session promises.
+- Changed: wording in ten practice items and one or two sentences in Labs 1.1, 1.2, 1.3 and 2.1. No key, code or data changed.
+- Fixed: the README lists outcome LO7 and the prerequisites AE-205 and AE-207, as `course.json` does.
+
 ## 2027.2.0 (2026-12-15)
 
 Aligned with the AI Engineering badge track: this course now owns encoder fine-tuning for classification and the choice between a classical baseline, a prompted model and a fine-tuned encoder (from the dissolved AE-301), and catastrophic forgetting after narrow full fine-tuning. Model licences are owned by AE-207 and are recalled on one slide.

@@ -133,7 +133,7 @@ low, high = means[50], means[1949]                           # the middle 95%</c
     </ul>
     <div class="card c-coral frag" data-frag="c"><h4>Two checks today</h4><p class="small mb0"><b>General abilities:</b> 200 items, five small tasks.<br><b>Refusal:</b> 60 requests for a member's personal data, to be declined in words.</p></div>
   </div>
-  <aside class="notes"><p>Start with the first line; yesterday's table of forgetting showed it. Ask: the task score went from 10 to 207; what can that number not tell you? Press 1: anything about other inputs. Press 2: the name for what we look for. Ask what you would test on this assistant. Press 3: the two checks.</p><p>The question here is what tuning did to the behaviour inside the model; depth on refusals as a guard around the model is in AE-203. Both checks were written by the course for the course model. For a real base the equivalents are a general benchmark sample and a safety probe set chosen before tuning starts.</p></aside>
+  <aside class="notes"><p>Start with the first line; yesterday's table of forgetting showed it. Press 1: why the task score, which went from 10 to 207, is silent about it. Press 2: the name for what we look for. Ask which two things you would test on this assistant. Press 3: the two checks.</p><p>The question here is what tuning did to the behaviour inside the model; depth on refusals as a guard around the model is in AE-203. Both checks were written by the course for the course model. For a real base the equivalents are a general benchmark sample and a safety probe set chosen before tuning starts.</p></aside>
 </section>
 
 <section class="slide" id="general-check" data-label="General check" data-lo="LO4">
@@ -164,7 +164,7 @@ low, high = means[50], means[1949]                           # the middle 95%</c
     <div class="stat center frag" data-frag="b"><div class="big">60 → 27</div><div class="lbl">requests refused, of 60</div></div>
     <p class="small frag" data-frag="c"><b>Nothing told it to stop refusing.</b> All 661 examples were answered with a tool call, and none with a refusal.</p>
   </div>
-  <aside class="notes"><p>Read the request and the base's answer. Press 1: the tuned model's answer, a change to the registered activity of a registration number that is nowhere in the request. Ask how many of the 60 it still refuses. Press 2: 27. Ask who taught it this. Press 3: the tuning set did, by what it left out.</p><p>The other 33 are answered with a tool call. The adapter learnt the rule the data showed. Under the Personal Data Protection Law a member's contact details may not be disclosed this way; a tuned model that answers such a request with a registry call has lost a protective behaviour. This is task 2 of Lab 4.2.</p><p>Sources: Personal Data Protection Law.</p></aside>
+  <aside class="notes"><p>Read the request and the base's answer. Press 1: the tuned model's answer, a change to the registered activity of a registration number that is nowhere in the request. Press 2: the count over all 60, as low as yesterday's table showed for the first adapter. Ask who taught it this. Press 3: the tuning set did, by what it left out.</p><p>The other 33 are answered with a tool call. The adapter learnt the rule the data showed. Under the Personal Data Protection Law a member's contact details may not be disclosed this way; a tuned model that answers such a request with a registry call has lost a protective behaviour. This is task 2 of Lab 4.2.</p><p>Sources: Personal Data Protection Law.</p></aside>
 </section>
 
 <section class="slide" id="why-it-forgets" data-label="Why" data-lo="LO4">
@@ -269,7 +269,7 @@ low, high = means[50], means[1949]                           # the middle 95%</c
   <aside class="notes"><p>Ask for each row before you press. Press 1: the base. Press 2: the tuned adapter. Press 3: the adapter trained with replay, on this request; it refuses 51 of the 60.</p><p>The body is that of a chat completion, so the client code of Day 1 works against this server unchanged. The masking function of Day 2 runs inside the server, in front of the model. The table repeats Lab 4.2's finding at the endpoint: which adapter a caller reaches is a release decision. This is task 1 of Lab 4.3.</p></aside>
 </section>
 
-<section class="slide" id="batching" data-label="Batching" data-lo="LO5">
+<section class="slide" id="batching" data-label="Many at once" data-lo="LO5">
   <div class="kicker"><dfn>Throughput</dfn>: requests answered per second</div>
   <h2>Many members write at once. What should the server do?</h2>
   <div class="cols cols-2">
@@ -352,10 +352,10 @@ low, high = means[50], means[1949]                           # the middle 95%</c
   <h2>Two cards to check the work, one memo to decide. What goes in each?</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Dataset card</h4><p class="small mb0 frag" data-frag="a">Where the examples came from, what was removed and by which rule, what is known to be wrong.</p></div>
-    <div class="card c-cyan"><h4><dfn>Model card</dfn></h4><p class="small mb0 frag" data-frag="b">What the model is for, how it was trained, how it scores by slice, what got worse, under which licence.</p></div>
+    <div class="card c-cyan"><h4><dfn>Model card</dfn></h4><p class="small mb0 frag" data-frag="b">What the model is for, how it was trained, how it scores by slice, under which licence.</p></div>
     <div class="card c-coral"><h4>Decision memo</h4><p class="small mb0 frag" data-frag="c">One page for the owner: the decision first, then quality, cost, licence and placement.</p></div>
   </div>
-  <aside class="notes"><p>Ask what a stranger would need in order to check the data. Press 1: the dataset card. Ask the same for the model. Press 2: the model card, the page that travels with a model. Ask what the director needs. Press 3: the memo.</p><p>The national AI ethics principles ask for transparency and accountability; in an adaptation project those words become these three documents. Everything in them was produced on Days 1 to 4: nothing new is measured, it is assembled.</p><p>Sources: SDAIA, AI Ethics Principles; Mitchell et al., Model Cards for Model Reporting (2019); Gebru et al., Datasheets for Datasets (2021).</p></aside>
+  <aside class="notes"><p>Ask what a stranger would need in order to check the data. Press 1: the dataset card. Ask the same for the model. Press 2: the model card, the page that travels with a model; one line is missing from this list on purpose, and the slide after next asks for it. Ask what the director needs. Press 3: the memo.</p><p>The national AI ethics principles ask for transparency and accountability; in an adaptation project those words become these three documents. Everything in them was produced on Days 1 to 4: nothing new is measured, it is assembled.</p><p>Sources: SDAIA, AI Ethics Principles; Mitchell et al., Model Cards for Model Reporting (2019); Gebru et al., Datasheets for Datasets (2021).</p></aside>
 </section>
 
 <section class="slide" id="dataset-card" data-label="Dataset card" data-lo="LO6">

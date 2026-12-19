@@ -24,6 +24,7 @@ Participants decide when adapting a model is worth it and then do it well. For a
 | LO4 | Evaluate the adapted model against the base and a larger prompted model with paired statistics, language slices, regression and safety checks, given a held-out bilingual test set and a general-ability check | Performance | an evaluation report with intervals and the regressions found |
 | LO5 | Deploy a quantised small model with several adapters and measure throughput, latency and cost per thousand requests, given one accelerator and a target request rate | Performance | a load-test report with the serving configuration |
 | LO6 | Decide whether to ship the adapted model, weighing quality, cost, licence terms and data placement, given the evaluation and load-test results | Performance | a one-page decision memo defended live |
+| LO7 | Fine-tune a pretrained encoder with a classification head and choose between a classical baseline, a prompted model and the fine-tuned encoder by quality on every language variety, latency and cost per thousand requests, given 369 labelled requests, an encoder pretrained without labels and a latency budget | Applied | a three-row comparison table by variety, latency and cost, and a routing decision with its rule |
 
 <!-- academy:units -->
 ## Units
@@ -90,6 +91,8 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 - AE-202 Deep Learning and Generative AI Fundamentals
 - AE-203 Building Applications on Language Models
+- AE-205 Deploying AI Services: Containers, Serving and Monitoring
+- AE-207 Responsible and Secure AI Engineering Practice
 - Fine-tunes a pretrained model with a training loop or a training library
 - Compares two systems on an evaluation set with a paired test
 

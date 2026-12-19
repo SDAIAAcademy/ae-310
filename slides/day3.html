@@ -27,8 +27,8 @@
     <div class="card c-teal"><h4>On a notebook GPU</h4><p class="small mb0">Qwen3-0.6B, a small open-weight model, downloaded into the notebook. Free GPUs vary in type and limits.</p></div>
     <div class="card c-purple"><h4>On a processor</h4><p class="small mb0">The course model in the repository: about one million parameters. A run takes a few minutes.</p></div>
   </div>
-  <div class="callout note mt small"><b>All numbers on the slides are the course model's.</b> It refuses requests for personal data, and writes registry calls in an older text format.</div>
-  <aside class="notes"><p>Say plainly what the course model is and is not. It is a real decoder trained by gradient descent, with its own tokeniser and template, so adapters, rounding and settings behave as they do at scale. It is not a language model anyone would deploy: the course pretrained it to stand where a small open-weight model stands in this case, able in general, polite about personal data, and out of date on the format. Participants with a GPU runtime should use it for Labs 3.1 to 3.4 and note their own numbers; no reference numbers are supplied for that model.</p></aside>
+  <div class="callout note mt small"><b>All numbers on the slides are the course model's.</b> It stands in for a small open-weight model; nobody would deploy it.</div>
+  <aside class="notes"><p>Say plainly what the course model is and is not. It is a real decoder trained by gradient descent, with its own tokeniser and template, so adapters, rounding and settings behave as they do at scale. The course pretrained it to stand where a small open-weight model stands in this case. Do not say yet what it does with a registration request: the next slides ask. Participants with a GPU runtime should use it for Labs 3.1 to 3.4 and note their own numbers; no reference numbers are supplied for that model.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -435,7 +435,7 @@ rounded = levels[nearest] * scale                     # what the model computes 
     <tr><td>Wrong labels (answer key)</td><td class="num frag" data-frag="a">0</td><td class="num frag" data-frag="a">16</td></tr>
   </table>
   <p class="small mt frag" data-frag="b">The corrections sit where the assistant failed: that is why the desk corrected them. The teacher's set has the mix of real requests.</p>
-  <aside class="notes"><p>Ask which set the room would train on, and what they would want to know first. Press 1: how many labels are wrong. Then ask why plain requests are a third of one set and most of the other. Press 2: how each set came about.</p><p>A request can be in more than one row. The corrections are the 92 that survived yesterday's cleaning. The wrong teacher labels are the ones the verifier could not see: valid, consistent with the request, and wrong. Task 1 of Lab 3.4 counts both sets.</p></aside>
+  <aside class="notes"><p>Ask which set the room would train on, and how many wrong labels they expect in each. Press 1: none, and sixteen. Then ask why plain requests are a third of one set and most of the other. Press 2: how each set came about.</p><p>A request can be in more than one row. The corrections are the 92 that survived yesterday's cleaning. The wrong teacher labels are the ones the verifier could not see: valid, consistent with the request, and wrong. Task 1 of Lab 3.4 counts both sets.</p></aside>
 </section>
 
 <section class="slide" id="short-schedule" data-label="How long" data-lo="LO3">
