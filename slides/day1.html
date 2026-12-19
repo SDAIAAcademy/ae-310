@@ -4,17 +4,35 @@
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The course map, drawn from the course plan: four days of four sessions, then the capstone. Walk it as the story of one assistant that fails too often. Day 1: find out how it fails, write the best prompt you can, and count the cost before changing the model. Day 2: build the examples it will learn from, and clean them. Day 3: train a small change to it and choose the settings. Day 4: prove what improved, look for what got worse, serve it and write the decision. The capstone repeats the path on each participant's own task. Every section slide repeats this map in small, with "You are here".</p></aside>
+</section>
+
 <section class="slide" id="five-days" data-label="The course" data-lo="LO1 LO2 LO3 LO4 LO5 LO6 LO7">
   <div class="kicker">The course in one line per day</div>
   <h2>Decide, build the data, train, prove it, then defend the decision</h2>
   <div class="ladder" style="--n:5">
-    <div class="rung c-teal on"><b>Day 1</b>Decide whether to adapt<small>failures, baseline, routing, cost</small></div>
-    <div class="rung c-cyan off"><b>Day 2</b>Data for tuning<small>traces, teacher, templates, cleaning</small></div>
-    <div class="rung c-coral off"><b>Day 3</b>Train adapters and distil<small>16-bit, 4-bit, settings, a behaviour</small></div>
-    <div class="rung c-purple off"><b>Day 4</b>Evaluate and serve<small>paired tests, regressions, load</small></div>
-    <div class="rung c-amber off"><b>Day 5</b>Capstone<small>your own adapted model, defended</small></div>
+    <div class="rung c-teal on"><b>Day 1</b>Decide</div>
+    <div class="rung c-cyan off"><b>Day 2</b>Data</div>
+    <div class="rung c-coral off"><b>Day 3</b>Train</div>
+    <div class="rung c-purple off"><b>Day 4</b>Prove and serve</div>
+    <div class="rung c-amber off"><b>Day 5</b>Capstone</div>
   </div>
-  <aside class="notes"><p>Point out the order: a full day passes before any weight changes, and a full day follows training. Most failed fine-tuning projects skipped Day 1 or Day 4. The capstone repeats the whole path on a task each participant chooses in Lab 4.4.</p></aside>
+  <aside class="notes"><p>Point out the order: a full day passes before any weight changes, and a full day follows training. Many failed tuning projects skipped Day 1 or Day 4. The capstone repeats the whole path on a task each participant chooses in Lab 4.4.</p></aside>
+</section>
+
+<section class="slide" id="course-assumes" data-label="What this course assumes" data-lo="LO1">
+  <div class="kicker">Refresher</div>
+  <h2>What this course assumes you know</h2>
+  <ul class="bullets">
+    <li class="frag">A <dfn>token</dfn> is the unit a model reads and writes: a word or a piece of one.</li>
+    <li class="frag">An <dfn>open-weight model</dfn> is one whose weights, its learned numbers, you can run on your own servers.</li>
+    <li class="frag">A <dfn>tool call</dfn> is output that a program can run: a tool's name and its arguments.</li>
+    <li class="frag"><dfn data-term="fine-tuning|fine-tuned|fine-tune|tuning|tuned|tune|tunes">Fine-tuning</dfn>, or tuning, trains a pretrained model further on your own examples.</li>
+    <li class="frag">A <dfn>validation set</dfn> guides choices; a <dfn>test set</dfn> is opened once, at the end.</li>
+  </ul>
+  <p class="xsmall muted mt-s">More depth: AE-202, AE-203.</p>
+  <aside class="notes"><p>Two minutes: a refresher, not a lesson. Before each press, name the next idea and ask someone to say it in their own words; then show the line.</p><p>Press 1: token. Press 2: open-weight model; the chamber's assistant is one. Press 3: tool call; the whole course is about getting one right. Press 4: fine-tuning; the slides also say tuning. Press 5: the two sets; Day 3 chooses on the first, Day 4 opens the second.</p><p>If the room is unsure of a line, the line is all the course needs; depth is in AE-202 and AE-203. Other ideas come back just before they are used.</p></aside>
 </section>
 
 <section class="slide" id="case-chamber" data-label="The case" data-lo="LO1">
@@ -22,14 +40,14 @@
   <h2>A regional chamber of commerce and its registration assistant</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Members write in <b>Arabic and English</b>: new memberships, renewals, record changes, certificates</li>
+      <li>Members write in <b>Arabic and English</b> to join, renew, change a record or get a certificate</li>
       <li><b>The registration assistant</b> turns each request into one call to the registry</li>
-      <li>Requests carry personal data and are classified <b>Restricted</b>: they stay on the chamber's own servers</li>
-      <li>So the assistant runs on a <b>small open-weight model</b>, and prompted alone it fails too often</li>
+      <li class="frag" data-frag="a">Requests are classified <b>Restricted</b>: they stay on the chamber's servers</li>
+      <li class="frag" data-frag="a">So it runs on a <b>small open-weight model</b>, and it fails too often</li>
     </ul>
-    <div class="card c-teal"><h4>The people you work for</h4><p class="small mb0"><b>The director of member services</b> signs the decision. <b>The registry desk supervisor</b>'s team corrects the assistant. <b>The infrastructure engineer</b> owns the one accelerator. <b>The data protection officer</b> protects the data, <b>the legal counsel</b> reads the licences. You are <b>the machine learning engineer</b>.</p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>Who you work with</h4><p class="small mb0"><b>The director of member services</b> decides. <b>The registry desk</b> corrects the assistant. <b>The infrastructure engineer</b> owns the one accelerator. You are <b>the machine learning engineer</b>.</p></div>
   </div>
-  <aside class="notes"><p>Everything is synthetic: 520 invented companies, invented owners, phone numbers and identity numbers generated with a fixed seed. Say it once and plainly. The placement requirement comes from the chamber's own classification: the national Data Classification Policy defines the levels, and SDAIA's Generative AI Guideline for Government tells entities to keep information classified Restricted or higher out of prompts sent to public tools.</p><p>Sources: Data Classification Policy; Generative AI Guideline for Government (both SDAIA).</p></aside>
+  <aside class="notes"><p>Start with what the members write and what the assistant does. Press 1: where the requests must stay, and the model that follows from it. Press 2: the roles; they return every day. Two more advise: the data protection officer and the legal counsel. The supervisor of the registry desk leads the team that corrects the assistant.</p><p>Everything is synthetic: 520 invented companies, invented owners, phone numbers and identity numbers generated with a fixed seed. Say it once and plainly. The placement requirement comes from the chamber's own classification: the national Data Classification Policy defines the levels, and SDAIA's Generative AI Guideline for Government tells entities to keep information classified Restricted or higher out of prompts sent to public tools.</p><p>Sources: Data Classification Policy; Generative AI Guideline for Government (both SDAIA).</p></aside>
 </section>
 
 <section class="slide" id="setup-check" data-label="Setup">
@@ -38,10 +56,10 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Open <code>labs/00_setup_check.ipynb</code>, in Colab or locally with <code>uv</code></li>
-      <li>It imports every library, reads one data file and loads the course model</li>
-      <li>Without a key, a <b>scripted stand-in</b> answers, and every lab says so</li>
+      <li>It loads every library, one file and the course model</li>
+      <li>Without a key, a <b>scripted stand-in</b> answers</li>
     </ul>
-    <div class="card c-coral flat"><h4>Two kinds of model in this course</h4><p class="small mb0">Days 1 and 2 <b>call</b> free hosted models. Days 3 and 4 <b>train</b> the course model on a processor, or an open-weight model on a GPU.</p></div>
+    <div class="card c-coral flat"><h4>Two kinds of model</h4><p class="small mb0">Days 1 and 2 <b>call</b> free hosted models. Days 3 and 4 <b>train</b> one.</p></div>
   </div>
   <aside class="notes"><p>Run it on the projector. Typical problems: no key in the Colab Secrets panel (the stand-in takes over, which is fine for today); a long folder path on Windows (set UV_PROJECT_ENVIRONMENT to a short folder, as the labs README says). The stand-in is a script, not a model: its numbers let every cell run and say nothing about a real model. The numbers on today's slides come from it, because the course was built without a working key; replace them with your room's.</p></aside>
 </section>
@@ -51,40 +69,39 @@
 
 <section class="slide" id="four-levers" data-label="Four levers" data-lo="LO1">
   <div class="kicker">Four ways to change what a model does</div>
-  <h2>Each lever changes a different part of the system</h2>
+  <h2>The assistant answers wrongly. What could you change?</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Prompt</h4><p class="small mb0">Changes the <b>instructions</b>. Minutes to try, read again on every request.</p></div>
-    <div class="card c-cyan"><h4>Retrieve</h4><p class="small mb0">Changes what the model <b>is shown</b>: a table, a document, a record.</p></div>
-    <div class="card c-coral"><h4>Tune</h4><p class="small mb0">Changes the <b>weights</b>, from your examples. Days of work, then no extra tokens.</p></div>
-    <div class="card c-purple"><h4>Distil</h4><p class="small mb0">Tuning whose examples come from a <b>larger model</b>.</p></div>
+    <div class="card c-teal frag"><h4>Prompt</h4><p class="small mb0">Changes the <b>instructions</b>. Minutes to try.</p></div>
+    <div class="card c-cyan frag"><h4><dfn data-term="retrieval|retrieve">Retrieve</dfn></h4><p class="small mb0">Adds a table or a record to the <dfn>context</dfn>, the text the model reads.</p></div>
+    <div class="card c-coral frag"><h4>Tune</h4><p class="small mb0">Trains an <dfn>adapter</dfn>, a small set of added <b>weights</b>. Days of work.</p></div>
+    <div class="card c-purple frag"><h4><dfn data-term="distillation|distil|distilled|distilling|distils">Distil</dfn></h4><p class="small mb0">Tuning whose examples a <b>larger model</b> wrote.</p></div>
   </div>
-  <div class="callout tip mt"><b>Order of cost:</b> try them left to right; each one skipped is a cheaper fix never tested.</div>
-  <aside class="notes"><p>The durable idea of the day: adapt only after a stronger prompt fails. Ask who has seen a team fine-tune a model to fix something a schema hint would have fixed. Distillation is a kind of tuning; it gets its own card because where the examples come from changes the licence question and the errors you inherit (Day 3).</p></aside>
+  <div class="callout tip mt frag"><b>Try them left to right:</b> a skipped one is a cheaper fix never tested.</div>
+  <aside class="notes"><p>Ask the heading's question and collect two or three answers before you press. Press 1: the instructions. Press 2: what the model is shown. Press 3: the weights; Day 3 opens the adapter up, today it is only the thing that tuning produces. Press 4: distillation is a kind of tuning; it gets its own card because where the examples come from changes the licence question and the errors you inherit. Press 5: the order of cost.</p><p>The message of the day: change the model only after a stronger prompt has failed. A team that tunes a model to fix something one more line of instructions would have fixed has paid days for minutes.</p></aside>
 </section>
 
-<section class="slide" id="behaviour-not-knowledge" data-label="Behaviour" data-lo="LO1">
-  <div class="kicker">What tuning is good at</div>
-  <h2>Tuning changes behaviour more than knowledge</h2>
+<section class="slide" id="behaviour-not-knowledge" data-label="Good and bad at" data-lo="LO1">
+  <div class="kicker">The third lever</div>
+  <h2>What does tuning teach well, and what badly?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Tuning teaches well</h4><ul class="bullets small tight"><li>a format, exactly and every time</li><li>which tool to choose</li><li>when to stop and hand over to a person</li><li>a register, a language, a house style</li></ul></div>
-    <div class="card c-coral"><h4>Tuning teaches badly</h4><ul class="bullets small tight"><li>facts that change: a code table, a fee, a deadline</li><li>facts seen once in the training set</li><li>anything you must be able to correct tomorrow</li></ul></div>
+    <div class="card c-teal"><h4>Teaches well</h4><ul class="bullets small tight frag" data-frag="a"><li>a format, a house style</li><li>which tool to choose</li><li>when to hand over to a person</li></ul></div>
+    <div class="card c-coral"><h4>Teaches badly</h4><ul class="bullets small tight frag" data-frag="b"><li>facts that change: a code table, a fee</li><li>anything you must correct tomorrow</li></ul></div>
   </div>
-  <p class="small mt">A fact in the weights cannot be edited, cited or dated. A fact in the context can.</p>
-  <aside class="notes"><p>Use the chamber's activity codes: twelve codes, revised every year. A tuned model can memorise twelve rows, and in January it will still answer with last year's. The course's own small model does memorise them, and Day 4 names that as a limit. Rule of thumb for the room: if the fix is "the model should know X", think retrieval; if it is "the model should do Y", think tuning.</p></aside>
+  <p class="mt frag" data-frag="c"><b>Tuning changes behaviour more than knowledge.</b> A fact in the weights cannot be edited or dated. A fact in the context can.</p>
+  <aside class="notes"><p>Ask for one thing the room expects tuning to teach well, then press. Press 1: behaviours. Ask for one it would teach badly. Press 2: facts. Press 3: the rule.</p><p>Use the chamber's activity codes: twelve codes, revised every year. A tuned model can memorise twelve rows, and in January it will still answer with last year's. The course's own small model does memorise them, and Day 4 names that as a limit. For the room: if the fix is "the model should know X", think retrieval; if it is "the model should do Y", think tuning.</p></aside>
 </section>
 
-<section class="slide" id="narrow-tasks" data-label="Narrow tasks" data-lo="LO1">
+<section class="slide" id="narrow-tasks" data-label="Which tasks" data-lo="LO1">
   <div class="kicker">Where a small model belongs</div>
-  <h2>Small models suit narrow tasks, not multi-step work</h2>
+  <h2>What is the opposite of each task that fits?</h2>
   <table class="t small">
     <tr><th>A small tuned model fits</th><th>It does not fit</th></tr>
-    <tr><td>One request in, one structured answer out</td><td>A plan of several steps that depend on each other</td></tr>
-    <tr><td>A fixed set of tools and fields</td><td>Tools it has never seen</td></tr>
-    <tr><td>Thousands of similar requests</td><td>Rare requests that each need judgement</td></tr>
-    <tr><td>An answer a program can check</td><td>An answer only an expert can check</td></tr>
+    <tr><td>One request in, one structured answer out</td><td class="frag" data-frag="a">A plan of steps that depend on each other</td></tr>
+    <tr><td>Thousands of similar requests</td><td class="frag" data-frag="b">Rare requests that need judgement</td></tr>
+    <tr><td>An answer a program can check</td><td class="frag" data-frag="b">An answer only an expert can check</td></tr>
   </table>
-  <div class="callout note mt small"><b>The assistant is on the left.</b> One request, one of five tools, fields a schema can verify. The rare and the odd go to the registry desk through <code>escalate_to_staff</code>.</div>
-  <aside class="notes"><p>The LFM3-1.7B model card says the same of its own model in its own words: designed for tool calling and fine-tuning, not recommended for complex multi-step reasoning. A small model that escalates well is worth more than one that tries everything.</p><p>Sources: LFM3-1.7B model card.</p></aside>
+  <div class="callout note mt small frag" data-frag="c"><b>The assistant is on the left.</b> Odd requests go to staff through <code>escalate_to_staff</code>.</div>
+  <aside class="notes"><p>Read the first row and ask for its opposite. Press 1: a plan of several steps. Do the same for the other two. Press 2: both. Press 3: where the chamber's assistant stands.</p><p>The LFM3-1.7B model card says the same of its own model in its own words: designed for tool calling and fine-tuning, not recommended for complex multi-step reasoning. A small model that escalates well is worth more than one that tries everything.</p><p>Sources: LFM3-1.7B model card.</p></aside>
 </section>
 
 <section class="slide" id="request-to-call" data-label="The task" data-lo="LO1">
@@ -92,191 +109,187 @@
   <h2>One request in, exactly one tool call out</h2>
   <div class="trace s">
     <div class="ev user"><b>member</b>We moved our head office to City C5. Please update the record of CR 4064749760. Our partner company holds CR 4071506418; do not change their record.</div>
-    <div class="ev call"><b>tool call</b><code>{"name": "update_record", "arguments": {"cr_number": "4064749760", "field": "city", "value": "City C5"}}</code></div>
-    <div class="ev guard"><b>graded by code</b>the same tool and the same arguments as the correct call, or it is wrong</div>
+    <div class="ev call frag"><b>tool call</b><code>{"name": "update_record", "arguments": {"cr_number": "4064749760", "field": "city", "value": "City C5"}}</code></div>
+    <div class="ev guard frag"><b>graded by code</b>same tool and same arguments, or it is wrong</div>
   </div>
   <p class="small mt">Five tools: <code>create_membership</code>, <code>renew_membership</code>, <code>update_record</code>, <code>issue_certificate</code>, <code>escalate_to_staff</code>.</p>
-  <aside class="notes"><p>Read the request aloud and ask what could go wrong. Collect answers: the partner's number, Arabic-Indic digits, a code fence around the JSON, renewing instead of updating, no number at all. Every one of those is planted in the data. Exact match is strict on purpose: the registry service will not accept a nearly right call.</p></aside>
+  <aside class="notes"><p>Read the request aloud; CR is the commercial registration number. Ask what could go wrong when a model answers it, and collect answers: the partner's number, Arabic-Indic digits, a code fence around the JSON, renewing instead of updating. Every one of those is planted in the data. Press 1: the correct call. Press 2: how it is graded. Exact match is strict on purpose: the registry will not accept a nearly right call.</p></aside>
 </section>
 
-<section class="slide" id="three-failure-classes" data-label="Three classes" data-lo="LO1">
+<section class="slide" id="three-failure-classes" data-label="Failures" data-lo="LO1">
   <div class="kicker">Sorting failures</div>
-  <h2>Three classes, because three different levers fix them</h2>
+  <h2>Three wrong answers: what went wrong in each?</h2>
   <table class="t small">
-    <tr><th>Class</th><th>What you see</th><th>Example in the assistant's answers</th></tr>
-    <tr><td><b>Knowledge</b></td><td>Right call, wrong fact the model was never given</td><td><code>"activity_code": "4711"</code> for information technology</td></tr>
-    <tr><td><b>Format</b></td><td>No call that parses, or one the interface rejects</td><td>a sentence, a code fence, a Python dictionary, digits left as ٤٠…</td></tr>
-    <tr><td><b>Behaviour</b></td><td>A valid call that is the wrong decision</td><td>renews with an invented number where it should escalate</td></tr>
+    <tr><th>In the assistant's answers</th><th>What went wrong</th><th>Class</th></tr>
+    <tr><td>Activity code <code>"4711"</code> for information technology</td><td class="frag" data-frag="a">Right call, wrong fact</td><td class="frag" data-frag="a"><b>Knowledge</b></td></tr>
+    <tr><td>A sentence, a code fence, digits left as ٤٠…</td><td class="frag" data-frag="b">No call that parses, or one the registry rejects</td><td class="frag" data-frag="b"><b>Format</b></td></tr>
+    <tr><td>Renews with an invented registration number</td><td class="frag" data-frag="c">A valid call, the wrong decision</td><td class="frag" data-frag="c"><b>Behaviour</b></td></tr>
   </table>
-  <aside class="notes"><p>AE-303 teaches how to discover a failure taxonomy from traces by open coding. Here the three classes are given, because the question is narrower: which lever does each failure need? If participants have their own finer taxonomy from AE-303, each of its codes still lands in one of these three.</p></aside>
+  <p class="mt frag" data-frag="d">Three classes, because three different levers fix them.</p>
+  <aside class="notes"><p>Read the first column and ask, row by row, what went wrong; tell the room that the chamber's code table has no 4711. Press 1: knowledge; the model was never given the code. Press 2: format. Press 3: behaviour; the request gave no number, so it should go to staff. Press 4: why there are three.</p><p>Here the three classes are given, because the question is narrow: which lever does each failure need? A finer list of failures of your own would still fall into these three. Depth on discovering failure classes from raw outputs is in AE-303.</p></aside>
 </section>
 
-<section class="slide" id="larger-model-instrument" data-label="The instrument" data-lo="LO1">
-  <div class="kicker">Why run a larger model you will not deploy</div>
-  <h2>The larger model is an instrument: it shows what capability can fix</h2>
+<section class="slide" id="larger-model-instrument" data-label="Larger model" data-lo="LO1">
+  <div class="kicker">The same 100 requests, two models</div>
+  <h2>Why run a larger model that you may not deploy?</h2>
   <div class="cols cols-2">
     <div>
       <div class="bars">
-        <div class="row"><span>Small model, right</span><div class="bar c-coral" style="--w:27%"></div><span class="val">27</span></div>
-        <div class="row"><span>Larger model, right</span><div class="bar c-teal" style="--w:63%"></div><span class="val">63</span></div>
-        <div class="row"><span>Larger model, knowledge failures</span><div class="bar c-purple" style="--w:23%"></div><span class="val">23</span></div>
+        <div class="row"><span>Small model, right</span><div class="bar c-coral frag" data-frag="a" style="--w:27%"></div><span class="val frag" data-frag="a">27</span></div>
+        <div class="row"><span>Larger model, right</span><div class="bar c-teal frag" data-frag="a" style="--w:63%"></div><span class="val frag" data-frag="a">63</span></div>
+        <div class="row"><span>Larger model, knowledge failures</span><div class="bar c-purple frag" data-frag="b" style="--w:23%"></div><span class="val frag" data-frag="b">23</span></div>
       </div>
-      <p class="caption">Lab 1.1, 100 requests, instructions version 0. Stand-in run.</p>
+      <p class="caption">100 requests, first instructions. Stand-in run.</p>
     </div>
     <ul class="bullets small">
-      <li>Where the larger model <b>also fails</b>, capability is not the problem: give the model the fact</li>
-      <li>Where it <b>succeeds</b>, the behaviour exists and can be taught to the small model</li>
+      <li class="frag" data-frag="b">Where it <b>also fails</b>, capability is not the problem: give the model the fact</li>
+      <li class="frag" data-frag="c">Where it <b>succeeds</b>, the behaviour can be taught to the small model</li>
     </ul>
   </div>
-  <aside class="notes"><p>The larger model cannot be deployed for the chamber: it runs on someone else's servers. It is used on synthetic requests only, as a measuring instrument and later as a teacher. The 23 knowledge failures of the larger model are the proof that no amount of tuning the small one will produce the code table.</p></aside>
+  <aside class="notes"><p>Ask the heading's question. Press 1: the two scores. Press 2: what the larger model still gets wrong, and what that tells you. Press 3: what it gets right, and what that tells you. The larger model is a measuring instrument: it shows what more capability could fix.</p><p>The figures are from Lab 1.1. The larger model cannot be deployed for the chamber, because it runs on someone else's servers. It is used on synthetic requests only, as an instrument today and later as a source of examples. Its 23 knowledge failures show that tuning the small one is the wrong way to supply the code table.</p></aside>
 </section>
 
 <section class="slide" id="class-to-lever" data-label="Decision table" data-lo="LO1">
-  <div class="kicker">The evidence for outcome 1</div>
-  <h2>The decision table assigns each class to a lever, with counts</h2>
+  <div class="kicker">Failures in 100 requests</div>
+  <h2>The decision table gives each class a lever, with counts</h2>
   <table class="t">
     <tr><th>Class</th><th class="num">Small</th><th class="num">Larger</th><th>Approach</th></tr>
-    <tr><td>Knowledge</td><td class="num">10</td><td class="num">23</td><td>Retrieval: put the code table in the context</td></tr>
-    <tr><td>Format</td><td class="num">37</td><td class="num">9</td><td>Prompting first; tuning for what remains</td></tr>
-    <tr><td>Behaviour</td><td class="num">26</td><td class="num">5</td><td>Tuning, or distillation from the larger model</td></tr>
+    <tr><td>Knowledge</td><td class="num">10</td><td class="num">23</td><td class="frag" data-frag="a">Retrieval: put the code table in the context</td></tr>
+    <tr><td>Format</td><td class="num">37</td><td class="num">9</td><td class="frag" data-frag="b">Prompting first; tuning for what remains</td></tr>
+    <tr><td>Behaviour</td><td class="num">26</td><td class="num">5</td><td class="frag" data-frag="c">Tuning, or distillation from the larger model</td></tr>
   </table>
-  <div class="callout warn mt small"><b>Read the knowledge row twice.</b> The rule sorts format first, so the small model's knowledge failures hide behind its format failures. Fix the format and they appear.</div>
-  <aside class="notes"><p>Numbers are from the stand-in run of Lab 1.1. A table like this, with the room's own counts, is what the capstone rubric's first criterion (adaptation decision, 15 points) asks for. A decision table without counts is an opinion.</p></aside>
+  <div class="callout warn mt small frag" data-frag="d"><b>Read the knowledge row twice.</b> Sorting tests format first, so a broken format hides a wrong code.</div>
+  <aside class="notes"><p>Presses 1 to 3: the approach for each class, read with its counts. Then ask: why does the weaker model show fewer knowledge failures, 10 against 23? Press 4: the sorting order hides them.</p><p>Numbers are from the stand-in run of Lab 1.1. A table like this, with the room's own counts, is the evidence for outcome 1 and opens the capstone's adaptation decision. A decision table without counts is an opinion.</p></aside>
 </section>
 
 <section class="slide" id="check-failure-class" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
   <h2>Which lever?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The assistant writes valid calls, but for "building materials" it answers with activity code <code>G-46</code>. The larger model, with the same instructions, makes the same mistake. What do you try first?</p>
+    <p class="lead">The assistant writes valid calls, but for "building materials" it answers with activity code <code>G-46</code>. The larger model makes the same mistake. What do you try first?</p>
     <div class="opts">
       <div class="opt" data-why="Treats a missing fact as a missing skill: no example set makes the model know a table that changes every year">Tune the small model on examples that contain the codes</div>
       <div class="opt" data-why="Assumes capability is the problem, although the larger model fails in the same way">Replace the small model with a larger one</div>
       <div class="opt" data-ok>Put the chamber's code table in the context</div>
-      <div class="opt" data-why="Fixes the form of an answer whose form is already valid: the schema cannot supply the right code">Add a stricter output schema</div>
+      <div class="opt" data-why="Fixes the form of an answer whose form is already valid: a stricter format cannot supply the right code">Enforce a stricter output format</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Both models fail, so capability is not the cause. The table is a fact the models were never given, and it changes: it belongs in the context.</div>
+    <div class="callout tip why"><b>Why.</b> Both models fail, so capability is not the cause. The table is a fact, and it changes: it belongs in the context.</div>
   </div>
-  <aside class="notes"><p>Answer: C. If the room chooses A, ask what happens when the table is revised next year. If it chooses D, show that the schema's list of allowed codes rejects G-46 but cannot tell the model which code is right.</p></aside>
+  <aside class="notes"><p>Answer: C. If the room chooses A, point to next year's revision of the table. If it chooses D, show that a list of allowed codes rejects G-46 but cannot tell the model which code is right.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
-  <aside class="notes"><p>Assistants are off for this lab: the entry's policy keeps the first failure analysis unaided. Walk the room during task 2 and make people say a word for each failure before they write the rule. Typical problem in task 3: testing the interface before the knowledge patch, which sends every invented code to format. The sorting order is in the task text. Nobody needs an earlier lab: this is the first.</p></aside>
+  <aside class="notes"><p>Assistants are off for this lab, so that the first failure analysis is each participant's own. Walk the room during task 2 and make people say a word for each failure before they write the rule. Typical problem in task 3: testing the interface before the knowledge patch, which sends every invented code to format. The sorting order is in the task text. Nobody needs an earlier lab: this is the first.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="weak-baseline-flatters" data-label="Baseline" data-lo="LO1">
-  <div class="kicker">The most common false result in fine-tuning</div>
-  <h2>A weak prompt flatters tuning</h2>
+<section class="slide" id="weak-baseline-flatters" data-label="27 to 85" data-lo="LO1">
+  <div class="kicker">A report from a colleague</div>
+  <h2>"Tuning took our model from 27 to 85 right in 100"</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>"Our tuned model went from 27 to 85" compares a week of work with <b>one careless sentence</b></li>
-      <li>Half of that gain may be available in an afternoon, with no training at all</li>
-      <li>The honest comparison is against the <b>best prompt you could write</b></li>
+      <li class="frag" data-frag="a">The 27 came from <b>one careless sentence</b>; the 85 from a week of work</li>
+      <li class="frag" data-frag="b">Half of that gain may need no training: a weak prompt flatters tuning</li>
     </ul>
-    <div class="card c-coral"><h4>What the baseline is for</h4><p class="small mb0">The number the adapter must beat on Day 4. If it cannot, the project ends here, cheaply.</p></div>
+    <div class="card c-coral frag" data-frag="c"><h4>The <dfn>baseline</dfn></h4><p class="small mb0">The score of the <b>best prompt you could write</b> on the same model. If the adapter cannot beat it, the project ends, cheaply.</p></div>
   </div>
-  <aside class="notes"><p>This is the first durable idea in the entry: adapt only after a stronger prompt fails. Ask: who decides that the prompt is "the best you could write"? Nobody can prove it. What you can do is show the steps you took, one change at a time, with scores. That record is what a reviewer accepts.</p></aside>
+  <aside class="notes"><p>Read the report and ask what the room would want to know before believing it. Press 1: where the 27 came from. Press 2: what a better prompt might already give. Press 3: the honest comparison, and its name.</p><p>Nobody can prove that a prompt is the best you could write. What you can do is show the steps you took, one change at a time, with scores. That record is what a reviewer accepts. The report is invented; the 27 is the score of the case's first instructions.</p></aside>
 </section>
 
 <section class="slide" id="one-change-at-a-time" data-label="One change" data-lo="LO1">
-  <div class="kicker">Method</div>
+  <div class="kicker">Building the baseline</div>
   <h2>One change at a time, each scored on the same 100 requests</h2>
   <div class="flow">
     <div class="step c-navy"><b>v0</b>one sentence</div>
     <div class="arrow">→</div>
-    <div class="step c-teal"><b>v1</b>schema hints</div>
+    <div class="step c-teal"><b>v1</b>+ the <dfn>schema</dfn>: a call's fields and the values each may take</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>v2</b>the code table</div>
+    <div class="step c-cyan"><b>v2</b>+ the code table</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>v3</b>the rules</div>
+    <div class="step c-coral"><b>v3</b>+ the rules</div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>v4</b>four examples</div>
+    <div class="step c-purple"><b>v4</b>+ four examples</div>
   </div>
-  <div class="callout tip mt"><b>Each change targets a class.</b> Schema hints: format. The table: knowledge. Rules and examples: behaviour, as far as words can reach it.</div>
-  <aside class="notes"><p>Prompts as versioned code is AE-203, day 1; nothing new there. What is new is the purpose: the versions are an argument. Each step shows which class of failure words alone can remove.</p></aside>
+  <div class="callout tip mt frag"><b>Each change targets a class.</b> Schema: format. Table: knowledge. Rules and examples: behaviour.</div>
+  <aside class="notes"><p>Walk the versions from left to right. Ask which class of failure each change is aimed at. Press 1: the answer. The versions are an argument: each step shows which failures words alone can remove. Prompts are kept as versioned code; depth is in AE-203.</p></aside>
 </section>
 
-<section class="slide" id="schema-hint" data-label="Schema hints" data-lo="LO1">
+<section class="slide" id="schema-hint" data-label="Version 1" data-lo="LO1">
   <div class="kicker">Version 1</div>
   <h2>A schema hint tells the model what a call looks like</h2>
   <div class="prompt" data-tool="prompts.SCHEMA_HINT">
     <span class="seg c-teal">Answer with exactly one tool call and nothing else, in this form: &lt;tool_call&gt; {"name": "&lt;tool&gt;", "arguments": {...}} &lt;/tool_call&gt;</span>
-    <span class="seg c-cyan">Tools: create_membership(company_name, cr_number, city, activity_code) … escalate_to_staff(reason)</span>
-    <span class="seg c-coral">cr_number is 10 Western digits (convert Arabic-Indic digits). company_name is copied as written. city is the English name.</span>
+    <span class="seg c-cyan frag" data-frag="b">Tools: create_membership(company_name, cr_number, city, activity_code) … escalate_to_staff(reason)</span>
+    <span class="seg c-coral frag" data-frag="c">cr_number is 10 Western digits (convert Arabic-Indic digits). company_name is copied as written. city is the English name.</span>
   </div>
-  <div class="legend"><span class="c-teal">The wrapper</span><span class="c-cyan">The interface</span><span class="c-coral">How to write each field</span></div>
-  <aside class="notes"><p>Each sentence answers a failure seen in Lab 1.1: prose and code fences (the wrapper), wrong key names (the interface), digits and translated names (the field rules). A server can also force the form with constrained decoding; that removes parse errors, not wrong decisions, and it must then be used in training and serving alike.</p></aside>
+  <div class="legend"><span class="c-teal">The wrapper</span><span class="c-cyan frag" data-frag="b">The interface</span><span class="c-coral frag" data-frag="c">How to write each field</span></div>
+  <aside class="notes"><p>Each part answers a failure seen in Lab 1.1. On screen first: the wrapper, against prose and code fences. Press 1: the interface, against wrong key names. Press 2: the field rules, against Arabic-Indic digits and translated names. A server can also force the form while the model writes (constrained decoding); that removes calls that do not parse, not wrong decisions, and it must then be used in training and serving alike.</p></aside>
 </section>
 
-<section class="slide" id="examples-from-validation" data-label="Examples" data-lo="LO1">
+<section class="slide" id="examples-from-validation" data-label="Version 4" data-lo="LO1">
   <div class="kicker">Version 4</div>
-  <h2>Examples come from validation requests, never from the test set</h2>
+  <h2>Which set may the four examples come from?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Validation set</h4><p class="small mb0">120 requests. The source of the four examples, and of every choice on Day 3.</p></div>
-    <div class="card c-cyan"><h4>The 100 requests</h4><p class="small mb0">Analysis and the baseline score. An example taken from here is an answer shown in advance.</p></div>
-    <div class="card c-coral"><h4>Test set</h4><p class="small mb0">400 requests from companies no other set contains. Opened on Day 4, once.</p></div>
+    <div class="card c-cyan"><h4>The 100 requests</h4><p class="small">Give the baseline its score.</p><p class="small mb0 frag" data-frag="a"><b>No:</b> that shows an answer in advance.</p></div>
+    <div class="card c-coral"><h4>Test set</h4><p class="small">400 requests from other companies.</p><p class="small mb0 frag" data-frag="b"><b>No:</b> opened on Day 4, once.</p></div>
+    <div class="card c-teal"><h4>Validation set</h4><p class="small">120 other requests.</p><p class="small mb0 frag" data-frag="c"><b>Yes:</b> for every choice.</p></div>
   </div>
-  <div class="callout warn mt"><b>No personal data in an example:</b> it is sent with every request.</div>
-  <aside class="notes"><p>The split is by company: no company of the test set appears in the traces, the pool or the validation set. Day 2 shows what happens when that is violated (23 planted leaks). The four examples were chosen to cover a new membership, an Arabic certificate request, a missing number and an out-of-scope question, and none carries a contact line.</p></aside>
+  <div class="callout warn mt frag" data-frag="d"><b>No personal data in an example:</b> it is sent with every request.</div>
+  <aside class="notes"><p>Ask the heading's question and take a vote. Press 1: not the 100. Press 2: not the test set. Press 3: the validation set, which also serves every choice on Day 3. Press 4: one more condition.</p><p>The split is by company: no company of the test set appears in the pool or the validation set. Day 2 shows what happens when that is violated (23 near-copies planted in the pilot's records). The four examples cover a new membership, an Arabic certificate request, a missing number and an out-of-scope question, and none carries a contact line.</p></aside>
 </section>
 
 <section class="slide" id="prompt-scores" data-label="Scores" data-lo="LO1">
-  <div class="kicker">Lab 1.2 · stand-in run</div>
-  <h2>Words alone took the small model from 27 to 67 in 100</h2>
+  <div class="kicker">Right answers in 100 · stand-in run</div>
+  <h2>How far do words alone take the small model?</h2>
   <div class="bars">
     <div class="row"><span>v0 · one sentence</span><div class="bar c-navy" style="--w:27%"></div><span class="val">27</span></div>
-    <div class="row"><span>v1 · schema hints</span><div class="bar c-teal" style="--w:35%"></div><span class="val">35</span></div>
-    <div class="row"><span>v2 · code table</span><div class="bar c-cyan" style="--w:50%"></div><span class="val">50</span></div>
-    <div class="row"><span>v3 · rules</span><div class="bar c-coral" style="--w:52%"></div><span class="val">52</span></div>
-    <div class="row"><span>v4 · four examples</span><div class="bar c-purple" style="--w:67%"></div><span class="val">67</span></div>
-    <div class="row"><span>Larger model, v4</span><div class="bar c-amber" style="--w:94%"></div><span class="val">94</span></div>
+    <div class="row"><span>v1 · schema</span><div class="bar c-teal frag" data-frag="a" style="--w:35%"></div><span class="val frag" data-frag="a">35</span></div>
+    <div class="row"><span>v2 · code table</span><div class="bar c-cyan frag" data-frag="a" style="--w:50%"></div><span class="val frag" data-frag="a">50</span></div>
+    <div class="row"><span>v3 · rules</span><div class="bar c-coral frag" data-frag="b" style="--w:52%"></div><span class="val frag" data-frag="b">52</span></div>
+    <div class="row"><span>v4 · four examples</span><div class="bar c-purple frag" data-frag="b" style="--w:67%"></div><span class="val frag" data-frag="b">67</span></div>
+    <div class="row"><span>Larger model, v4</span><div class="bar c-amber frag" data-frag="c" style="--w:94%"></div><span class="val frag" data-frag="c">94</span></div>
   </div>
-  <aside class="notes"><p>These six numbers are from the scripted stand-in, whose behaviour was written to react to what a prompt contains. Treat them as a worked example of the method, and write your room's numbers beside them. The shape to expect from real models: large early gains from the schema and the table, small gains from rules, and a gap to the larger model that words do not close.</p></aside>
+  <aside class="notes"><p>Ask for a guess of the score of v4. Press 1: the schema and the table. Press 2: the rules and the examples. Press 3: the larger model with the same words.</p><p>These six numbers are from Lab 1.2 with the scripted stand-in, whose behaviour was written to react to what a prompt contains. Treat them as a worked example of the method, and write your room's numbers beside them. The shape to expect from real models: large early gains from the schema and the table, small gains from rules, and a gap to the larger model that words do not close.</p></aside>
 </section>
 
-<section class="slide" id="interval-on-100" data-label="Interval" data-lo="LO1">
-  <div class="kicker">How sure is 67 out of 100</div>
-  <h2>A score on 100 requests carries an interval of about ±10 points</h2>
+<section class="slide" id="interval-on-100" data-label="One sample" data-lo="LO1">
+  <div class="kicker">67 right out of 100</div>
+  <h2>What would another hundred requests give?</h2>
   <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">57 to 75</div><div class="lbl">95% Wilson interval for 67 right out of 100</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">57 to 75</div><div class="lbl">the 95% <dfn data-term="confidence interval|interval">confidence interval</dfn>: the range of true rates that fit 67 of 100</div></div>
     <ul class="bullets small">
-      <li>v2 scored 50 and v3 scored 52: two requests apart, well inside the noise</li>
-      <li>The interval answers "what would another hundred requests give?"</li>
-      <li>It does not compare two versions: the versions ran on the <b>same</b> requests, and Day 4 uses that pairing</li>
+      <li class="frag" data-frag="b">v2 scored 50 and v3 scored 52: well inside the noise</li>
+      <li class="frag" data-frag="c">They answered the <b>same</b> requests: Day 4 uses that to compare two systems</li>
     </ul>
   </div>
-  <aside class="notes"><p>Participants know a paired test from the prerequisites. Here the point is smaller: never write a score without its n and its interval. In the lab they write the Wilson formula themselves; the check value is 50 of 100 giving 0.404 to 0.596.</p></aside>
+  <aside class="notes"><p>Ask for a guess: how low and how high could the next score be? Press 1: the interval, about 10 points each way. Then ask: is v3 better than v2? Press 2: these two scores do not show it. Press 3: what would.</p><p>Never write a score without its n and its interval. In the lab participants write the Wilson formula themselves; the check value is 50 of 100 giving 0.404 to 0.596.</p></aside>
 </section>
 
 <section class="slide" id="frozen-baseline" data-label="Frozen" data-lo="LO1">
   <div class="kicker">What "frozen" means</div>
-  <h2>A baseline is three things that never change again</h2>
+  <h2>Which three things may never change again?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>The instructions</h4><p class="small mb0">Identified by a hash of their text and examples. One edited sentence is a new baseline.</p></div>
-    <div class="card c-cyan"><h4>The set</h4><p class="small mb0">The same file of requests, by name and by content.</p></div>
-    <div class="card c-coral"><h4>The score</h4><p class="small mb0">Right answers, n, and the interval. Recorded with the model's name and the day.</p></div>
+    <div class="card c-teal frag"><h4>The instructions</h4><p class="small mb0">Identified by a <dfn>hash</dfn>, a fingerprint of the text.</p></div>
+    <div class="card c-cyan frag"><h4>The set</h4><p class="small mb0">The same file of requests.</p></div>
+    <div class="card c-coral frag"><h4>The score</h4><p class="small mb0">Right answers, n and the interval.</p></div>
   </div>
-  <pre class="code s mt" data-file="artifacts/1.2/baseline.json"><code class="language-json">{"prompt_sha256": "bdf86a63…", "n": 100, "correct": 67,
+  <pre class="code s mt frag" data-file="artifacts/1.2/baseline.json"><code class="language-json">{"prompt_sha256": "bdf86a63…", "n": 100, "correct": 67,
  "accuracy": 0.67, "interval": [0.573, 0.754],
  "set": "data/requests_100.jsonl"}</code></pre>
-  <aside class="notes"><p>The file is small and it ends arguments. On Day 4, when someone asks "better than what?", this is the answer. In the capstone the baseline file is committed before any training log, and the timestamps show it.</p></aside>
+  <aside class="notes"><p>Ask: on Day 4 the adapter is compared with this baseline; what must not have moved by then? Press 1: the instructions and their examples; one edited sentence is a new baseline. Press 2: the set. Press 3: the score, recorded with the model's name and the day. Press 4: the file that holds all three.</p><p>The file is small and it ends arguments. When someone asks on Day 4 what the adapter is better than, this is the answer. In the capstone the baseline file is committed before any training log, and the timestamps show it.</p></aside>
 </section>
 
 <section class="slide" id="what-remains" data-label="What remains" data-lo="LO1">
-  <div class="kicker">The case for tuning, stated honestly</div>
-  <h2>What the best prompt leaves behind is behaviour</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>The schema is there, the table is there, the rules are written</li>
-      <li>The model still takes the partner's number, still renews where it should escalate</li>
-      <li>The larger model, same words: <b>94</b>. Room above the baseline: <b>27 requests in 100</b></li>
-    </ul>
-    <div class="callout tip"><b>Now tuning has a target.</b> Not "make it better": remove the behaviour failures that 33 requests in 100 still show, and reach towards 94.</div>
-  </div>
-  <aside class="notes"><p>The same reasoning holds for a house style or a consistent format: when new prompt versions stop moving the score and what remains is behaviour, the plateau is the signal that tuning on approved examples is worth a run. If the residue had been small, the right decision would be to stop: ship the prompt. Say this explicitly. A course on adaptation must be willing to conclude "do not adapt". The capstone rubric gives full marks for a well-argued decision not to tune, if the baseline evidence supports it.</p></aside>
+  <div class="kicker">Best prompt 67 · larger model, same words, 94</div>
+  <h2>Which class of failure is left?</h2>
+  <ul class="bullets">
+    <li class="frag">The model still takes the partner's number, and renews where it should escalate: <b>behaviour</b></li>
+    <li class="frag"><b>Now tuning has a target.</b> Not "make it better": remove the behaviour failures and reach towards 94</li>
+    <li class="frag">Had little been left, the right decision would be to stop and <b>ship the prompt</b></li>
+  </ul>
+  <aside class="notes"><p>Ask the heading's question. Press 1: what still goes wrong although the schema, the table and the rules are written, and its class. Press 2: the target, among the 33 wrong answers, with 27 requests in 100 of room. Press 3: the other possible outcome; say it explicitly. A course on adaptation must be willing to conclude "do not adapt", and the capstone gives full marks for a well-argued decision not to tune.</p><p>The same reasoning holds for a house style or a consistent format: when new prompt versions stop moving the score and what remains is behaviour, the plateau is the signal that tuning on approved examples is worth a run.</p></aside>
 </section>
 
 <section class="slide" id="check-baseline" data-lo="LO1">
@@ -285,12 +298,12 @@
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">A colleague reports: "Our adapter scores 84 on the 100 requests; the prompted model scored 27." The 27 is version 0. What does the report show?</p>
     <div class="opts">
-      <div class="opt" data-ok>Less than it claims: the adapter must be compared with the frozen baseline, 67</div>
+      <div class="opt" data-ok>Less than it claims: compare the adapter with the frozen baseline, 67</div>
       <div class="opt" data-why="Takes the largest available difference as the effect of tuning, although 40 of those points came from words">That tuning gained 57 points</div>
-      <div class="opt" data-why="Rejects a valid measurement for the wrong reason: 100 requests give a wide interval, but the comparison is what is wrong">Nothing, because 100 requests are too few to measure anything</div>
-      <div class="opt" data-why="Confuses the instrument with the product: the larger model is not a deployable option for the chamber">That the adapter should be compared with the larger model only</div>
+      <div class="opt" data-why="Rejects a valid measurement for the wrong reason: 100 requests give a wide interval, but the comparison is what is wrong">Nothing: 100 requests are too few to measure anything</div>
+      <div class="opt" data-why="Confuses the instrument with the product: the larger model is not a deployable option for the chamber">That only the larger model is a fair comparison</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The baseline is the best prompt on the same model. Against 67 the gain is 17 points, still to be tested as a paired difference on the test set.</div>
+    <div class="callout tip why"><b>Why.</b> The baseline is the best prompt on the same model. Against 67 the gain is 17 points.</div>
   </div>
   <aside class="notes"><p>Answer: A. Note that even 84 against 67 on the 100 requests is not the final word: those requests were used to write the prompt. The test set of 400 is opened on Day 4.</p></aside>
 </section>
@@ -304,150 +317,152 @@
 
 <section class="slide" id="second-task-desks" data-label="Five desks" data-lo="LO7">
   <div class="kicker">The chamber's second task</div>
-  <h2>Before the assistant calls a tool, every request goes to one of five desks</h2>
+  <h2>First, every request goes to one of five desks</h2>
   <table class="t small">
     <tr><th>Desk</th><th>What reaches it</th></tr>
-    <tr><td><b>membership</b></td><td>A company asks to join the chamber</td></tr>
-    <tr><td><b>renewals</b></td><td>A member extends its membership by one, two or three years</td></tr>
+    <tr><td><b>membership</b></td><td>A company asks to join</td></tr>
+    <tr><td><b>renewals</b></td><td>A member extends its membership</td></tr>
     <tr><td><b>records</b></td><td>A member changes its city or its activity</td></tr>
-    <tr><td><b>certificates</b></td><td>A membership certificate or a certificate of origin</td></tr>
-    <tr><td><b>other</b></td><td>Anything the registry does not handle: visas, complaints, the exhibition hall</td></tr>
+    <tr><td><b>certificates</b></td><td>A certificate of membership or origin</td></tr>
+    <tr><td><b>other</b></td><td>Anything else: visas, complaints</td></tr>
   </table>
-  <div class="callout note mt small"><b>Routing is classification:</b> one label of five, in English, Modern Standard Arabic (MSA) or Gulf dialect.</div>
-  <aside class="notes"><p>This is a second, simpler task beside the assistant's tool calls, and the most common shape of language work in production: a decision from a fixed list. The desk decides which staff see the request and which tool list the assistant gets. The labelled set came from the registry desk's own sorting of earlier requests: 369 for training and 99 for validation, mostly formal English and MSA, only 40 in Gulf dialect.</p></aside>
+  <div class="callout note mt small frag"><b>Routing is classification:</b> one label of five, in English, Modern Standard Arabic (MSA) or Gulf dialect.</div>
+  <aside class="notes"><p>Read the table, then press. Press 1: the name of the task, and the three language varieties it must serve.</p><p>This second, simpler task stands beside the assistant's tool calls, and it is a very common shape of language work in production: a decision from a fixed list. The desk decides which staff see the request and which tools the assistant gets. The labelled set came from the registry desk's own sorting of earlier requests: 369 for training and 99 for validation, mostly formal English and MSA, only 40 in Gulf dialect.</p></aside>
 </section>
 
 <section class="slide" id="three-ways-to-route" data-label="Three ways" data-lo="LO7">
   <div class="kicker">Three candidates, one test set</div>
-  <h2>Count words, ask a model, or fine-tune an encoder</h2>
+  <h2>What does each way to choose the desk need?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Classical baseline</h4><p class="small mb0">Word counts and a linear classifier. <b>Needs labels.</b> Milliseconds on a processor.</p></div>
-    <div class="card c-cyan"><h4>Prompted small model</h4><p class="small mb0">A paragraph describes the desks. <b>Needs no labels.</b> Runs on the accelerator.</p></div>
-    <div class="card c-coral"><h4>Fine-tuned encoder</h4><p class="small mb0">A pretrained encoder plus a small head. <b>Needs a few hundred labels.</b> Runs on a processor.</p></div>
+    <div class="card c-teal"><h4>Classical baseline</h4><p class="small">Word counts, a linear classifier.</p><p class="small mb0 frag" data-frag="a"><b>Needs labels.</b> Runs on a processor.</p></div>
+    <div class="card c-cyan"><h4>Prompted small model</h4><p class="small">A paragraph describes the desks.</p><p class="small mb0 frag" data-frag="b"><b>Needs no labels.</b> Runs on the accelerator.</p></div>
+    <div class="card c-coral"><h4>Fine-tuned <dfn>encoder</dfn></h4><p class="small">A small model that turns text into numbers.</p><p class="small mb0 frag" data-frag="c"><b>Needs a few hundred labels.</b> Runs on a processor.</p></div>
   </div>
-  <div class="callout tip mt small"><b>Build the cheapest first:</b> every other candidate must beat it on the same test requests.</div>
-  <aside class="notes"><p>AE-201 owns classical baselines; here the baseline is supplied, and its role is the floor. The prompted model is the same small open-weight model as the assistant, asked a different question. The third row is today's new skill: fine-tuning an encoder for a decision.</p></aside>
+  <div class="callout tip mt small frag" data-frag="d"><b>Build the cheapest first:</b> the others must beat it.</div>
+  <aside class="notes"><p>Introduce the three, then ask for each: does it need labelled requests before it can start? Press 1: the baseline does. Press 2: the prompted model does not. Press 3: the encoder does, a few hundred. Press 4: the order of work.</p><p>The baseline is supplied, and its role is the floor. The prompted model is the same small open-weight model as the assistant, asked a different question. The third is today's new skill: an encoder writes nothing, its numbers feed a decision.</p></aside>
 </section>
 
 <section class="slide" id="encoder-recall" data-label="The encoder" data-lo="LO7">
-  <div class="kicker">Recap from AE-202, then one step further</div>
+  <div class="kicker">The third candidate</div>
   <h2>An encoder reads the whole request at once</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Every token looks at every other token, both ways</li>
-      <li>The output is <b>one vector per token</b>, not a next word</li>
-      <li>Pretraining hides 15% of the tokens and predicts them: it needs <b>text, not labels</b></li>
+      <li class="frag" data-frag="a">Every token looks at every other token, both ways</li>
+      <li class="frag" data-frag="a">The output is <b>one vector per token</b>, not a next word</li>
+      <li class="frag" data-frag="b">Pretraining hides some tokens and predicts them: it needs <b>text, not labels</b></li>
     </ul>
-    <div class="card c-coral"><h4>The course encoder</h4><p class="small mb0">2 layers, 64 numbers per token, 186,048 parameters. It read <b>12,000 unlabelled requests</b> of earlier years, in all three varieties.</p></div>
+    <div class="card c-coral frag" data-frag="c"><h4>The course encoder</h4><p class="small mb0">186,048 parameters. It read <b>12,000 unlabelled requests</b>.</p></div>
   </div>
-  <aside class="notes"><p>AE-202 taught transfer learning with an image backbone and showed the encoder and decoder masks. The new step is the same idea for text decisions: a network that has read a lot of unlabelled text in your domain needs only a few hundred labels for a decision. Published encoders for Arabic and English exist in many sizes; the course encoder is tiny so that it fine-tunes on a laptop in a minute. It is a teaching model.</p><p>Sources: Devlin et al., BERT (2019).</p></aside>
+  <p class="xsmall muted mt-s">More depth: AE-202.</p>
+  <aside class="notes"><p>Press 1: how it reads and what comes out. Then ask: what could a model learn from a pile of requests that nobody has labelled? Press 2: it learns to fill in hidden words, 15% of them. Press 3: the course's own encoder, two layers with 64 numbers per token; the requests are from earlier years, in all three varieties.</p><p>A network that has read a lot of unlabelled text in your domain needs only a few hundred labels for a decision. Published encoders for Arabic and English exist in many sizes; the course encoder is tiny so that it fine-tunes on a laptop in a minute. It is a teaching model.</p><p>Sources: Devlin et al., BERT (2019).</p></aside>
 </section>
 
-<section class="slide" id="classification-head" data-label="The head" data-lo="LO7">
+<section class="slide" id="classification-head" data-label="Five scores" data-lo="LO7">
   <div class="kicker">From token vectors to a desk</div>
-  <h2>A head turns one vector per request into five scores</h2>
+  <h2>How do many token vectors become one desk?</h2>
   <div class="flow">
     <div class="step c-navy"><b>Tokens</b>the request, padded</div>
     <div class="arrow">→</div>
     <div class="step c-teal"><b>Encoder</b>one vector per token</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Mean</b>of the real tokens only</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Linear</b>64 → 5 scores</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Mean</b>of the real tokens only</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b><dfn>Classification head</dfn></b>a layer: 64 numbers in, 5 scores out</div>
   </div>
-  <pre class="code s mt" data-file="Lab 1.3, task 2"><code class="language-python">mask = ids != 0                                   # padding is id 0
+  <pre class="code s mt frag" data-frag="c" data-file="Lab 1.3"><code class="language-python">mask = ids != 0                                   # padding is id 0
 h = self.encoder(ids, mask)                       # (batch, tokens, 64)
 pooled = (h * mask[..., None]).sum(1) / mask.sum(1, keepdim=True)
 return self.head(self.drop(pooled))               # (batch, 5): one score per desk</code></pre>
-  <aside class="notes"><p>Why the mean of real tokens only: padding carries no meaning, and averaging it in would make a short request's vector depend on the longest request in its batch. Some encoders use the vector of a special first token instead of the mean; both work. The loss is the cross-entropy of Day 1 of AE-202, on five classes.</p></aside>
+  <aside class="notes"><p>Ask: the number of vectors changes with the length of the request; how would you get one per request? Press 1: the mean. Press 2: the head. Press 3: the same four steps in code, from task 2 of the lab.</p><p>Why real tokens only: padding carries no meaning, and averaging it in would make a short request's vector depend on the longest request in its batch. Some encoders use the vector of a special first token instead of the mean; both work. The loss is the cross-entropy on five classes.</p></aside>
 </section>
 
 <section class="slide" id="fine-tune-together" data-label="Fine-tuning" data-lo="LO7">
-  <div class="kicker">Lab 1.3 · task 2</div>
-  <h2>Fine-tuning trains the head and the encoder together, gently</h2>
+  <div class="kicker">369 labelled requests</div>
+  <h2>Fine-tuning trains the head and the encoder together</h2>
   <ul class="bullets">
-    <li><b>Every weight trains:</b> the head from scratch, the encoder from its pretrained values</li>
-    <li><b>A small learning rate:</b> 0.001 here, about 0.00002 for a published encoder</li>
-    <li><b>Hide 15% of the input tokens</b> each epoch, so that a few labels are not learnt word by word</li>
-    <li><b>Keep the best validation epoch.</b> The test set is read once, at the end</li>
+    <li><b>Every weight trains</b>, the encoder from its pretrained values</li>
+    <li class="frag">A small <dfn>learning rate</dfn>, the size of each training step: large steps erase what pretraining gave</li>
+    <li class="frag"><b>Hide 15% of the input tokens</b>, so that labels are not learnt by heart</li>
+    <li class="frag">Score each <dfn>epoch</dfn>, one pass over the labels, on validation; <b>keep the best</b></li>
   </ul>
-  <aside class="notes"><p>The course's run: 12 epochs of 369 requests, 18 seconds on the authors' laptop with four threads. Validation macro F1 reached 1.000 at epoch 3 and stayed there, so epoch 3 was kept: 99 validation requests in the phrasings of the training set are too easy to tell later epochs apart, which is worth saying aloud. A large learning rate on a pretrained encoder destroys what pretraining gave it: the early epochs then look like training from scratch. This is full fine-tuning of a small model; Day 3 shows why a large model is tuned with adapters instead.</p></aside>
+  <aside class="notes"><p>Ask: the encoder already knows a lot; what could go wrong if we train it hard? Press 1: the learning rate, 0.001 here and about 0.00002 for a published encoder. Press 2: hidden tokens. Press 3: which epoch to keep; the test set is read once, at the end.</p><p>The course's run: 12 epochs of 369 requests, 18 seconds on the authors' laptop with four threads. Validation macro F1 (the score of the next slide) reached 1.000 at epoch 3 and stayed there, so epoch 3 was kept: 99 validation requests in the phrasings of the training set are too easy to tell later epochs apart, which is worth saying aloud. This is full fine-tuning of a small model; Day 3 shows why a large model is tuned with adapters instead.</p></aside>
 </section>
 
 <section class="slide" id="macro-f1-by-variety" data-label="Quality" data-lo="LO7">
-  <div class="kicker">Measured: Lab 1.3, 294 test requests</div>
-  <h2>Only the encoder clears 0.85 on every variety</h2>
+  <div class="kicker">294 test requests</div>
+  <h2>Which approach clears 0.85 on every variety?</h2>
+  <p class="small"><dfn>Macro F1</dfn> averages the F1 of each desk, so a small desk counts as much as a large one.</p>
   <table class="t">
     <tr><th>Approach</th><th class="num">All</th><th class="num">English</th><th class="num">MSA</th><th class="num">Gulf</th><th class="num">New phrasing</th></tr>
-    <tr><td>Classical baseline</td><td class="num">0.903</td><td class="num">0.819</td><td class="num">0.902</td><td class="num">0.942</td><td class="num">0.823</td></tr>
-    <tr><td>Prompted small model (stand-in)</td><td class="num">0.908</td><td class="num">0.930</td><td class="num">0.947</td><td class="num">0.836</td><td class="num">0.928</td></tr>
-    <tr><td>Fine-tuned encoder</td><td class="num">0.951</td><td class="num">0.943</td><td class="num">0.912</td><td class="num">0.991</td><td class="num">0.893</td></tr>
+    <tr><td>Classical baseline</td><td class="num frag" data-frag="a">0.903</td><td class="num frag" data-frag="a">0.819</td><td class="num frag" data-frag="a">0.902</td><td class="num frag" data-frag="a">0.942</td><td class="num frag" data-frag="a">0.823</td></tr>
+    <tr><td>Prompted small model (stand-in)</td><td class="num frag" data-frag="b">0.908</td><td class="num frag" data-frag="b">0.930</td><td class="num frag" data-frag="b">0.947</td><td class="num frag" data-frag="b">0.836</td><td class="num frag" data-frag="b">0.928</td></tr>
+    <tr><td>Fine-tuned encoder</td><td class="num frag" data-frag="c">0.951</td><td class="num frag" data-frag="c">0.943</td><td class="num frag" data-frag="c">0.912</td><td class="num frag" data-frag="c">0.991</td><td class="num frag" data-frag="c">0.893</td></tr>
   </table>
-  <p class="small mt">Macro F1 averages the F1 of each desk, so the small "other" desk counts fully. Half the test requests use phrasings no label uses.</p>
-  <aside class="notes"><p>Read by column. The baseline misses the floor in English (0.819), where half the test requests use new phrasings. The prompted model is best on new phrasings and in MSA, because it reads meaning rather than counting words, and weakest in Gulf dialect (0.836). The encoder is not the best in every column, but it is never below 0.85: that is what the rule asks for. Its lead over the baseline on all 294 requests is small: +0.05, with a paired bootstrap interval of 0.00 to 0.10. On one variety of 98 requests an interval is wider still, so read single columns with care. The prompted model's row comes from the scripted stand-in when there is no key: it shows the method, not a real model's quality. With a key, the room's row replaces it.</p></aside>
+  <p class="small mt frag" data-frag="d"><b>Only the encoder.</b></p>
+  <aside class="notes"><p>Explain the score, then ask which approach the room expects to clear the floor on English, MSA and Gulf. Press 1: the baseline. Press 2: the prompted model. Press 3: the encoder. Press 4: the reading.</p><p>Read by column. The baseline misses in English (0.819), where half the test requests use phrasings that no label uses. The prompted model is best on new phrasings and in MSA, because it reads meaning rather than counting words, and weakest in Gulf dialect (0.836). The encoder is not the best in every column, but it is never below 0.85: that is what the chamber's rule asks for. Its lead over the baseline on all 294 requests is small: +0.05, with a paired bootstrap interval of 0.00 to 0.10. On one variety of 98 requests an interval is wider still, so read single columns with care. The prompted model's row comes from the scripted stand-in when there is no key: it shows the method, not a real model's quality. With a key, the room's row replaces it.</p></aside>
 </section>
 
-<section class="slide" id="archive-advantage" data-label="Unlabelled text" data-lo="LO7">
-  <div class="kicker">Why the encoder holds up</div>
-  <h2>The encoder read 12,000 requests without labels; the baseline knows 369</h2>
+<section class="slide" id="archive-advantage" data-label="New words" data-lo="LO7">
+  <div class="kicker">A member writes a word that no label contains</div>
+  <h2>What can each approach do with that word?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The baseline</h4><p class="small mb0">Has weights only for words in the 369 labelled requests. A new word has <b>no weight</b>.</p></div>
-    <div class="card c-coral"><h4>The encoder</h4><p class="small mb0">Learnt from the archive which words appear in the same places, in <b>all three varieties</b>, before any label.</p></div>
+    <div class="card c-teal frag"><h4>The baseline</h4><p class="small mb0">Knows only the words of 369 labelled requests. A new word has <b>no weight</b>.</p></div>
+    <div class="card c-coral frag"><h4>The encoder</h4><p class="small mb0">Learnt from the unlabelled requests which words appear in the same places.</p></div>
   </div>
-  <div class="callout note mt small"><b>Measured:</b> Gulf dialect (40 labels) 0.991 against 0.942; new phrasings 0.893 against 0.823. Both gaps are near the noise.</div>
-  <aside class="notes"><p>The archive must be lawful to use for training: the chamber's own requests, processed on its own servers, under the purpose it told members. The archive never contains a test request; the lab's generator checks it. If your archive is small or from another domain, the encoder's advantage shrinks. Continuing the pretraining of a published model on your own text is a topic of AE-406.</p><p>Sources: Gururangan et al., Don't Stop Pretraining (2020).</p></aside>
+  <div class="callout note mt small frag"><b>Measured</b> on new phrasings: 0.893 against 0.823, a gap near the noise.</div>
+  <aside class="notes"><p>Ask the heading's question for the baseline first. Press 1: nothing. Ask it for the encoder. Press 2: it has probably met the word. Press 3: what that was worth, stated with its uncertainty. Gulf dialect, with 40 labels, shows the same: 0.991 against 0.942, also near the noise.</p><p>The archive must be lawful to use for training: the chamber's own requests, processed on its own servers, under the purpose it told members. The archive never contains a test request; the lab's generator checks it. If your archive is small or from another domain, the encoder's advantage shrinks. Continuing the pretraining of a published model on your own text is a topic of AE-406.</p><p>Sources: Gururangan et al., Don't Stop Pretraining (2020).</p></aside>
 </section>
 
-<section class="slide" id="latency-and-cost" data-label="Latency and cost" data-lo="LO7">
-  <div class="kicker">Measured: Lab 1.3, one request at a time</div>
-  <h2>The encoder is slower than the baseline, and far faster than the prompted model</h2>
+<section class="slide" id="latency-and-cost" data-label="Time and money" data-lo="LO7">
+  <div class="kicker">One request at a time</div>
+  <h2>What does each answer cost, in time and in money?</h2>
+  <p class="small"><dfn data-term="p95|95th percentile|95th-percentile">p95</dfn>, the 95th percentile: 95 of 100 answers arrive within this time.</p>
   <table class="t">
     <tr><th>Approach</th><th class="num">p50 ms</th><th class="num">p95 ms</th><th class="num">Requests per second</th><th class="num">SAR per 1,000</th></tr>
-    <tr><td>Classical baseline (processor)</td><td class="num">0.9</td><td class="num">1.3</td><td class="num">2,019</td><td class="num">0.0001</td></tr>
-    <tr><td>Fine-tuned encoder (processor)</td><td class="num">3.6</td><td class="num">5.2</td><td class="num">1,318</td><td class="num">0.0001</td></tr>
-    <tr><td>Prompted small model (accelerator)</td><td class="num">320</td><td class="num">610</td><td class="num">6</td><td class="num">0.36</td></tr>
+    <tr><td>Classical baseline (processor)</td><td class="num frag" data-frag="a">0.9</td><td class="num frag" data-frag="a">1.3</td><td class="num frag" data-frag="b">2,019</td><td class="num frag" data-frag="b">0.0001</td></tr>
+    <tr><td>Fine-tuned encoder (processor)</td><td class="num frag" data-frag="a">3.6</td><td class="num frag" data-frag="a">5.2</td><td class="num frag" data-frag="b">1,318</td><td class="num frag" data-frag="b">0.0001</td></tr>
+    <tr><td>Prompted small model (accelerator)</td><td class="num frag" data-frag="a">320</td><td class="num frag" data-frag="a">610</td><td class="num frag" data-frag="b">6</td><td class="num frag" data-frag="b">0.36</td></tr>
   </table>
-  <p class="small mt">p50, p95: median and 95th-percentile time for one request. Cost per 1,000 at full load = SAR per hour ÷ requests per hour × 1,000. A machine reserved all month is paid even when idle.</p>
-  <aside class="notes"><p>The processor rows are measured on the authors' laptop with four threads: latency one request at a time, requests per second in batches. An earlier run with one thread on a busy machine gave 46 ms for the encoder and 1.2 ms for the baseline: yours will differ, and the order will not change. The costs here are at full load; at the chamber's real volume a reserved machine is mostly idle, so divide its monthly cost by the requests it actually serves (AE-312 teaches the full method). The prompted row is a planning figure of the case: the small model on the chamber's accelerator at SAR 7.75 an hour, 6 requests a second. A processor server is assumed at SAR 0.60 an hour. Both are fictional assumptions in data/desks/planning.json.</p></aside>
+  <p class="small mt frag" data-frag="c">Cost at full load. A machine reserved all month is paid even when idle.</p>
+  <aside class="notes"><p>Explain p95, and p50 as the middle value, then ask for a guess: how many times slower is the prompted model than the encoder? Press 1: the times; about a hundred times. Press 2: requests per second, and the cost that follows. Press 3: the limit of these costs; each is SAR per hour divided by requests per hour, times 1,000.</p><p>The processor rows are measured on the authors' laptop with four threads: latency one request at a time, requests per second in batches. An earlier run with one thread on a busy machine gave 46 ms for the encoder and 1.2 ms for the baseline: yours will differ, and the order will not change. The costs here are at full load; at the chamber's real volume a reserved machine is mostly idle, so divide its monthly cost by the requests it actually serves (depth is in AE-312). The prompted row is a planning figure of the case: the small model on the chamber's accelerator at SAR 7.75 an hour, 6 requests a second. A processor server is assumed at SAR 0.60 an hour. Both are fictional assumptions in data/desks/planning.json.</p></aside>
 </section>
 
 <section class="slide" id="rule-before-numbers" data-label="The rule" data-lo="LO7">
-  <div class="kicker">Lab 1.3 · task 5</div>
-  <h2>Choose by a rule written before the numbers</h2>
+  <div class="kicker">The chamber's rule</div>
+  <h2>Cost, speed, quality: which comes first?</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Quality</b>macro F1 ≥ 0.85 on every variety</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Latency</b>p95 ≤ 150 ms</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Cost</b>the cheapest of what is left</div>
+    <div class="step c-teal frag" data-frag="a"><b>1 · Quality</b>macro F1 ≥ 0.85 on every variety</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>2 · Latency</b>p95 ≤ 150 ms</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>3 · Cost</b>the cheapest of what is left</div>
   </div>
-  <div class="callout tip mt small"><b>Here:</b> the baseline misses the floor in English, the prompted model in Gulf dialect and on latency. Only the encoder passes.</div>
-  <aside class="notes"><p>The floor is on every variety, not on the average: an average can hide a variety that fails, and Gulf-dialect members are members. The order matters: a cheap approach that misses the floor is not cheap, it is wrong. Writing the rule first stops the team from choosing the approach it built and then finding a rule that fits. Say how close the numbers are: each variety has 98 test requests, the encoder's worst variety (0.912) is 0.06 above the floor and the baseline's (0.819) 0.03 below it. A floor applied to a point estimate decides; it does not prove. Before go-live, check the chosen router on fresh labelled requests.</p></aside>
+  <div class="callout tip mt frag" data-frag="d"><b>Write the rule before the numbers.</b> Here only the encoder passes.</div>
+  <aside class="notes"><p>Ask the heading's question; let someone argue for cost first. Press 1: the floor. Press 2: the latency budget. Press 3: cost, last. Press 4: when to write it, and what it decides here: the other two miss the floor, and the prompted model misses the latency too.</p><p>The floor is on every variety, not on the average: an average can hide a variety that fails, and Gulf-dialect members are members. A cheap approach that misses the floor is not cheap, it is wrong. Writing the rule first stops the team from choosing the approach it built and then finding a rule that fits. Say how close the numbers are: each variety has 98 test requests, the encoder's worst variety (0.912) is 0.06 above the floor and the baseline's (0.819) 0.03 below it. A floor applied to a point estimate decides; it does not prove. Before go-live, check the chosen router on fresh labelled requests.</p></aside>
 </section>
 
-<section class="slide" id="when-each-wins" data-label="When each wins" data-lo="LO7">
+<section class="slide" id="when-each-wins" data-label="Other tasks" data-lo="LO7">
   <div class="kicker">The same three, other tasks</div>
-  <h2>Each approach wins somewhere</h2>
+  <h2>Each approach wins somewhere. When?</h2>
   <table class="t small">
     <tr><th>Approach</th><th>It wins when</th></tr>
-    <tr><td>Classical baseline</td><td>Labels exist, the words are stable, and a decision must be fast, cheap or easy to explain</td></tr>
-    <tr><td>Prompted model</td><td>There are no labels yet, the list of classes changes often, or volume is low</td></tr>
-    <tr><td>Fine-tuned encoder</td><td>The classes are fixed, a few hundred labels exist, volume is high and latency is tight</td></tr>
+    <tr><td>Classical baseline</td><td class="frag">Labels exist, the words are stable, and it must be easy to explain</td></tr>
+    <tr><td>Prompted model</td><td class="frag">There are no labels yet, the classes change often, or volume is low</td></tr>
+    <tr><td>Fine-tuned encoder</td><td class="frag">The classes are fixed, labels exist, volume is high and latency is tight</td></tr>
   </table>
-  <div class="callout note mt small"><b>Not permanent:</b> start prompted; fine-tune once labels exist.</div>
-  <aside class="notes"><p>A new desk next month is the test of this table: the prompted model routes to it on day one by adding a line to its description; the baseline and the encoder need labelled examples of the new desk and a new run. That is a cost of the encoder that does not show in a cost-per-request column.</p></aside>
+  <div class="callout note mt small frag"><b>Not permanent:</b> start prompted; fine-tune once labels exist.</div>
+  <aside class="notes"><p>Before each of presses 1 to 3, ask for a task where this approach is the right choice; then show the conditions. Press 1: the baseline. Press 2: the prompted model. Press 3: the encoder. Press 4: the choice can change with time.</p><p>A new desk next month is the test of this table: the prompted model routes to it on day one by adding a line to its description; the baseline and the encoder need labelled examples of the new desk and a new run. That is a cost of the encoder that does not show in a cost-per-request column.</p></aside>
 </section>
 
 <section class="slide" id="licence-one-line" data-label="Licences" data-lo="LO6">
-  <div class="kicker">Recap from AE-207, before any training</div>
+  <div class="kicker">Before any training</div>
   <h2>Every model you adapt carries a licence: record one line for it</h2>
   <ul class="bullets small">
-    <li>Three permissions in the text: to <b>adapt</b>, to <b>deploy</b>, to <b>distribute</b></li>
-    <li>The teacher of Day 2 too: may its outputs train another model?</li>
-    <li>Record model, licence, clause and date read; counsel decides open questions</li>
+    <li class="frag">Three permissions: to <b>adapt</b>, to <b>deploy</b>, to <b>distribute</b></li>
+    <li class="frag">Record the model, licence, clause and date read; counsel decides open questions</li>
   </ul>
-  <div class="callout note mt small"><b>Lab 4.4's decision memo carries this line.</b></div>
-  <aside class="notes"><p>AE-207 teaches model licences and provider terms; this slide is the reminder of where they enter an adaptation project. The course encoder and the course decoder are the Academy's own teaching models. For a published base, read the licence file in its repository, not only the tag on the card.</p><p>Sources: Qwen3-0.6B model card; LFM Open License v1.0; Apache License 2.0.</p></aside>
+  <p class="xsmall muted mt-s">More depth: AE-207.</p>
+  <aside class="notes"><p>Press 1: what to look for in the text of the licence. Press 2: the line that Lab 4.4's decision memo carries. The larger model that labels data on Day 2 needs a line too, because its licence or terms say whether its outputs may train another model.</p><p>This is a reminder of where licences enter an adaptation project; depth is in AE-207. The course encoder and the course decoder are the Academy's own teaching models. For a published base, read the licence file in its repository, not only the tag on the card.</p><p>Sources: Qwen3-0.6B model card; LFM Open License v1.0; Apache License 2.0.</p></aside>
 </section>
 
 <section class="slide" id="check-route-choice" data-lo="LO7">
@@ -461,7 +476,7 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
       <div class="opt" data-ok>The encoder: it meets the floor and the budget</div>
       <div class="opt" data-why="Treats a single miss as a failure of the method; one approach meets both conditions">None: collect more labels first</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The baseline misses the floor (0.81); the prompted model misses the budget (600 ms). Only the encoder passes both.</div>
+    <div class="callout tip why"><b>Why.</b> The baseline misses the floor; the prompted model misses the budget.</div>
   </div>
   <aside class="notes"><p>Answer: C. Follow-up: the budget is raised to 1 second. Now two approaches pass, and cost decides: the encoder on a processor is far cheaper per thousand requests than the accelerator. Ask what would make the prompted model the right answer: a new desk with no labels.</p></aside>
 </section>
@@ -474,67 +489,67 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="cost-recall" data-label="Two options" data-lo="LO6">
-  <div class="kicker">In brief; AE-312 teaches the method</div>
-  <h2>At the chamber's volume the hosted model is far cheaper than an owned accelerator</h2>
+  <div class="kicker">Two options, 40,000 requests a month</div>
+  <h2>Rent by the token, or own the machine?</h2>
   <table class="t">
-    <tr><th>Option</th><th class="num">SAR per 1,000 requests</th><th>Where a request is processed</th></tr>
-    <tr><td>Large hosted model, prompted</td><td class="num">0.51</td><td>The provider's servers</td></tr>
-    <tr class="hl"><td>Tuned small model, own accelerator</td><td class="num">141.38</td><td>The chamber's own servers</td></tr>
+    <tr><th>Option</th><th>Where a request is processed</th><th class="num">SAR per 1,000 requests</th></tr>
+    <tr><td>Large hosted model, prompted</td><td>The provider's servers</td><td class="num frag" data-frag="a">0.51</td></tr>
+    <tr><td>Tuned small model, own accelerator</td><td>The chamber's own servers</td><td class="num frag" data-frag="b">141.38</td></tr>
   </table>
-  <div class="callout warn mt small"><b>Do not soften this.</b> The machine costs SAR 5,655 a month; it matches the hosted price only at about 11 million requests a month, 276 times the chamber's volume.</div>
-  <aside class="notes"><p>AE-312 owns this arithmetic: a per-token price against a fixed monthly cost, utilisation, reserved pricing and break-even. AE-205, a prerequisite, introduced the cost of a service. This slide only states the result for the case; the rest of the session is what tuning itself adds and saves. The hosted price is the published price of the larger reference model on 15 November 2026 (USD 0.20 and 0.40 per million tokens). The owned figures are fictional planning assumptions of the case, in data/onprem.json, and Lab 1.4 supplies the monthly figure. Replace all of them with real quotes in a real project. The finding is unflattering to the small model, and it stays on the slide.</p><p>Sources: OpenRouter published prices, read 15 November 2026.</p></aside>
+  <div class="callout warn mt small frag" data-frag="c"><b>Do not soften this.</b> The machine costs SAR 5,655 a month, busy or idle.</div>
+  <p class="xsmall muted mt-s">More depth: AE-312.</p>
+  <aside class="notes"><p>Ask which option costs less per thousand requests, and by how many times. Press 1: the hosted model. Press 2: the owned machine. Press 3: why. The machine matches the hosted price only at about 11 million requests a month, 276 times the chamber's volume.</p><p>This slide only states the result for the case; how to price a hosted and an owned machine is in AE-312. The rest of the session is what tuning itself adds and saves. The hosted price is the published price of the larger reference model on 15 November 2026 (USD 0.20 and 0.40 per million tokens). The owned figures are fictional planning assumptions of the case, in data/onprem.json, and Lab 1.4 supplies the monthly figure. Replace all of them with real quotes in a real project. The finding is unflattering to the small model, and it stays on the slide.</p><p>Sources: OpenRouter published prices, read 15 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="tokens-per-request" data-label="Tokens" data-lo="LO6">
-  <div class="kicker">Lab 1.4 · measured on the 100 requests</div>
-  <h2>A prompted request is mostly instructions</h2>
+  <div class="kicker">Measured on the 100 requests</div>
+  <h2>How much of a prompted request is the member's own text?</h2>
   <div class="cols cols-3 mid">
-    <div class="stat center"><div class="big">618</div><div class="lbl">input tokens, prompted: instructions, table, rules, examples and the request</div></div>
-    <div class="stat center"><div class="big">30</div><div class="lbl">input tokens, tuned: the request alone</div></div>
-    <div class="stat center"><div class="big">32</div><div class="lbl">output tokens: one tool call</div></div>
+    <div class="stat center"><div class="big">618</div><div class="lbl">input tokens, prompted</div></div>
+    <div class="stat center frag"><div class="big">30</div><div class="lbl">input tokens, tuned: the request alone</div></div>
+    <div class="stat center frag"><div class="big">32</div><div class="lbl">output tokens: one tool call</div></div>
   </div>
-  <p class="small mt center">Counts are the lab's rough estimate (four characters of English, two and a half of Arabic to a token). A provider's own count replaces them.</p>
-  <aside class="notes"><p>The instructions are about 21 times the request. A tuned model moved the format and the behaviour into its weights, so only the request travels. One caveat to say aloud: the code table is knowledge and should stay in the context even for a tuned model, which adds tokens back. The hub tier's instructions keep it for that reason.</p></aside>
+  <aside class="notes"><p>Point at the 618: instructions, table, rules, four examples and the request. Ask how many of them the member wrote. Press 1: 30. A tuned model has the format and the behaviour in its weights, so only the request travels. Press 2: the answer is short either way.</p><p>The instructions are about 20 times the request. One caveat to say aloud: the code table is knowledge and should stay in the context even for a tuned model, which adds tokens back. The instructions that the labs use on a GPU keep it for that reason. The count is rough: four characters of English, or two and a half of Arabic, to a token. A provider's own count replaces it.</p></aside>
 </section>
 
 <section class="slide" id="token-saving" data-label="Token saving" data-lo="LO6">
-  <div class="kicker">Lab 1.4 · task 2</div>
-  <h2>The shorter request saves money only where tokens are paid</h2>
+  <div class="kicker">Tuning once costs SAR 13,260</div>
+  <h2>How many shorter requests pay that back?</h2>
   <div class="cols cols-3 mid">
-    <div class="stat center"><div class="big">0.210</div><div class="lbl">SAR per 1,000, small model prompted</div></div>
-    <div class="stat center"><div class="big">0.033</div><div class="lbl">SAR per 1,000, same model tuned</div></div>
-    <div class="stat center"><div class="big">75 million</div><div class="lbl">requests before that saving repays SAR 13,260 of tuning</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">0.210</div><div class="lbl">SAR per 1,000, small model prompted</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">0.033</div><div class="lbl">SAR per 1,000, same model tuned</div></div>
+    <div class="stat center frag" data-frag="b"><div class="big">75 million</div><div class="lbl">requests to repay the tuning</div></div>
   </div>
-  <div class="callout note mt small"><b>That is 1,879 months at the chamber's volume.</b> On its own accelerator a token costs nothing extra: the shorter request buys capacity.</div>
-  <aside class="notes"><p>The small model's published price (USD 0.08 and 0.20 per million tokens) stands in for any per-token price of a small model. The saving is SAR 0.176 per 1,000 requests and the tuning costs SAR 13,260, so tokens repay the tuning after about 75 million requests. A service with ten million requests a month would repay it in under eight months: there the token saving is a real argument for tuning. Here it is not, and the slide says so. The capacity point is Day 4's: a shorter prompt is less work per request, so the same machine answers more of them.</p></aside>
+  <div class="callout note mt small frag" data-frag="c"><b>1,879 months at the chamber's volume.</b> On its own accelerator, a shorter request buys capacity, not money.</div>
+  <aside class="notes"><p>Press 1: the price of 1,000 requests, prompted and tuned, at a per-token price. Ask for a guess: how many requests until the difference has paid SAR 13,260? Press 2: 75 million. Press 3: what that means for the chamber.</p><p>The small model's published price (USD 0.08 and 0.20 per million tokens) stands in for any per-token price of a small model. The saving is SAR 0.176 per 1,000 requests. A service with ten million requests a month would repay the tuning in under eight months: there the token saving is a real argument. Here it is not, and the slide says so. The capacity point is Day 4's: a shorter prompt is less work per request, so the same machine answers more of them.</p></aside>
 </section>
 
 <section class="slide" id="tuning-amortised" data-label="One-off" data-lo="LO6">
-  <div class="kicker">Lab 1.4 · task 3 and stretch</div>
-  <h2>Tuning is paid once per version: spread it over the requests that version serves</h2>
+  <div class="kicker">SAR 13,260 for each new version</div>
+  <h2>What does tuning add to every 1,000 requests?</h2>
   <table class="t small">
     <tr><th>A new adapter version every</th><th class="num">Requests it serves</th><th class="num">Tuning, SAR per 1,000</th><th class="num">Share of serving</th></tr>
-    <tr><td>1 month</td><td class="num">40,000</td><td class="num">331.50</td><td class="num">234%</td></tr>
-    <tr><td>3 months</td><td class="num">120,000</td><td class="num">110.50</td><td class="num">78%</td></tr>
-    <tr class="hl"><td>6 months</td><td class="num">240,000</td><td class="num">55.25</td><td class="num">39%</td></tr>
-    <tr><td>12 months</td><td class="num">480,000</td><td class="num">27.62</td><td class="num">20%</td></tr>
+    <tr><td>1 month</td><td class="num">40,000</td><td class="num frag" data-frag="a">331.50</td><td class="num frag" data-frag="a">234%</td></tr>
+    <tr><td>3 months</td><td class="num">120,000</td><td class="num frag" data-frag="b">110.50</td><td class="num frag" data-frag="b">78%</td></tr>
+    <tr><td>6 months</td><td class="num">240,000</td><td class="num frag" data-frag="b">55.25</td><td class="num frag" data-frag="b">39%</td></tr>
+    <tr><td>12 months</td><td class="num">480,000</td><td class="num frag" data-frag="b">27.62</td><td class="num frag" data-frag="b">20%</td></tr>
   </table>
-  <div class="callout note mt small"><b>Tuning is paid back in quality, not in tokens.</b> Each version pays the SAR 13,260 again, mostly for the engineer's 60 hours.</div>
-  <aside class="notes"><p>Serving on the chamber's own accelerator is SAR 141.38 per 1,000 at 40,000 requests a month: that is the reference of the last column. The engineer's share is why the rubric gives data quality 25 points and training 15. A retraining schedule is a cost decision as well as a quality one: plan for it when the request mix changes, and reuse the data pipeline so that the next version costs less than the first.</p></aside>
+  <div class="callout note mt small frag" data-frag="c"><b>Tuning is paid back in quality, not in tokens.</b></div>
+  <aside class="notes"><p>Ask the room to work out the first row: 13,260 divided by 40 thousand requests. Press 1: the answer, and its share of the serving cost. Press 2: the cost falls as one version serves longer. Press 3: what the money buys.</p><p>Serving on the chamber's own accelerator is SAR 141.38 per 1,000 at 40,000 requests a month: that is the reference of the last column. The engineer's share is why the rubric gives data quality 25 points and training 15. A retraining schedule is a cost decision as well as a quality one: plan for it when the request mix changes, and reuse the data pipeline so that the next version costs less than the first.</p></aside>
 </section>
 
 <section class="slide" id="placement-decides" data-label="Placement" data-lo="LO6">
   <div class="kicker">What actually decides</div>
-  <h2>Cost argues for the hosted model; placement rules it out</h2>
+  <h2>Cost argues for a model the chamber may not use</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A request names an owner, a mobile number, sometimes an identity number: <b>personal data</b></li>
-      <li>The chamber classifies registration requests as <b>Restricted</b></li>
-      <li>Its requirement: they are processed on its <b>own servers</b></li>
+      <li>A request names an owner and a mobile number: <b>personal data</b></li>
+      <li class="frag" data-frag="a">It is <b>Restricted</b>: it stays on the chamber's <b>own servers</b></li>
+      <li class="frag" data-frag="a"><dfn data-term="data placement|placement">Data placement</dfn>, where a request is processed, rules the hosted model out</li>
     </ul>
-    <div class="card c-teal"><h4>The honest sentence for the memo</h4><p class="small mb0">"The chamber pays about SAR 197 per thousand requests, machine and tuning, to keep members' data on its own servers. This is the premium, and this is why it is worth paying."</p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>The honest sentence for the memo</h4><p class="small mb0">"The chamber pays about SAR 197 per thousand requests, machine and tuning, to keep members' data on its own servers."</p></div>
   </div>
-  <aside class="notes"><p>The Personal Data Protection Law's definition of personal data lists names, identification numbers and contact numbers among its examples. The Data Classification Policy defines the levels a public entity assigns, and the Generative AI Guideline for Government asks entities to keep information classified Restricted or higher out of prompts. The chamber is fictional and its requirement is the case study's; in a real project the data protection officer states it, not the engineer.</p><p>Sources: Personal Data Protection Law; Data Classification Policy; Generative AI Guideline for Government.</p></aside>
+  <aside class="notes"><p>Start with what the requests hold. Press 1: the chamber's requirement, and its name. Then ask for the total the chamber pays per thousand requests with a new version every six months: machine 141.38 plus tuning 55.25. Press 2: the sentence, with that sum. The memo names the premium and says why it is worth paying.</p><p>The Personal Data Protection Law's definition of personal data lists names, identification numbers and contact numbers among its examples. The Data Classification Policy defines the levels a public entity assigns, and the Generative AI Guideline for Government asks entities to keep information classified Restricted or higher out of prompts. The chamber is fictional and its requirement is the case study's; in a real project the data protection officer states it, not the engineer.</p><p>Sources: Personal Data Protection Law; Data Classification Policy; Generative AI Guideline for Government.</p></aside>
 </section>
 
 <section class="slide" id="check-amortise" data-lo="LO6">
@@ -562,20 +577,20 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
   <div class="kicker">Day 1</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Sort before you train</h4><p class="small mb0">Knowledge goes to the context, format to the prompt first, behaviour to tuning or distillation. With counts.</p></div>
-    <div class="card c-coral"><h4>Freeze a strong baseline</h4><p class="small mb0">The adapter is compared with the best prompt on the same model, never with the first one.</p></div>
-    <div class="card c-purple"><h4>Choose by a rule</h4><p class="small mb0">A quality floor on every variety, a latency budget, then cost, and the price of the choice stated.</p></div>
+    <div class="card c-teal frag"><h4>Sort before you train</h4><p class="small mb0">Knowledge: the context. Format: the prompt first. Behaviour: tuning or distillation.</p></div>
+    <div class="card c-coral frag"><h4>Freeze a strong baseline</h4><p class="small mb0">The best prompt on the same model.</p></div>
+    <div class="card c-purple frag"><h4>Choose by a rule</h4><p class="small mb0">A quality floor on every variety, a latency budget, then cost.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one number from today they would put in a memo. Collect them. Then say what today produced: a decision table, a frozen baseline, a routing decision and a cost table. Four of the six sections of Lab 4.4's memo already exist.</p></aside>
+  <aside class="notes"><p>Ask each table for the one number from today they would put in a memo. Collect them, then press. Press 1: sorting. Press 2: the baseline. Press 3: the rule. Then say what today produced: a decision table, a frozen baseline, a routing decision and a cost table. Lab 4.4's memo draws on them.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Tomorrow</div>
   <h1>Day 2 · Data for tuning</h1>
-  <p class="lead">500 pilot traces, the registry desk's corrections and a larger model's labels become one clean tuning set.</p>
+  <p class="lead">A pilot's requests, the desk's corrections and a larger model's labels become one clean tuning set.</p>
   <ul class="bullets">
-    <li>Guided self-study before tomorrow: read your model's chat template on its model card, and find where a tool call goes</li>
-    <li>Keep today's files in <code>labs/artifacts/</code>; tomorrow starts from supplied files anyway</li>
+    <li>Before tomorrow: open your model's card and find the exact text it expects for a tool call</li>
+    <li>Tomorrow starts from supplied files</li>
   </ul>
-  <aside class="notes"><p>The pre-work is short on purpose: participants who have looked at one real chat template get through Lab 2.3 twice as fast. Remind the room that every lab tomorrow starts from supplied data, so nobody is behind.</p></aside>
+  <aside class="notes"><p>The pre-work is short on purpose: the text format is called the chat template, and participants who have looked at one real template get through Lab 2.3 twice as fast. Every lab tomorrow starts from supplied data; keeping today's files in labs/artifacts is still a good habit.</p></aside>
 </section>
