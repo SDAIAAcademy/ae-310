@@ -38,12 +38,12 @@
     {
       "id": "check-failure-class-q1",
       "type": "single",
-      "prompt": "The assistant writes valid calls, but for \"building materials\" it answers with activity code G-46. The larger model, with the same instructions, makes the same mistake. What do you try first?",
+      "prompt": "The assistant writes valid calls, but for \"building materials\" it answers with activity code G-46. The larger model makes the same mistake. What do you try first?",
       "options": [
         "Tune the small model on examples that contain the codes",
         "Replace the small model with a larger one",
         "Put the chamber's code table in the context",
-        "Add a stricter output schema"
+        "Enforce a stricter output format"
       ],
       "key": {
         "indices": [
@@ -57,29 +57,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Both models fail, so capability is not the cause. The table is a fact the models were never given, and it changes: it belongs in the context.",
+      "explanation": "Both models fail, so capability is not the cause. The table is a fact, and it changes: it belongs in the context.",
       "misconceptions": [
         "Treats a missing fact as a missing skill: no example set makes the model know a table that changes every year",
         "Assumes capability is the problem, although the larger model fails in the same way",
         "",
-        "Fixes the form of an answer whose form is already valid: the schema cannot supply the right code"
+        "Fixes the form of an answer whose form is already valid: a stricter format cannot supply the right code"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 14
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 16
     },
     {
       "id": "check-baseline-q1",
       "type": "single",
       "prompt": "A colleague reports: \"Our adapter scores 84 on the 100 requests; the prompted model scored 27.\" The 27 is version 0. What does the report show?",
       "options": [
-        "Less than it claims: the adapter must be compared with the frozen baseline, 67",
+        "Less than it claims: compare the adapter with the frozen baseline, 67",
         "That tuning gained 57 points",
-        "Nothing, because 100 requests are too few to measure anything",
-        "That the adapter should be compared with the larger model only"
+        "Nothing: 100 requests are too few to measure anything",
+        "That only the larger model is a fair comparison"
       ],
       "key": {
         "indices": [
@@ -93,7 +93,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The baseline is the best prompt on the same model. Against 67 the gain is 17 points, still to be tested as a paired difference on the test set.",
+      "explanation": "The baseline is the best prompt on the same model. Against 67 the gain is 17 points.",
       "misconceptions": [
         "",
         "Takes the largest available difference as the effect of tuning, although 40 of those points came from words",
@@ -103,9 +103,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 25
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 27
     },
     {
       "id": "check-route-choice-q1",
@@ -129,7 +129,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The baseline misses the floor (0.81); the prompted model misses the budget (600 ms). Only the encoder passes both.",
+      "explanation": "The baseline misses the floor; the prompted model misses the budget.",
       "misconceptions": [
         "Chooses on cost and latency before checking the quality floor, which the baseline misses",
         "Chooses the best worst-variety score and ignores the latency budget, which it exceeds four times",
@@ -139,9 +139,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 39
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 41
     },
     {
       "id": "check-amortise-q1",
@@ -175,9 +175,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 47
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 49
     },
     {
       "id": "review-day1-q1",
@@ -201,7 +201,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A behaviour failure is fixed by examples of the right decision in the situation where the model decides wrongly. Data for tuning is chosen by failure class.",
+      "explanation": "A behaviour failure needs examples of the right decision where the model decides wrongly. Choose data by failure class.",
       "misconceptions": [
         "Adds knowledge the prompt already holds: the failure is a decision, not a missing fact",
         "",
@@ -211,8 +211,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 3
     },
     {
@@ -237,7 +237,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The registry would reject the call, so it is not a usable label. Whatever you do with it must be visible in the counts.",
+      "explanation": "The registry would reject the call, so it is not a usable label. Whatever you do must show in the counts.",
       "misconceptions": [
         "Trusts a person's label over the tool it must call: the model would learn a value the registry refuses",
         "Puts your own guess into the set under the desk's name, with no record of the change",
@@ -247,8 +247,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 13
     },
     {
@@ -257,9 +257,9 @@
       "prompt": "A teacher labelled 1,000 requests. Schema and rule checks kept 960. Nobody has read any of them. What can you state about the 960?",
       "options": [
         "They are 96% accurate",
-        "They contain no errors, because the bad ones were rejected",
-        "They cannot be used until every one is read by staff",
-        "They are valid and consistent with their requests; their error rate is unknown until a sample is audited"
+        "They contain no errors: the bad ones were rejected",
+        "They cannot be used until staff read every one",
+        "They are valid and agree with their requests; their error rate is unknown until a sample is audited"
       ],
       "key": {
         "indices": [
@@ -273,7 +273,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A verifier removes what it can detect. The rate of what it cannot detect is measured by people, on a sample, with an interval.",
+      "explanation": "A verifier removes what it can detect. People measure the rest, on a sample, with an interval.",
       "misconceptions": [
         "Reads yield as accuracy: passing the checks says the labels are well-formed and consistent, not right",
         "Assumes the checks see every error, although a valid, consistent call can be the wrong decision",
@@ -283,18 +283,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 22
     },
     {
       "id": "check-template-q1",
       "type": "single",
-      "prompt": "A freshly tuned adapter produces the correct tool call and then continues with more calls and stray text until the token limit. The base model never did this. Where do you look first?",
+      "prompt": "A new adapter writes the correct tool call and then continues with more calls and stray text until the token limit. The base model never did this. Where do you look first?",
       "options": [
-        "The rendered training text: is there an end-of-turn token after the assistant's answer?",
+        "The training text: is there an end-of-turn token after the assistant's answer?",
         "The learning rate: it was too high",
-        "The server: raise the stop-token limit",
+        "The server: raise the token limit",
         "The tuning set: it needs more examples"
       ],
       "key": {
@@ -319,8 +319,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 32
     },
     {
@@ -345,7 +345,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The row carries no member's content and is how members really write. It stays, and the count goes in the report so that the reader can judge the test.",
+      "explanation": "It carries no member's content and is how members really write. It stays, and the count lets the reader judge the test.",
       "misconceptions": [
         "Treats any shared text as a leak and would delete every short, common request from training",
         "",
@@ -355,19 +355,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 43
     },
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "You are about to train on 661 examples. Which check from yesterday can no longer be made once the run has finished and the loss has fallen?",
+      "prompt": "You are about to train on 661 examples. Which of these must be checked before the first step, because nothing in the run will show the fault?",
       "options": [
         "That the tuned model beats the base on the test set",
         "That the validation loss fell",
         "That the rendered text ends the turn and matches the model's template",
-        "That the adapter has the intended rank"
+        "That the adapter has the intended size"
       ],
       "key": {
         "indices": [
@@ -381,7 +381,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A wrong rendering trains without complaint: the loss falls on whatever text it is given. It can be checked afterwards, but by then the run has been paid for.",
+      "explanation": "A wrong rendering trains without complaint: the loss falls on whatever text it is given. Found afterwards, it has cost a run.",
       "misconceptions": [
         "Can still be made afterwards: the test set is opened on Day 4",
         "A property of the run, read from its log after it ends",
@@ -391,14 +391,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 3
     },
     {
       "id": "check-adapter-q1",
       "type": "single",
-      "prompt": "A base has 24 layers. You put a rank-8 adapter on the query and value projections of each layer; each is a 1,024 × 1,024 matrix. How many parameters train?",
+      "prompt": "A base has 24 layers. You put a rank-8 adapter on the query and value matrices of each layer; each is 1,024 × 1,024. How many parameters train?",
       "options": [
         "16,384",
         "32,768",
@@ -417,7 +417,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Each adapted matrix adds r × (d_in + d_out) = 8 × 2,048 = 16,384. There are 2 × 24 = 48 of them: 48 × 16,384 = 786,432.",
+      "explanation": "Each matrix adds r × (d_in + d_out) = 8 × 2,048 = 16,384. There are 2 × 24 = 48 of them.",
       "misconceptions": [
         "Counts one matrix of one layer: 8 × (1,024 + 1,024)",
         "Counts both matrices of a layer but forgets there are 24 layers",
@@ -427,8 +427,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 15
     },
     {
@@ -453,7 +453,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Weights are the floor. Training needs headroom for activations, which grow with batch size and sequence length; 4 bits leaves it, 16 bits does not.",
+      "explanation": "Weights are the floor. Training needs headroom for activations: 4 bits leaves it, 16 bits does not.",
       "misconceptions": [
         "13 GB of weights leave about 3 GB for activations of every token in the batch: too little for training",
         "",
@@ -463,14 +463,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 23
     },
     {
       "id": "check-sweep-q1",
       "type": "single",
-      "prompt": "On 120 validation requests: rank 8 scores 101, rank 32 scores 102, rank 64 scores 100. Each is one run. Which do you choose, and on what ground?",
+      "prompt": "On 120 validation requests: rank 8 scores 101, rank 32 scores 102, rank 64 scores 100. Each is one run. Which do you choose, and why?",
       "options": [
         "Rank 8: the three cannot be told apart, and it is the cheapest",
         "Rank 32: it has the highest score",
@@ -489,7 +489,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Differences of one or two requests are inside the noise of a single run. Among runs that cannot be told apart, take the cheapest, and say so.",
+      "explanation": "Differences of one or two requests are inside the noise of a single run. Among equals take the cheapest, and say so.",
       "misconceptions": [
         "",
         "Reads a difference of one request in 120 as real, and pays four times the parameters for it",
@@ -499,8 +499,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 32
     },
     {
@@ -510,8 +510,8 @@
       "options": [
         "Train the student for more steps",
         "Raise the adapter's rank",
-        "Lower the sampling temperature of the student",
-        "The data: correct or remove those teacher labels, or add staff corrections for that kind of request"
+        "Lower the student's sampling temperature",
+        "The data: correct or remove those labels, or add staff corrections of that kind"
       ],
       "key": {
         "indices": [
@@ -525,7 +525,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The student learnt what it was shown. A systematic error in the labels is fixed in the labels; no training setting removes it.",
+      "explanation": "The student learnt what it was shown. A systematic error in the labels is fixed in the labels.",
       "misconceptions": [
         "Fits the same wrong labels more closely",
         "Adds capacity to learn the same wrong labels",
@@ -535,17 +535,17 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 41
     },
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "Yesterday you chose a rank and a learning rate. A colleague suggests checking the three best settings on the test set this morning and shipping the winner. What is wrong with that?",
+      "prompt": "Yesterday you chose a rank and a learning rate. A colleague suggests scoring the three best settings on the test set this morning and shipping the winner. What is wrong with that?",
       "options": [
         "The test set is too small to compare three settings",
-        "The winner's test score would then be a score it was selected on, not an estimate for new requests",
+        "The winner was selected on its test score, so that score no longer estimates new requests",
         "Evaluating three adapters changes their weights",
         "It takes too long"
       ],
@@ -561,7 +561,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Choosing is fitting. The setting was chosen on validation requests; the test set is opened once, to report the model that was already chosen.",
+      "explanation": "Choosing is fitting. Settings are chosen on validation requests; the test set is opened once, to report the model already chosen.",
       "misconceptions": [
         "The size of the test set is not the problem: 400 requests is more than validation had",
         "",
@@ -571,14 +571,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 3
     },
     {
       "id": "check-paired-q1",
       "type": "single",
-      "prompt": "On 400 held-out requests a tuned model scores 352 and a larger prompted model 360. The tuned model alone is right on 18 requests, the larger alone on 26. The paired interval for the difference is −5.3 to +1.3 points. What do you write?",
+      "prompt": "On 400 held-out requests a tuned model scores 352 and a larger prompted model 360. The tuned model alone is right on 18, the larger alone on 26. The paired interval is −5.3 to +1.3 points. What do you write?",
       "options": [
         "The larger model is better by 2 points",
         "The two models are equally good",
@@ -597,7 +597,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "An interval that contains zero supports no ranking. It does bound how much worse the tuned model can be: the owner needs that bound.",
+      "explanation": "An interval that contains zero supports no ranking. It does bound how much worse the tuned model can be, which the owner needs.",
       "misconceptions": [
         "Reads the two totals without the interval, which contains zero",
         "Turns 'no difference shown' into 'no difference exists': the interval allows up to 5 points",
@@ -607,14 +607,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 11
     },
     {
       "id": "check-regression-q1",
       "type": "single",
-      "prompt": "A tuned model gains 30 points on its task. On a general check it holds its score on four tasks and falls from 40 of 40 to 12 of 40 on translation. The overall general score falls by 14%. What goes in the model card?",
+      "prompt": "A tuned model gains 30 points on its task. On a general check it holds its score on four tasks and falls from 40 of 40 to 12 of 40 on translation. The overall general score falls by 14%. What do you tell the model's users?",
       "options": [
         "The regression by task: translation fell from 40 to 12 of 40; the other four held",
         "\"General abilities: −14%\"",
@@ -633,7 +633,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A reader who depends on translation needs that line. An average is true and useless here; \"no other abilities\" claims more than was measured.",
+      "explanation": "A reader who depends on translation needs that line. An average hides it; \"no other abilities\" claims more than was measured.",
       "misconceptions": [
         "",
         "Hides one collapsed ability behind an average of five",
@@ -643,8 +643,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 20
     },
     {
@@ -669,7 +669,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Capacity is the highest throughput whose latency still meets the target: 16 in flight, 55 a second, p95 of 900 ms.",
+      "explanation": "Capacity is the highest throughput whose latency still meets the target: 16 in flight, 55 a second.",
       "misconceptions": [
         "Takes the highest throughput and ignores that one answer in twenty then takes over three seconds",
         "",
@@ -679,8 +679,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 29
     },
     {
@@ -715,8 +715,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 38
     },
     {
@@ -751,9 +751,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 8
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 10
     },
     {
       "id": "q-levers-02",
@@ -787,9 +787,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 13
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 15
     },
     {
       "id": "q-levers-03",
@@ -813,7 +813,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The decision is right and its wrapping is wrong: a schema hint, an example or tuning on the format fixes it.",
+      "explanation": "The decision is right and its wrapping is wrong: a clearer instruction, an example or tuning on the format fixes it.",
       "misconceptions": [
         "Forgets that the registry only accepts what parses",
         "Sees a rejected call and assumes a missing fact",
@@ -823,9 +823,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 11
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 13
     },
     {
       "id": "q-levers-04",
@@ -859,9 +859,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 9
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 11
     },
     {
       "id": "q-baseline-01",
@@ -871,7 +871,7 @@
         "A comparison with a model twice the size, tuned alike",
         "The score of the best prompt on the same model",
         "A larger training set",
-        "The training loss curve"
+        "The curves of the training run"
       ],
       "key": {
         "indices": [
@@ -895,9 +895,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 17
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 19
     },
     {
       "id": "q-baseline-02",
@@ -931,9 +931,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 22
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 24
     },
     {
       "id": "q-baseline-03",
@@ -967,9 +967,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 23
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 25
     },
     {
       "id": "q-licence-01",
@@ -1003,14 +1003,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 38
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 40
     },
     {
       "id": "q-licence-02",
       "type": "single",
-      "prompt": "A model card shows the licence tag \"other\". What is the next step before choosing the model?",
+      "prompt": "A model's page shows the licence tag \"other\". What is the next step before choosing the model?",
       "options": [
         "Assume it is permissive, since the weights are public",
         "Open the licence file, read it and record the date",
@@ -1039,9 +1039,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 38
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 40
     },
     {
       "id": "q-cost-01",
@@ -1075,9 +1075,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 45
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 47
     },
     {
       "id": "q-cost-02",
@@ -1111,9 +1111,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 46
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 48
     },
     {
       "id": "q-cost-03",
@@ -1147,9 +1147,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 43
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 45
     },
     {
       "id": "q-data-01",
@@ -1183,8 +1183,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 7
     },
     {
@@ -1219,8 +1219,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 9
     },
     {
@@ -1255,8 +1255,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 21
     },
     {
@@ -1291,8 +1291,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 20
     },
     {
@@ -1327,8 +1327,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 21
     },
     {
@@ -1337,7 +1337,7 @@
       "prompt": "After tuning, a model writes the correct tool call and then continues generating until the token limit. The training loss fell normally. What is the most likely cause?",
       "options": [
         "The learning rate was too low",
-        "The adapter rank was too small to learn where an answer stops",
+        "The adapter was too small to learn where an answer stops",
         "The tuning set held too few examples",
         "The training text had no end-of-turn token after the answer"
       ],
@@ -1363,8 +1363,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 29
     },
     {
@@ -1399,8 +1399,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 30
     },
     {
@@ -1435,8 +1435,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 26
     },
     {
@@ -1471,8 +1471,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 38
     },
     {
@@ -1507,8 +1507,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 37
     },
     {
@@ -1543,8 +1543,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 39
     },
     {
@@ -1554,7 +1554,7 @@
       "options": [
         "None: the model ignores digits",
         "Inputs unlike the training data, and personal data in the logs",
-        "Training must be repeated with a larger rank to absorb the digits",
+        "Training must be repeated with a larger adapter to absorb the digits",
         "The adapter no longer loads on the base model"
       ],
       "key": {
@@ -1579,8 +1579,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 40
     },
     {
@@ -1615,8 +1615,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 8
     },
     {
@@ -1651,8 +1651,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 8
     },
     {
@@ -1687,8 +1687,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 11
     },
     {
@@ -1723,8 +1723,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 12
     },
     {
@@ -1759,8 +1759,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 14
     },
     {
@@ -1795,8 +1795,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 18
     },
     {
@@ -1831,8 +1831,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 19
     },
     {
@@ -1867,8 +1867,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 21
     },
     {
@@ -1903,8 +1903,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 28
     },
     {
@@ -1939,8 +1939,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 29
     },
     {
@@ -1975,8 +1975,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 26
     },
     {
@@ -2011,8 +2011,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 35
     },
     {
@@ -2047,8 +2047,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 39
     },
     {
@@ -2083,8 +2083,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 40
     },
     {
@@ -2119,8 +2119,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 6
     },
     {
@@ -2155,8 +2155,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 7
     },
     {
@@ -2191,8 +2191,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 10
     },
     {
@@ -2227,8 +2227,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 9
     },
     {
@@ -2263,8 +2263,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 17
     },
     {
@@ -2299,8 +2299,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 16
     },
     {
@@ -2335,8 +2335,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 18
     },
     {
@@ -2371,14 +2371,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 19
     },
     {
       "id": "q-regress-05",
       "type": "single",
-      "prompt": "A general check of five tasks shows no regression after tuning. Which statement may the model card make?",
+      "prompt": "A general check of five tasks shows no regression after tuning. Which statement may the report make?",
       "options": [
         "\"General abilities improved\"",
         "\"Tuning did not affect any of the other abilities\"",
@@ -2407,8 +2407,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 15
     },
     {
@@ -2443,8 +2443,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 23
     },
     {
@@ -2479,8 +2479,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 25
     },
     {
@@ -2515,8 +2515,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 27
     },
     {
@@ -2551,8 +2551,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 27
     },
     {
@@ -2587,8 +2587,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 28
     },
     {
@@ -2623,8 +2623,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 28
     },
     {
@@ -2659,8 +2659,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 33
     },
     {
@@ -2695,8 +2695,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 35
     },
     {
@@ -2731,8 +2731,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 36
     },
     {
@@ -2767,8 +2767,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 34
     },
     {
@@ -2803,17 +2803,17 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 8
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 10
     },
     {
       "id": "q-baseline-04",
       "type": "multi",
-      "prompt": "A team reports that tuning beat prompting by 19 points. Its evaluation log reads:\nBaseline: prompt version 1, written on the first day; 52 of 100 test requests right.\nPrompt version 4: written later with a schema hint; never run on the test set.\nTuned model: 71 of 100 on the same test requests.\nEpoch choice: the epoch with the best score on the same test requests.\nWhich TWO facts make the 19-point gain unreliable? (Choose TWO.)",
+      "prompt": "A team reports that tuning beat prompting by 19 points. Its evaluation log reads:\nBaseline: prompt version 1, written on the first day; 52 of 100 test requests right.\nPrompt version 4: written later with a schema hint; never run on the test set.\nTuned model: 71 of 100 on the same test requests.\nTraining length: the number of passes over the data with the best score on the same test requests.\nWhich TWO facts make the 19-point gain unreliable? (Choose TWO.)",
       "options": [
         "The baseline is an early prompt, and the later prompt with a schema hint was never measured",
-        "The tuned model's epoch was chosen on the test requests it is now scored on",
+        "The tuned model's training length was chosen on the test requests it is now scored on",
         "Both systems were scored on the same 100 test requests rather than on separate ones",
         "A test set of 100 requests is too small to compare two systems at all"
       ],
@@ -2830,7 +2830,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "71 − 52 = 19 points, but against a weak prompt, and with an epoch picked on the test set itself. Run prompt version 4 on the test set, choose the epoch on validation data, then compare once. Scoring both systems on the same requests is right: it allows a paired test. With 100 requests the interval is wide, and the report should state it; the comparison is still possible.",
+      "explanation": "71 − 52 = 19 points, but against a weak prompt, and with a training length picked on the test set itself. Run prompt version 4 on the test set, choose the training length on validation data, then compare once. Scoring both systems on the same requests is right: it allows a paired test. With 100 requests the interval is wide, and the report should state it; the comparison is still possible.",
       "misconceptions": [
         "",
         "",
@@ -2840,9 +2840,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 17
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 19
     },
     {
       "id": "q-route-01",
@@ -2851,7 +2851,7 @@
       "options": [
         "Padding tokens get no vectors from the encoder, so there is nothing to average",
         "Averaging padding in makes a request's vector depend on the other requests in its batch",
-        "Padding tokens hold the labels during training, so including them would leak the answer",
+        "Padding tokens hold the labels during training, so including them would give the answer away",
         "Leaving padding out makes training faster, but it gives the same predictions as including it"
       ],
       "key": {
@@ -2876,9 +2876,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 31
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 33
     },
     {
       "id": "q-route-02",
@@ -2912,9 +2912,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 33
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 35
     },
     {
       "id": "q-route-03",
@@ -2922,7 +2922,7 @@
       "prompt": "A permits office routes requests to six teams. None of its test requests appears in any training data. A word-count baseline trained on 400 labelled requests scores macro F1 0.91 on requests phrased like the training set, and 0.62 on requests in new phrasings. An encoder pretrained on 20,000 unlabelled past requests, then fine-tuned on the same 400, scores 0.90 and 0.84. What best explains the encoder's smaller drop?",
       "options": [
         "The encoder has more parameters, so it memorised more of the 400 labelled requests",
-        "The baseline trained for too many epochs and overfitted the phrasings of its training set",
+        "The baseline trained for too many epochs; stopped earlier, it would have kept its score on new phrasings",
         "The encoder saw the test requests during pretraining, so its score on them is inflated",
         "Pretraining on unlabelled requests placed new phrasings near known ones before any label"
       ],
@@ -2941,16 +2941,16 @@
       "explanation": "The baseline drops 0.91 − 0.62 = 0.29; the encoder drops 0.90 − 0.84 = 0.06. The baseline has weights only for the words of its 400 labelled requests. From 20,000 unlabelled requests the encoder learned which words occur in the same places, so a new phrasing of a known request already sits near it.",
       "misconceptions": [
         "Memorising the labelled requests helps on those requests, not on phrasings they do not contain",
-        "Overfitting would also lower the baseline's score on familiar phrasings, and that score is 0.91",
+        "False: fewer passes give no weight to words that the 400 labelled requests never contain",
         "The facts rule this out: no test request is in any training data",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 34
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 36
     },
     {
       "id": "q-route-04",
@@ -2984,9 +2984,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 37
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 39
     },
     {
       "id": "q-cost-04",
@@ -3020,9 +3020,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
-      "slide": 35
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
+      "slide": 37
     },
     {
       "id": "q-data-13",
@@ -3057,8 +3057,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 8
     },
     {
@@ -3093,8 +3093,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 20
     },
     {
@@ -3105,7 +3105,7 @@
         "Run B trained on text that does not match what the server sends at inference",
         "Run B's hand-written template made each example longer, so fewer examples fitted",
         "Run B's loss also trained the model to write the prompts, not only the answers",
-        "600 examples are too few to teach tool calls without a larger adapter rank"
+        "600 examples are too few to teach tool calls without a larger adapter"
       ],
       "key": {
         "indices": [
@@ -3120,18 +3120,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A model learns the strings it is trained on. Run B learned its calls after a template the server never sends, and spent part of its loss on predicting prompts. Run A reaches 81 of 100 with the same 600 examples and settings, so neither data size nor rank explains the 47-point gap.",
+      "explanation": "A model learns the strings it is trained on. Run B learned its calls after a template the server never sends, and spent part of its loss on predicting prompts. Run A reaches 81 of 100 with the same 600 examples and settings, so neither data size nor adapter size explains the 47-point gap.",
       "misconceptions": [
         "",
         "Both runs used all 600 examples; length changes the tokens per step, not the examples seen",
         "",
-        "Run A reaches 81 of 100 with the same 600 examples and the same rank"
+        "Run A reaches 81 of 100 with the same 600 examples and the same adapter size"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 29
     },
     {
@@ -3166,8 +3166,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 38
     },
     {
@@ -3202,8 +3202,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 8
     },
     {
@@ -3238,8 +3238,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 13
     },
     {
@@ -3274,8 +3274,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 18
     },
     {
@@ -3310,8 +3310,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 26
     },
     {
@@ -3346,8 +3346,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 39
     },
     {
@@ -3382,8 +3382,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 7
     },
     {
@@ -3418,8 +3418,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 19
     },
     {
@@ -3454,8 +3454,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 23
     },
     {
@@ -3490,8 +3490,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797352897000,
-      "updatedAt": 1797352897000,
+      "createdAt": 1797718279000,
+      "updatedAt": 1797718279000,
       "slide": 36
     }
   ]

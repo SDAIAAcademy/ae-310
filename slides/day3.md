@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -32,25 +32,25 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Settings that matter**: Rank, scaling, learning rate and schedule: which settings move the score, read from a sweep
 - **Session 4 · Distilling a behaviour**: A behaviour is a policy: teach the student what the larger model does, errors included
 
-#### [day3#review-day2] What must be true of the text before the first training step?
+#### [day3#review-day2] Which check cannot wait until after the run?
 
 *Review of Day 2*
 
-**Question:** You are about to train on 661 examples. Which check from yesterday can no longer be made once the run has finished and the loss has fallen?
+**Question:** You are about to train on 661 examples. Which of these must be checked before the first step, because nothing in the run will show the fault?
 
 - A. That the tuned model beats the base on the test set
 - B. That the validation loss fell
 - C. That the rendered text ends the turn and matches the model's template
-- D. That the adapter has the intended rank
+- D. That the adapter has the intended size
 
 #### [day3#two-tiers] One code path, two base models
 
 *How today runs*
 
-- **On a notebook GPU.** A small open-weight model from the Hub, Qwen3-0.6B, in 16 bits or in 4 bits. Downloaded into the notebook, not to your laptop. Free GPUs vary in type and limits.
-- **On a processor.** The course model in the repository: the same layout at about one million parameters, with its own tokeniser and template. A run takes a few minutes.
+- **On a notebook GPU.** Qwen3-0.6B, a small open-weight model, downloaded into the notebook. Free GPUs vary in type and limits.
+- **On a processor.** The course model in the repository: about one million parameters. A run takes a few minutes.
 
-> **The supplied runs and all numbers on the slides are the course model's.** It was pretrained by the course to stand where a small open-weight model stands in this case: able in general, refusing requests for personal data, and answering registration requests in an older text format.
+> **All numbers on the slides are the course model's.** It stands in for a small open-weight model; nobody would deploy it.
 
 ### Session 1: Low-rank adapters
 
@@ -65,50 +65,53 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#what-the-base-does] The base writes calls in the wrong form, and often copies the number wrong
+#### [day3#what-the-base-does] The base answers a request. What is wrong with it?
 
 *Before any training*
 
 **request:** Request: certificate of membership. CR number 4042480051.
 
-**base (weak example):** CALL issue_certificate cr_number=4042480051 kind=membership
+**base:** CALL issue_certificate cr_number=4042480051 kind=membership
 
 **wanted:** \<tool_call> {"name": "issue_certificate", "arguments": {"cr_number": "4042480051", "kind": "membership"}} \</tool_call>
 
-On the 120 validation requests the base produces **3 valid calls**. In its old format it has the content right on 41 of the 101 requests that need a registry call; most of its misses (46 of 60) are a registration number copied wrong.
+On the 120 validation requests it writes **3 valid calls**. Reading its old format instead, it misses 60 of the 101 that need a registry call, 46 of them by copying the registration number wrong.
 
-#### [day3#full-tuning-cost] Full fine-tuning moves every weight, and keeps a copy per task
+#### [day3#full-tuning-cost] What does it cost to train every weight?
 
-*Why not train everything?*
+*Before we train*
 
-- Gradients and optimiser state for every parameter: several times the memory of the weights
-- One full copy of the model for each task you tune
-- Every weight can move, so everything the base knew can be disturbed
+> **Recap.** A gradient says, for each weight, which way lowers the loss; the optimiser uses it to take the step.
 
-- **The adapter's bet.** The change a task needs is small and has structure. Freeze the base; learn only a low-rank correction to a few of its matrices.
+- **Memory:** a gradient and the optimiser's own numbers for every weight
+- **Storage:** one full copy of the model for each task
+- **Damage:** every weight can move, so everything the base knew can be disturbed
 
-#### [day3#lora-idea] W stays frozen; the adapter adds B·A beside it
+- **The adapter's bet.** The change a task needs is small. Freeze the base, so that its weights no longer move, and train a small correction beside it.
 
-*Low-rank adaptation*
+#### [day3#lora-idea] W stays frozen; the adapter adds two thin matrices beside it
+
+*Low-rank adaptation (LoRA)*
 
 1. **W** d_out × d_in, frozen
 2. **B** d_out × r, starts at zero
 3. **A** r × d_in, starts random
 4. **alpha / r** a fixed scale
 
-- Parameters added to one matrix: **r × (d_in + d_out)**
-- B starts at zero, so at step 0 the adapted model **is** the base
-- Which matrices get an adapter is a setting: today, the query and value projections of every attention layer
+- The rank, r, is how thin they are: 2, 8 or 32, where W has hundreds or thousands
+- Weights added to one matrix: **r × (d_in + d_out)**
+- At step 0, B·A is zero: the adapted model **is** the base
+- Today's adapters sit on the query and value matrices, two of those that attention uses to compare tokens and pass on their content
 
-#### [day3#what-trains] 1.7% of the parameters train
+#### [day3#what-trains] How much of the course model trains?
 
-*Lab 3.1 · task 1*
+*Rank 8, on 8 matrices of 128 × 128*
 
 - **959,232** parameters in the course model, all frozen
-- **16,384** in a rank-8 adapter on 8 matrices
-- **68 KB** the adapter on disk: the only file you ship per task
+- **16,384** in the adapter: 1.7%
+- **68 KB** on disk: all you ship per task
 
-> **Count before you train.** If the trainable share is not what you expect, the adapter is on the wrong modules, or the base is not frozen.
+> **Count before you train.** An unexpected count means the adapter is on the wrong matrices, or the base is not frozen.
 
 #### [day3#training-loop] The whole training loop fits on a slide
 
@@ -130,9 +133,11 @@ for step in range(steps):
         log(step, loss, loss_on(model, validation))
 ```
 
-#### [day3#two-curves] Two curves: one on what it trained on, one on what it did not
+The schedule: how the step size changes over the run.
 
-*Lab 3.1 · task 4*
+#### [day3#two-curves] Is this run healthy?
+
+*300 steps*
 
 | Step | Training loss | Validation loss |
 | --- | --- | --- |
@@ -144,13 +149,13 @@ for step in range(steps):
 | 250 | 0.055 | 0.053 |
 | 300 | 0.052 | 0.052 |
 
-- **Both fall together:** the adapter is learning the task
-- **Training falls, validation rises:** it is memorising the set. Stop earlier, or look for near-copies
-- **Neither falls:** the learning rate, the label mask or the frozen flags
+- **Yes: both fall together.** The adapter is learning the task
+- **If training falls and validation rises,** it is overfitting: learning the examples by heart. Stop earlier
+- **If neither falls,** check the learning rate, the label mask and what is frozen
 
-#### [day3#loss-is-not-score] A loss is not a score: grade the calls
+#### [day3#loss-is-not-score] How many more calls does the registry accept?
 
-*Lab 3.1 · task 5*
+*The loss fell from 0.070 to 0.052*
 
 | Item | Value |
 | --- | --- |
@@ -158,25 +163,25 @@ for step in range(steps):
 | Adapter, valid calls | 92 of 120 |
 | Adapter, right | 63 of 120 |
 
-The registry accepts a call or it does not. A lower loss means the right tokens became more likely on average; one wrong digit in a registration number is a small loss and a rejected call.
+**A loss is not a score.** One wrong digit in a registration number is a small loss and a wrong call: grade the calls.
 
-#### [day3#narrow-tuning-forgets] Narrow tuning wears away what it never practises
+#### [day3#narrow-tuning-forgets] The task is learnt. What happened to everything else?
 
-*Catastrophic forgetting · measured on the course model*
+*The same 661 examples, 300 steps*
 
-| Same 661 examples, 300 steps | Right calls, of 120 | General check, of 200 | Refusals, of 60 |
+| Run | Right calls, of 120 | General check, of 200 | Refusals, of 60 |
 | --- | --- | --- | --- |
 | Base, no tuning | 3 | 200 | 60 |
 | Full fine-tuning, learning rate 0.0002 | 64 | 200 | 60 |
 | Full fine-tuning, learning rate 0.001 | 67 | 132 | 23 |
-| Rank-8 adapter, learning rate 0.002 (Lab 3.1) | 63 | 162 | 27 |
+| Rank-8 adapter, learning rate 0.002 | 63 | 162 | 27 |
 
-- Nothing in the tuning set rewards translating, counting or refusing
-- Same task score, very different damage: **how far the weights move** decides what is lost
-- Adapters are the usual first remedy: published comparisons find they forget less
-- A frozen base limits what **can** change, not what **does**: check after every run
+General check: copy, count, compare, name a language, translate. Refusals: requests for personal data.
 
-#### [day3#run-log] An adapter without its run log cannot be reproduced
+- Catastrophic forgetting: training on one thing wears away what the examples never practise. How far the weights move decides how much
+- An adapter is the usual first remedy, not a guarantee: freezing the base limits what **can** change, not what **does**
+
+#### [day3#run-log] What would a colleague need to repeat this run?
 
 *What a run leaves behind*
 
@@ -188,14 +193,14 @@ The registry accepts a call or it does not. A lower loss means the right tokens 
  "val": {"right": 63, "of": 120}}
 ```
 
-- Beside it: the base and its precision, the tuning set (the dataset card), the code version
+- Beside it: the base and its precision (16 or 4 bits), the dataset card, the code version
 - The capstone asks for run logs with timestamps in the repository
 
 #### [day3#check-adapter] How many parameters train?
 
 *Checkpoint*
 
-**Question:** A base has 24 layers. You put a rank-8 adapter on the query and value projections of each layer; each is a 1,024 × 1,024 matrix. How many parameters train?
+**Question:** A base has 24 layers. You put a rank-8 adapter on the query and value matrices of each layer; each is 1,024 × 1,024. How many parameters train?
 
 - A. 16,384
 - B. 32,768
@@ -229,9 +234,9 @@ Train a low-rank adapter on the supplied tuning set, read its training and valid
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#memory-arithmetic] Whether a model fits is arithmetic: parameters times bits
+#### [day3#memory-arithmetic] How much memory does a model need, just to be loaded?
 
-*Do this before you rent anything*
+*Weights in memory = parameters × bits ÷ 8*
 
 | Parameters | 16 bits | 4 bits |
 | --- | --- | --- |
@@ -240,21 +245,21 @@ Course map: Day 3 of 4, session 2 of 4
 | 7 billion | 13.0 GB | 3.5 GB |
 | 27 billion | 50.3 GB | 13.4 GB |
 
-Weights only. 16 bits is two bytes a weight. 4 bits is half a byte, plus here one 16-bit scale for every block of 64 weights.
+Do this before you rent anything. The 4-bit column also counts one 16-bit scale for every block of 64 weights.
 
-#### [day3#weights-are-the-floor] The weights are the floor; training adds three things on top
+#### [day3#weights-are-the-floor] Why can training still run out of memory?
 
-*Why "it fits" is not the end of it*
+*The weights fit*
 
-- **Activations.** Kept for every token of every example in the batch, at every layer, for the backward pass. Grows with batch size × sequence length.
+- **Activations.** Every layer's output for every token, kept to compute the gradients. Grows with batch size × length.
 - **Adapter gradients.** Small: only A and B have them.
-- **Optimiser state.** Two more numbers for each trainable parameter with AdamW. Small for the same reason.
+- **Optimiser state.** Two more numbers for each weight that trains. Small too.
 
-> **Out of memory with weights that fit?** Lower the batch size or the maximum length first. Gradient accumulation keeps the effective batch.
+> **Out of memory?** Lower the batch size or the maximum length first.
 
 #### [day3#what-4-bit-means] A 4-bit weight is one of 16 levels, times the scale of its block
 
-*Lab 3.2 · task 1*
+*Quantisation: store each weight in fewer bits*
 
 ```python
 # file: Lab 3.2
@@ -263,31 +268,30 @@ nearest = (block / scale - levels).abs().argmin()     # index of the closest of 
 rounded = levels[nearest] * scale                     # what the model computes with
 ```
 
-- The 16 levels are not evenly spaced: they are denser near zero, where most weights of a trained network lie (the NF4 type)
-- Rounding is an error added to every weight. Whether it matters is an empirical question, per model and per task
+- The 16 levels lie closer together near zero, where most weights are (the NF4 type)
+- Rounding adds an error to every weight. Whether it matters is **measured**, per model and per task
 
 #### [day3#qlora-arrangement] The base is rounded and frozen; the adapter trains in full precision
 
-*Training on a quantised base*
+*Training on a quantised base: QLoRA*
 
-**4-bit base** frozen, rounded → **Adapter** full precision, trainable → **Loss** on the assistant's turn
+**4-bit base** frozen, rounded → **Adapter** not rounded, trains → **Loss** on the assistant's turn
 
-- Gradients pass through the rounded weights to the adapter; the rounded weights never change
 - The adapter learns the task **and** part of what rounding lost
-- So the adapter belongs to its base at that precision: serve it on the base it was trained on
+- So serve it on the base it was trained on, at that precision
 
-#### [day3#sixteen-against-four] The same adapter on two bases
+#### [day3#sixteen-against-four] What do 4 bits save, and what do they cost?
 
-*Lab 3.2 · task 4*
+*The same adapter settings, two bases*
 
 |  | 16-bit base | 4-bit base |
 | --- | --- | --- |
-| Base weights (course model) | 1.83 MB | 0.77 MB |
 | Untrained, valid calls of 120 | 3 | 3 |
 | Final validation loss | 0.0524 | 0.0534 |
 | Validation requests right, of 120 | 63 | 63 |
+| Base weights (course model) | 1.83 MB | 0.77 MB |
 
-> **Why not 4 to 1?** The embedding table stays at 16 bits, and in a model this small it is a large share. In a model of billions of parameters the linear layers dominate and the ratio approaches the arithmetic.
+> **Why not 4 to 1?** The table of token vectors stays at 16 bits, and in a model this small it is a large share.
 
 #### [day3#check-memory] Will it fit?
 
@@ -326,78 +330,80 @@ Do the memory arithmetic for 16 and 4 bits, train the same adapter on a 4-bit ba
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#settings-ranked] A few settings decide the run; most can stay at a sensible value
+#### [day3#settings-ranked] Six settings. Which two would you test first?
 
 *Where to spend your runs*
 
+A sweep trains once for each combination of settings and compares the scores.
+
 | Setting | What it does | Today |
 | --- | --- | --- |
-| **Learning rate** | The size of each step. Too low: nothing moves. Too high: the loss jumps or diverges | swept |
-| **Steps** | How long. Read from the validation curve, not guessed | fixed at 300 |
-| **Rank** | The capacity of the adapter, and its size | swept |
-| Target modules | Which matrices get an adapter | query and value, fixed |
-| Alpha | The scale of the update; tied to the rank | 2 × rank |
-| Batch, warm-up, schedule | Stability of the steps | 8, 6%, cosine |
+| Target matrices | Which matrices get an adapter | query and value |
+| Learning rate | Size of each step. Too low: nothing moves. Too high: the loss jumps | **swept** |
+| Alpha | Scale of the adapter's change | 2 × rank |
+| Rank | Capacity of the adapter, and its size | **swept** |
+| Steps | How long it trains | 300 |
+| Batch and schedule | Examples a step; how the step size changes over the run | 8; up, then down |
 
-#### [day3#sweep-table] Eight supplied runs, one cell missing
+#### [day3#sweep-table] Which setting moves the score more?
 
-*Lab 3.3 · task 1*
+*Eight supplied runs, one cell missing*
 
-| Validation right, of 120 | lr 0.0002 | lr 0.002 | lr 0.02 | Trainable |
-| --- | --- | --- | --- | --- |
-| Rank 2 | 7 | 64 | 65 | 4,096 |
-| Rank 8 | 21 | 63 | 61 | 16,384 |
-| Rank 32 | 55 | **?** | 6 | 65,536 |
+| Validation right, of 120 | Learning rate 0.0002 | 0.002 | 0.02 |
+| --- | --- | --- | --- |
+| Rank 2 | 7 | 64 | 65 |
+| Rank 8 | 21 | 63 | 61 |
+| Rank 32 | 55 | **?** | 6 |
 
-Read it by column, then by row. Which setting moves the score more?
+- **The learning rate.** Rank 2 goes from 7 to 64 along its row; at 0.002 the ranks are one request apart
+- **They interact:** rank 32 learns at a lower rate, and breaks at a high one
 
-#### [day3#noise-in-a-sweep] One run per cell, one seed: a few requests in 120 is not a difference
+#### [day3#noise-in-a-sweep] 65 right against 63: how would you test that difference?
 
-*How much of the table is real?*
+*One run per cell, one seed*
 
-- The same setting and seed, run twice here: 63 and 64 of 120
-- A sweep read to the last digit chooses noise
-- The honest table has several seeds per cell, or an interval
+- **Repeat a run.** The same setting, run twice here, scored 63 and 64: the table cannot say
+- An honest table has several seeds per cell, or an interval
 
-- **The lab's rule.** The highest validation score; among runs within 4 requests of the best, the one with the fewest trainable parameters. Chosen: **rank 2 at 0.02**, 65 of 120.
+- **So choose by a rule.** Among runs **within 4 requests of the best**, take the one with the fewest parameters to train.
 
 #### [day3#choose-on-validation] Choose on validation requests; the test set stays closed until Day 4
 
-*The discipline*
+*Three sets, three uses*
 
 1. **Tuning set** 661 · the adapter learns from it
 2. **Validation** 120 · you choose settings on it
 3. **Test** 400 · opened once, to report
 
-> **Choosing is fitting.** A test set used to pick a setting has been fitted to, by you. Its score no longer says how the chosen model does on new requests.
+> **Choosing is fitting.** A score that a setting was chosen on is too kind to it. It no longer says how the model does on new requests.
 
-#### [day3#rank-is-a-cost] Rank is a cost first, a quality setting second
+#### [day3#rank-is-a-cost] Sixteen times the parameters: what should rank 32 have to show?
 
-*Lab 3.3 · stretch*
+*Parameters that train*
 
 | Item | Value |
 | --- | --- |
-| Rank 2 · 4,096 parameters | best 65 of 120 |
-| Rank 8 · 16,384 parameters | best 63 of 120 |
-| Rank 32 · 65,536 parameters | best 62 of 120 |
+| Rank 2 · best 65 of 120 | 4,096 |
+| Rank 8 · best 63 of 120 | 16,384 |
+| Rank 32 · you predict | 65,536 |
 
-Best score of each rank over the learning rates, the missing cell included. From rank 2 to rank 32: sixteen times the parameters for 3 fewer requests of 120, which is inside the noise.
+**A gain larger than the noise.** Rank costs memory in training, a larger file, and more to load for each task. Buy it when the score pays for it.
 
-#### [day3#budget-a-sweep] A sweep has a budget, and data usually beats it
+#### [day3#budget-a-sweep] Six settings, five values each: how many runs is the full grid?
 
 *Before you launch one*
 
-**15,625** runs in a grid of six settings at five values each
+**15,625** runs: 5 to the power 6
 
-- Fix what one small sweep and the literature already tell you: targets, schedule, batch
+- So fix what others have settled: matrices, schedule, batch
 - Sweep the learning rate first, then the rank
-- Then spend the remaining hours on the data: one more source of corrections moves more than a fourth learning rate
+- **Then spend the hours on the data:** more corrections usually move more than a fourth learning rate
 
 #### [day3#check-sweep] Which run do you ship?
 
 *Checkpoint*
 
-**Question:** On 120 validation requests: rank 8 scores 101, rank 32 scores 102, rank 64 scores 100. Each is one run. Which do you choose, and on what ground?
+**Question:** On 120 validation requests: rank 8 scores 101, rank 32 scores 102, rank 64 scores 100. Each is one run. Which do you choose, and why?
 
 - A. Rank 8: the three cannot be told apart, and it is the cheapest
 - B. Rank 32: it has the highest score
@@ -430,21 +436,22 @@ Read the supplied sweep of rank and learning rate, predict and run the one setti
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#what-distillation-is] Distillation: the student learns from the teacher's answers
+#### [day3#what-distillation-is] The student learns from its teacher's filtered answers
 
 *The fourth lever of Day 1*
 
 1. **Teacher** a larger model, prompted
-2. **Verifier** schema and rules (Lab 2.2)
+2. **Verifier** schema and rules
 3. **Filtered calls** 841 examples
 4. **Student** the small model with an adapter
 
-- Here the student sees only the teacher's final outputs: the same training as any other tuning set
-- What is distilled is one **behaviour**, on one kind of request; the student does not become the teacher
+- **Nothing else changes:** the training is the same as with any other tuning set
+- **The classic form** uses the teacher's logits, its scores for every possible next token: richer, but you need the teacher's weights and the same vocabulary
+- Either way one **behaviour** passes over; the student does not become the teacher
 
-#### [day3#two-sets-compared] Few labels from people, or many from a model
+#### [day3#two-sets-compared] Few labels from people, or many from a model?
 
-*Lab 3.4 · task 1*
+*Two training sets for one adapter*
 
 |  | Staff corrections | Teacher, filtered |
 | --- | --- | --- |
@@ -455,21 +462,20 @@ Course map: Day 3 of 4, session 4 of 4
 | Arabic-Indic digits | 17 | 129 |
 | Wrong labels (answer key) | 0 | 16 |
 
-The corrections sit where the assistant failed, because that is why the desk corrected them. The teacher's set has the mix of real requests.
+The corrections sit where the assistant failed: that is why the desk corrected them. The teacher's set has the mix of real requests.
 
-#### [day3#short-schedule] A short schedule is enough for one consistent behaviour
+#### [day3#short-schedule] This morning's run took 300 steps. How many does this one need?
 
-*Lab 3.4 · task 2*
+*841 teacher calls, the morning's settings*
 
-**200 steps** on 841 teacher calls: validation loss 0.0694 → 0.0519 in 69 s
+**200 steps** validation loss 0.0694 → 0.0519, in 69 s
 
-- Many consistent examples of the same decision: the student needs few passes
-- Longer schedules buy memorisation of individual labels, the wrong ones included
-- The course's promise holds: a short run on a free runtime
+- Many consistent examples of the same decision need few passes
+- Training longer learns single labels by heart, the wrong ones included
 
-#### [day3#slices-compared] Compare by slice, and count the requests in each slice first
+#### [day3#slices-compared] In which slice would you trust a difference least?
 
-*Lab 3.4 · task 3*
+*One kind of request at a time: a slice*
 
 | Validation slice | Requests | Corrections only | Distilled |
 | --- | --- | --- | --- |
@@ -479,25 +485,24 @@ The corrections sit where the assistant failed, because that is why the desk cor
 | Arabic-Indic digits | 22 | 7 | 7 |
 | All | 120 | 59 | 62 |
 
-> **A slice of 12 requests moves by 8 points for each request.** The table says where to look, not how large a difference is.
+> **In a slice of 12, one request is 8 points.** The table says where to look, not how large a difference is.
 
-#### [day3#student-copies] What the verifier let through, the student can learn
+#### [day3#student-copies] 16 of the 841 labels are wrong. Does the student repeat them?
 
-*Lab 3.4 · task 4*
+*What the verifier let through*
 
-- **16** wrong labels among the 841 kept (1.9%)
-- **0** of those requests the student answers with the teacher's wrong call
-- **6** it answers correctly although its label was wrong
+- **0 of 16** answered with the teacher's wrong call
+- **6 of 16** answered correctly, although the label was wrong
 
-> **A scattered error is outvoted. A systematic one is the lesson.** If the teacher is wrong every time on one kind of request, the student learns exactly that.
+> **A scattered error is outvoted. A systematic one is the lesson.** A teacher that is wrong every time on one kind of request teaches exactly that.
 
-#### [day3#when-not-to-distil] Distillation needs a better teacher, usable outputs and data that may be sent
+#### [day3#when-not-to-distil] What would make you decide not to distil?
 
-*Three questions before you distil*
+*When distillation is the wrong lever*
 
-- **Is the teacher better?** On this behaviour, measured on the same requests (Lab 1.1). A teacher that fails the same way has nothing to teach.
-- **May its outputs train a model?** The licence of an open-weight teacher, or the terms of a hosted one. Record them in the same licence line as the base model's.
-- **May the requests reach it?** Restricted requests may not go to a hosted teacher. Run the teacher on your own servers, or label synthetic and masked requests.
+- **The teacher is no better.** Measure it on this behaviour, on the same requests. One that fails the same way has nothing to teach.
+- **Its outputs may not train a model.** Read the teacher's licence, or the provider's terms, and record them in the licence line.
+- **The requests may not reach it.** Run the teacher on your own servers, or label synthetic or masked requests.
 
 #### [day3#check-distil] Where do you fix it?
 
@@ -507,8 +512,8 @@ The corrections sit where the assistant failed, because that is why the desk cor
 
 - A. Train the student for more steps
 - B. Raise the adapter's rank
-- C. Lower the sampling temperature of the student
-- D. The data: correct or remove those teacher labels, or add staff corrections for that kind of request
+- C. Lower the student's sampling temperature
+- D. The data: correct or remove those labels, or add staff corrections of that kind
 
 #### [day3#lab-3-4] Distil a behaviour
 
@@ -528,8 +533,8 @@ Train the student on the larger model's filtered tool calls with a short schedul
 
 *Day 3*
 
-- **Count, then train.** What trains, what fits in memory, and both curves. A run leaves a log or it did not happen.
-- **Choose with a rule.** On validation requests, with a margin for noise, the cheapest among equals. The test set stays closed.
+- **Count, then train.** What trains, what fits in memory, and both curves. Every run leaves a log.
+- **Choose with a rule.** On validation requests, with a margin for noise, the cheapest among equals.
 - **The student learns its labels.** The right ones and the wrong ones. Fix behaviour in the data.
 
 #### [day3#next] Day 4 · Evaluate and serve
@@ -538,5 +543,5 @@ Train the student on the larger model's filtered tool calls with a short schedul
 
 The test set is opened once: tuned against base against the larger model, what got worse, and what it costs to serve.
 
-- Guided self-study: write down, before tomorrow, the score you expect the tuned model to reach on the 400 test requests
-- Bring a task of your own in mind for the capstone: one input, one checkable output
+- Before tomorrow: write down the score you expect the tuned model to reach on the 400 test requests
+- Think of a task of your own for the capstone: one input, one checkable output

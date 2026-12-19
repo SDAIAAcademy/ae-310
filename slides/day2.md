@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -47,13 +47,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *The day in one picture*
 
-1. **Traces** 500 pilot requests, 342 accepted
+1. **Pilot** 500 requests, 342 answers accepted
 2. **Corrections** 123 by the registry desk
-3. **Teacher** 300 labels by a larger model
-4. **Clean** template, duplicates, leaks, personal data
-5. **661 examples** with a card and an overlap report
-
-Each lab starts from a supplied file, so the four can be done in any order and nobody waits for a neighbour.
+3. **Larger model** 300 labels
+4. **Clean** format, repeats, personal data
+5. **661 examples**
 
 ### Session 1: Tuning data from traces and corrections
 
@@ -67,7 +65,7 @@ Each lab starts from a supplied file, so the four can be done in any order and n
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#trace-anatomy] A trace is a request, the model's answer and what a person did next
+#### [day2#trace-anatomy] What does each pilot request leave behind?
 
 *The raw material*
 
@@ -76,45 +74,45 @@ Course map: Day 2 of 4, session 1 of 4
 - registry desk: status: corrected
 - correction: `{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 1}}`
 
-The request asks for one year (سنة واحدة). The assistant wrote two. The desk's correction is the label.
+Together, these lines are a trace. The request asks for one year (سنة واحدة), so the correction is the label.
 
-#### [day2#three-statuses] Accepted, corrected, abandoned: three statuses, three kinds of label
+#### [day2#three-statuses] Accepted, corrected, abandoned: what can each trace teach?
 
-*What label does a trace carry?*
+*What did a person do with the answer?*
 
 | Status | Traces | The label | What it can teach |
 | --- | --- | --- | --- |
-| Accepted | 342 | The assistant's own output | The format, again. Nothing about its failures |
-| Corrected | 123 | The desk's call | The behaviour the assistant lacks |
+| Accepted | 342 | The assistant's own output | The format, again |
+| Corrected | 123 | The desk's call | The behaviour it lacks |
 | Abandoned | 35 | None | Nothing, until someone labels it |
 
-> **Abandoned traces are not random.** The desk gave up on the hardest requests. Leaving them out makes the tuning set easier than production.
+> **Abandoned traces are not random.** The desk gave up on the hardest requests. Without them the set is easier than production.
 
-#### [day2#accepted-is-not-correct] "Accepted" means nobody objected, not that the call was right
+#### [day2#accepted-is-not-correct] The desk accepted 342 calls. How many of them are wrong?
 
-*The first trap*
+*Accepted traces*
 
-**8 of 342** accepted traces carry a wrong call (the generator's answer key)
+**8 of 342** "accepted" means nobody objected, not that the call is right
 
-- A rule check finds **2** of them: the number in the call is not in the request
+- A rule finds **2**: the number in the call is not in the request
 - The other 6 pass every check: valid, plausible, wrong
-- In your own project there is no answer key: only an audit of a sample tells you the rate
+- Your project has no answer key: only an audit of a sample tells you the rate
 
-#### [day2#corrections-have-errors] A correction is typed by a person at a busy desk
+#### [day2#corrections-have-errors] What would the registry refuse in these three values?
 
-*The second trap*
+*Corrections, as the desk typed them*
 
 | What the desk typed | What the registry says |
 | --- | --- |
-| `"cr_number": "403158269"` | not 10 Western digits |
-| `"city": "مدينة C9"` | a value outside the list: the interface takes "City C9" |
-| `"cr_number": "٤٠٥٠٥٢٢٦٨٧"` | not 10 Western digits |
+| `"cr_number": "403158269"` | No: nine digits, not ten |
+| `"city": "مدينة C9"` | No: the interface takes "City C9" |
+| `"cr_number": "٤٠٥٠٥٢٢٦٨٧"` | No: not Western digits |
 
-> **Validate every label against the tool interface.** 12 of the 123 corrections are rejected. A label the tool would refuse is not a label.
+> **Validate every label against the tool interface.** 12 of the 123 corrections are rejected.
 
 #### [day2#validate-labels] The tool's own schema is the first reviewer of every label
 
-*Lab 2.1 · task 3*
+*Checking every label*
 
 ```python
 # file: Lab 2.1
@@ -131,7 +129,7 @@ for trace in traces:
 
 #### [day2#chat-format-example] A tuning example is a short conversation with a tool call
 
-*Lab 2.1 · task 4*
+*From trace to example*
 
 ```json
 // file: examples_traces.jsonl
@@ -144,20 +142,20 @@ for trace in traces:
        "arguments": {"cr_number": "4067281583", "years": 1}}}]}]}
 ```
 
-Messages and `tool_calls`, not a rendered string: the model's template does the rendering (session 3). `source` stays with every row.
+Store messages, not finished text: the model's own rules turn them into text (Session 3). `source` stays with every row.
 
-#### [day2#counts-are-the-card] What you dropped is the first paragraph of the dataset card
+#### [day2#counts-are-the-card] What goes in, and what is dropped?
 
-*Lab 2.1 · task 5*
+*500 traces*
 
 | Item | Value |
 | --- | --- |
-| Kept from accepted traces | 342 |
-| Kept from corrections | 111 |
+| Accepted, kept | 342 |
+| Corrected, kept | 111 |
 | Abandoned, no label | 35 |
 | Corrections rejected | 12 |
 
-500 traces, 453 examples. Three quarters of them are what the assistant already does.
+These counts open the dataset card, the page that says what is in a set, what was left out and why.
 
 #### [day2#check-traces] Which rows enter the tuning set?
 
@@ -202,34 +200,35 @@ Course map: Day 2 of 4, session 2 of 4
 *Labels for what the desk never saw*
 
 - The pilot left **900 requests** with no label at all
-- On Day 1 the larger model was right on **94 in 100** with the frozen instructions
-- Its labels are cheap, fast and in volume, where staff time is none of the three
+- Staff time to label them is scarce; a model's is not
+- The larger model becomes the teacher; the small model, its student, learns from its answers
 
-- **The price.** It is wrong on about 6 in 100, and whatever enters the set is what the student learns. A teacher needs a **verifier**.
+- **The price.** On Day 1 it was wrong on 6 in 100. Whatever enters the set is what the student learns.
 
-#### [day2#teacher-same-format] Same output format as the student, and only data that may leave
+#### [day2#teacher-same-format] The instructions are frozen. What else must be settled?
 
-*Two conditions before you call the teacher*
+*Before the first call*
 
-- **Format.** The teacher gets the frozen instructions and examples. Its label must be the exact text the student has to produce, or the student learns someone else's format.
-- **Placement.** The pool in the lab is synthetic. Real members' requests are Restricted: a hosted teacher may not see them. Run the teacher on your own servers, or label masked and synthetic requests only.
+- **Format.** Give it the frozen instructions. Its label must be the exact text the student has to produce.
+- **Placement.** Real requests are Restricted: a hosted teacher may not see them. Use your own servers, or masked or synthetic requests.
+- **Terms.** May its outputs train another model? That goes in the licence line of the memo.
 
-> **The teacher's terms count too.** Its licence and its provider's conditions on training another model with its outputs belong in the licence line of the memo (Day 1).
+#### [day2#verifier-two-layers] Which wrong labels can a program catch?
 
-#### [day2#verifier-two-layers] A verifier has two layers: the schema, then rules against the request
+*Between the teacher and the set*
 
-*What stands between the teacher and the set*
+A verifier is code that checks every label before it enters the set.
 
 1. **Teacher output** 300
 2. **Schema** would the registry accept it? 6 rejected
 3. **Rules** does it agree with the request? 1 rejected
 4. **Kept** 293
 
-> **A schema knows the interface, not the request.** `"cr_number": "4000000000"` is a valid argument and an invention. Only a rule that reads the request can tell.
+> **A schema knows the interface, not the request.** `"cr_number": "4000000000"` is valid, and an invention.
 
-#### [day2#rule-check-code] A rule check compares the call with the text it claims to answer
+#### [day2#rule-check-code] A rule compares the call with the text it claims to answer
 
-*Lab 2.2 · task 3*
+*The second layer*
 
 ```python
 # file: Lab 2.2
@@ -243,27 +242,29 @@ if call["name"] == "create_membership" and args.get("company_name", "") not in t
     errors.append("the company name is not in the request")
 ```
 
-#### [day2#verifier-blind-spot] Valid, consistent with the request, and wrong
+#### [day2#verifier-blind-spot] Which of these does the verifier catch?
 
-*What passes*
+*Five errors a teacher makes*
 
 | The teacher's error | Schema | Rules |
 | --- | --- | --- |
-| Takes the partner's registration number | passes | passes: the number is in the request |
+| Answers in prose | **caught** |  |
+| Invents a registration number | passes | **caught** |
+| Takes the partner's registration number | passes | passes: it is in the request |
 | Renews where a certificate was asked for | passes | passes |
 | Writes two years for "one year" | passes | passes |
-| Invents a registration number | passes | **caught** |
-| Answers in prose | **caught** |  |
 
-#### [day2#yield-is-not-quality] Yield says how much passed, not whether it is right
+The last three are wrong **decisions**: only a person who reads the request finds them.
 
-*Lab 2.2 · tasks 4 and 5*
+#### [day2#yield-is-not-quality] How many of the 293 are right?
 
-- **97.7%** yield: 293 of 300 kept
-- **8** wrong labels among the 293 kept (answer key): the verifier caught 7 of 15
-- **0 of 30** found by the desk's audit, which allows up to 11%
+*293 of 300 labels passed*
 
-> **For the card:** "audit of 30 kept examples, 0 errors, 95% upper bound 11%", and the kinds of error the verifier cannot see.
+- **97.7%** the yield: the share of labels that passed
+- **0 of 30** errors found when the desk audits a sample
+- **8** wrong labels among the 293 (answer key)
+
+> **For the card:** "audit of 30 kept examples, 0 errors, 95% upper bound 11%". Yield says how much passed, not whether it is right.
 
 #### [day2#check-verifier] What did the verifier prove?
 
@@ -272,9 +273,9 @@ if call["name"] == "create_membership" and args.get("company_name", "") not in t
 **Question:** A teacher labelled 1,000 requests. Schema and rule checks kept 960. Nobody has read any of them. What can you state about the 960?
 
 - A. They are 96% accurate
-- B. They contain no errors, because the bad ones were rejected
-- C. They cannot be used until every one is read by staff
-- D. They are valid and consistent with their requests; their error rate is unknown until a sample is audited
+- B. They contain no errors: the bad ones were rejected
+- C. They cannot be used until staff read every one
+- D. They are valid and agree with their requests; their error rate is unknown until a sample is audited
 
 #### [day2#lab-2-2] Teacher and verifier
 
@@ -308,7 +309,7 @@ Course map: Day 2 of 4, session 3 of 4
 *What the model actually reads*
 
 ```text
-# file: rendered by the chat template of the course model
+# file: what the course model reads
 <|im_start|>user
 نأمل إرسال شهادة العضوية للسجل التجاري 4029184372.<|im_end|>
 <|im_start|>assistant
@@ -317,26 +318,29 @@ Course map: Day 2 of 4, session 3 of 4
 </tool_call><|im_end|>
 ```
 
-Role markers, an end-of-turn token, a wrapper for the call. Every one of these is a convention of **this** model, written in its template.
+- `<|im_end|>` is this model's end-of-turn token: it says "the answer stops here"
+- The program that turns messages into this string is the model's chat template
 
 #### [day2#template-is-part-of-model] The chat template is part of the model
 
-*The durable idea*
+*One shape, three places*
 
 - The base model was trained on strings in exactly this shape
-- Your adapter will be served strings in exactly this shape
-- So train on strings in exactly this shape: **use the template, do not rewrite it**
+- The server will send your adapter exactly this shape
+- So train on it too: **use the template, do not rewrite it**
 
-- **What goes wrong.** A hand-written renderer trains "fine": the loss falls, because the model learns whatever text it is given. The fault shows in production, as a format nobody sends.
+> **Recap.** The loss measures how badly a model predicts its training text; training lowers it.
+
+- **What goes wrong.** With a hand-written format **the loss still falls**: the model learns whatever text it is given. The fault shows in production.
 
 #### [day2#generation-prompt] The server sends the prompt; training adds the answer
 
-*Two renderings of one example*
+*Two texts from one example*
 
-- **Prompt.** `add_generation_prompt=True`: the request, then the marker that opens the assistant's turn. The model writes what follows.
-- **Full.** The whole conversation, the assistant's turn and its end-of-turn token included. The full text must **start with** the prompt, character for character.
+- **Prompt.** The request, then the marker that opens the assistant's turn (`add_generation_prompt=True`). The model writes the rest.
+- **Full.** The whole conversation with the answer and its end-of-turn token. It must **start with** the prompt, character for character.
 
-> **That prefix property is what makes the label mask possible:** everything up to the end of the prompt is context, everything after it is the target.
+> **So training knows where the answer starts:** the end of the prompt.
 
 #### [day2#tool-call-formats-differ] Two model families, two ways to write the same call
 
@@ -362,49 +366,53 @@ Paris
 </tool_call>
 ```
 
-Change the base model and the tuning set must be rendered again. Store messages, never rendered strings.
+Change the base model and the set must be written again. Store messages, never finished strings.
 
-#### [day2#three-faults] Three faults that train "fine" and fail in service
+#### [day2#three-faults] Three faults that train "fine". What does each do in service?
 
-*Lab 2.3*
+*A colleague's hand-written format*
 
-- **1 · The turn never ends.** No end-of-turn token after the answer. The adapter never learns to stop and writes to the token limit on every request.
-- **2 · A foreign call format.** `str(call)`: single quotes, no tags. The model is taught the Python-dictionary failure of Lab 1.1.
-- **3 · Loss on everything.** Labels equal to the input. A third of the signal goes into predicting members' requests instead of the answer.
+- **1 · No end.** No end-of-turn token after the answer. It never learns to stop: every answer runs to the token limit.
+- **2 · A foreign call.** `str(call)`: single quotes, no tags. It is taught a format failure: the registry cannot parse it.
+- **3 · Loss on everything.** The loss counts every token. A third of the training goes into predicting members' requests.
 
 #### [day2#label-mask] The loss is taken on the assistant's turn only
 
 *Fault 3, fixed*
 
+A label mask hides the prompt from the loss: PyTorch ignores every label of -100.
+
 ```python
-# file: Lab 2.3 · task 4
+# file: Lab 2.3
 prompt_ids = tok(prompt, add_special_tokens=False)["input_ids"]
 full_ids   = tok(full,   add_special_tokens=False)["input_ids"]
 labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
 #         ignored by the loss       the tool call and the end of turn
 ```
 
-> **Why it matters beyond efficiency.** A model trained to predict requests is trained to reproduce what members wrote. Masking the prompt is also a data-protection measure.
+> **Also a data-protection measure:** a model trained to predict requests can reproduce what members wrote.
 
-#### [day2#round-trip-check] Encode, decode, compare: does the text survive the tokeniser?
+#### [day2#round-trip-check] Encode, decode, compare: does the text survive?
 
 *The check people skip*
+
+The tokeniser cuts text into tokens, and joins them back.
 
 **written:** الرد على owner289@member.example أو الاتصال على 0509022407.
 
 **decoded (weak example):** الرد على owner289<|unk|>member.example أو الاتصال على 0509022407.
 
-The course tokeniser has no token for the @ sign. Masking removes the address before the tokeniser sees it (Lab 2.4), and the lab's fixed renderer round-trips 50 of 50 masked examples.
+The course tokeniser has no token for the @ sign. Masking removes the address first (Lab 2.4): then 50 of 50 examples survive.
 
 #### [day2#check-template] It answers, and then it keeps writing
 
 *Checkpoint*
 
-**Question:** A freshly tuned adapter produces the correct tool call and then continues with more calls and stray text until the token limit. The base model never did this. Where do you look first?
+**Question:** A new adapter writes the correct tool call and then continues with more calls and stray text until the token limit. The base model never did this. Where do you look first?
 
-- A. The rendered training text: is there an end-of-turn token after the assistant's answer?
+- A. The training text: is there an end-of-turn token after the assistant's answer?
 - B. The learning rate: it was too high
-- C. The server: raise the stop-token limit
+- C. The server: raise the token limit
 - D. The tuning set: it needs more examples
 
 #### [day2#lab-2-3] Three formatting faults
@@ -434,98 +442,97 @@ Render examples with the model's chat template, then find and fix three faults i
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#three-silent-problems] Duplicates inflate, leaks flatter, personal data does not belong in weights
+#### [day2#three-silent-problems] Three problems in the raw set. What harm does each do?
 
 *What a loss curve will never show*
 
-- **Near-duplicates.** The same request, sent twice with "Hello" in front. The set looks larger than it is, and one member's wording is over-weighted.
-- **Test-set overlap.** A test request in the tuning set. Every score on Day 4 would be too high, by an unknown amount.
-- **Personal data.** Names, mobile numbers, identity numbers in free text. Not needed to choose a tool, and a model can reproduce what it was trained on.
+- **Near-duplicates.** The same request, sent twice, the second time with "Hello". The set looks larger than it is, and repeats one member's wording.
+- **Test requests.** A request of the test set, inside the tuning set. A leak: every score on Day 4 is too high, by an unknown amount.
+- **Personal data.** Names, mobile numbers, identity numbers. Not needed to choose a tool, and a model can reproduce it.
 
-#### [day2#near-duplicate-rule] Near-duplicate: one text's three-word runs are contained in the other's
+#### [day2#near-duplicate-rule] How does a program see that these are one request?
 
-*A rule you can state in one sentence*
+*Two messages from one member*
 
-**kept:** Kindly extend the membership of CR 4013583134 by 1 year.
+**first:** Kindly extend the membership of CR 4013583134 by 1 year.
 
-**removed:** Kindly extend the membership of CR 4013583134 by 1 year. Regards.
+**second:** Kindly extend the membership of CR 4013583134 by 1 year. Regards.
 
-- Normalise: lower case, Western digits, no punctuation
-- Compare runs of three words; **containment** = shared runs divided by the smaller set
-- Near-duplicate at 0.9 or more, compared only within the same registration number
+- Cut both into runs of three words, in lower case, without punctuation
+- Containment: shared runs divided by the runs of the shorter text
+- At 0.9 or more, for the same registration number, remove the second
 
-#### [day2#threshold-tradeoff] At 0.8 the rule merged two different requests
+#### [day2#threshold-tradeoff] Would a threshold of 0.8 call these one request?
 
-*A threshold is a decision, and it has a cost*
+*Two messages, two members*
 
-**kept at 0.8:** نرجو إرسال قائمة بجميع الأعضاء العاملين في الاستشارات.
+**first:** نرجو إرسال قائمة بجميع الأعضاء العاملين في الاستشارات.
 
-**removed at 0.8 (weak example):** نرجو إرسال قائمة بجميع الأعضاء العاملين في الأجهزة الطبية.
+**second:** نرجو إرسال قائمة بجميع الأعضاء العاملين في الأجهزة الطبية.
 
-Two short requests that differ only in the activity they ask about: five of the six word runs of the shorter one are shared. At 0.8 they count as one; at 0.9 both stay. The lower threshold removed 82 rows, the higher one 67.
+- **Yes, wrongly.** Only the activity differs, so five of six word runs are shared: one request at 0.8, two at 0.9
+- The threshold of 0.8 removed 82 rows; 0.9 removed 67
+- **Read what a threshold removes** before you accept it
 
-> **Read what a threshold removes** before you accept it. Print ten removed pairs; if one is not a duplicate, the threshold is wrong for your data.
+#### [day2#leak-or-collision] Two rows match test requests. Which one is a leak?
 
-#### [day2#leak-or-collision] A leak is removed; a template collision is kept and counted
+*Overlap with the test set*
 
-*Decontamination*
-
-|  | Leak | Template collision |
+| Row in the tuning set | What it is | In the lab |
 | --- | --- | --- |
-| What it is | A near-copy of a test request about the same registration number | A short request with no number that many members write alike |
-| Example | "We are M16 Supplies Est. from City C3 … CR 4001995900" | "We need a membership certificate as soon as possible." |
-| In the lab | 18 removed | 31 kept |
-| Why | A test case inside the training data | Removing it would delete a kind of request from training |
+| "We are M16 Supplies Est. from City C3 … CR 4001995900" | **A leak:** a test case, with the same registration number | 18 removed |
+| "We need a membership certificate as soon as possible." | **A template collision:** a short text that many members write alike | 31 kept, and counted |
 
-#### [day2#personal-data-scan] Patterns find numbers and addresses; names need a list
+Removing the second would delete a whole kind of request from training.
 
-*Lab 2.4 · tasks 3 and 4*
+#### [day2#personal-data-scan] Which of these can a search pattern find?
+
+*Personal data in 661 rows*
 
 | Item | Value |
 | --- | --- |
 | Mobile numbers | 248 |
-| Names (from the registry) | 192 |
 | Identity numbers | 71 |
 | E-mail addresses | 56 |
+| Names | 192 |
 
-- Found in 661 rows, then masked: `[PHONE]`, `[NAME]`, `[ID]`, `[EMAIL]`
-- A second scan after masking finds 0
-- A registration number identifies a company, not a person, and stays
+- A pattern finds numbers and addresses
+- Names need a list: here, the registry's owners
+- Mask them: `[PHONE]`, `[NAME]`, `[ID]`, `[EMAIL]`. A second scan finds 0
 
-> **"0 found" is a claim about the scan.** A name that is not on the registry's list passes. The card says which kinds and which list.
+> **"0 found" is a claim about the scan.** A name that is not on the list passes, and the card says so.
 
 #### [day2#mask-both-sides] Mask in training and in service, with the same function
 
 *One function, two places*
 
 1. **Request** "… Contact: Tirtan Al-Tirtani, mobile 0525658054, ID 1168502369."
-2. **Mask** the same code in the data pipeline and in front of the server
+2. **Mask** in the data pipeline, and in front of the server
 3. **Model** "… Contact: [NAME], mobile [PHONE], ID [ID]."
 
-> **The model sees in service what it saw in training.** Mask only the tuning set and production sends it digits it never met.
+> **Mask only the tuning set** and production sends the model digits it never met.
 
-#### [day2#cleaning-changes-mix] Cleaning changed the mix: escalations fell from 19% to 16%
+#### [day2#cleaning-changes-mix] Cleaning removed 85 rows. Did it change the mix?
 
-*The stretch of Lab 2.4*
+*746 rows before, 661 after*
 
 | Item | Value |
 | --- | --- |
-| Escalations before | 145 of 746 |
-| Escalations after | 108 of 661 |
+| Escalations before | 145, or 19% |
+| Escalations after | 108, or 16% |
 
-- Requests with no number are short and alike, so deduplication removes more of them
-- Escalation is the behaviour the assistant lacks most
-- Whether it still learns to escalate is measured on Day 4, on that slice
+- Requests with no number are short and alike, so more of them were removed
+- Escalating is a behaviour the assistant lacks: Day 3 measures it on its own
 
 #### [day2#overlap-report] The overlap report says what was removed, by which rule
 
-*Evidence for outcome 2*
+*The evidence of the day*
 
 | Step | Rows |
 | --- | --- |
 | Raw examples (traces, corrections, teacher) | 746 |
 | Near-duplicates removed | 67 |
-| Leaks from the test set removed | 18 |
+| Leaks removed | 18 |
 | Template collisions kept | 31 |
 | Tuning set: 295 traces, 92 corrections, 274 teacher; 336 Arabic, 325 English | 661 |
 
@@ -561,15 +568,15 @@ Remove near-duplicates from the raw examples, find and remove overlap with the t
 
 *Day 2*
 
-- **Every label has a source and a check.** Accepted, corrected, taught by a larger model. Validate each against the tool, and count what you drop.
-- **Train on the server's string.** The model's own template, an end of turn, a masked prompt. Compare characters before you compare losses.
-- **Clean, and say how.** Duplicates, leaks and personal data, each with a rule a reader can dispute, and the mix after cleaning.
+- **Every label has a source and a check.** Validate each against the tool, and count what you drop.
+- **Train on the server's string.** The model's own template, an end of turn, a masked prompt.
+- **Clean, and say how.** Repeats, leaks and personal data, each with a rule a reader can dispute.
 
 #### [day2#next] Day 3 · Train adapters and distil
 
 *Tomorrow*
 
-The 661 examples meet a model: a low-rank adapter, a 4-bit base, a sweep and a distilled behaviour.
+The 661 examples meet a model: an adapter, the settings that matter, and a student that learns from its teacher.
 
-- Guided self-study: open a GPU runtime in Colab once and run the setup check, or decide to train the course model on your laptop
-- Recall from AE-202 how a training loop updates weights: tomorrow freezes almost all of them
+- Before tomorrow: run the setup check once on a GPU runtime in Colab, or plan to train on your laptop
+- Read again how a training loop updates weights: tomorrow freezes almost all of them

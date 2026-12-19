@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -107,7 +107,7 @@ Run the paired comparison once from a clean clone, and open the memo on this scr
 
 - **The follow-up task:** run your paired comparison again on requests collected after today and add the result to the repository
 - **Your project stays yours:** keep it reproducible, and act on the regression you were asked about
-- **Next Academy course:** AE-406, Post-Training Open Models on Domain Data, takes up where one adapter on one accelerator ends
+- **Next Academy course:** AE-406, Post-Training Open Models on Domain Data, on training at scale
 
 #### [capstone#thanks] Thank you
 

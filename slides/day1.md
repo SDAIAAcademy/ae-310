@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,36 +32,52 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Fine-tuning an encoder for classification**: A small encoder that read the archive without labels, a head on top, and one table that weighs it against a classical baseline and a prompted model
 - **Session 4 · Cost and placement of the options**: What tuning adds and saves per thousand requests, beside the two options and where each processes the data
 
+#### [day1#course-map] The course at a glance
+
+*Model Adaptation: Fine-Tuning, Distillation and Small Models*
+
 #### [day1#five-days] Decide, build the data, train, prove it, then defend the decision
 
 *The course in one line per day*
 
-1. **Day 1**: Decide whether to adapt (failures, baseline, routing, cost)
-2. **Day 2**: Data for tuning (traces, teacher, templates, cleaning)
-3. **Day 3**: Train adapters and distil (16-bit, 4-bit, settings, a behaviour)
-4. **Day 4**: Evaluate and serve (paired tests, regressions, load)
-5. **Day 5**: Capstone (your own adapted model, defended)
+1. **Day 1**: Decide
+2. **Day 2**: Data
+3. **Day 3**: Train
+4. **Day 4**: Prove and serve
+5. **Day 5**: Capstone
+
+#### [day1#course-assumes] What this course assumes you know
+
+*Refresher*
+
+- A token is the unit a model reads and writes: a word or a piece of one.
+- An open-weight model has weights, its learned numbers, that you can run on your own servers.
+- A tool call is output that a program can run: a tool's name and its arguments.
+- Fine-tuning, or tuning, trains a pretrained model further on your own examples.
+- A validation set guides choices; a test set is opened once, at the end.
+
+More depth: AE-202, AE-203.
 
 #### [day1#case-chamber] A regional chamber of commerce and its registration assistant
 
 *The case study · fictional, synthetic data*
 
-- Members write in **Arabic and English**: new memberships, renewals, record changes, certificates
+- Members write in **Arabic and English** to join, renew, change a record or get a certificate
 - **The registration assistant** turns each request into one call to the registry
-- Requests carry personal data and are classified **Restricted**: they stay on the chamber's own servers
-- So the assistant runs on a **small open-weight model**, and prompted alone it fails too often
+- Requests are classified **Restricted**: they stay on the chamber's servers
+- So it runs on a **small open-weight model**, and it fails too often
 
-- **The people you work for.** **The director of member services** signs the decision. **The registry desk supervisor**'s team corrects the assistant. **The infrastructure engineer** owns the one accelerator. **The data protection officer** protects the data, **the legal counsel** reads the licences. You are **the machine learning engineer**.
+- **Who you work with.** **The director of member services** decides. **The registry desk** corrects the assistant. **The infrastructure engineer** owns the one accelerator. You are **the machine learning engineer**.
 
 #### [day1#setup-check] Setup check: one notebook proves your environment
 
 *Before session 1*
 
 - Open `labs/00_setup_check.ipynb`, in Colab or locally with `uv`
-- It imports every library, reads one data file and loads the course model
-- Without a key, a **scripted stand-in** answers, and every lab says so
+- It loads every library, one file and the course model
+- Without a key, a **scripted stand-in** answers
 
-- **Two kinds of model in this course.** Days 1 and 2 **call** free hosted models. Days 3 and 4 **train** the course model on a processor, or an open-weight model on a GPU.
+- **Two kinds of model.** Days 1 and 2 **call** free hosted models. Days 3 and 4 **train** one.
 
 ### Session 1: Prompt, retrieve, tune or distil
 
@@ -75,45 +91,42 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#four-levers] Each lever changes a different part of the system
+#### [day1#four-levers] The assistant answers wrongly. What does each lever change?
 
-*Four ways to change what a model does*
+*Levers change a model's answers*
 
-- **Prompt.** Changes the **instructions**. Minutes to try, read again on every request.
-- **Retrieve.** Changes what the model **is shown**: a table, a document, a record.
-- **Tune.** Changes the **weights**, from your examples. Days of work, then no extra tokens.
-- **Distil.** Tuning whose examples come from a **larger model**.
+- **Prompt.** Changes the **instructions**. Minutes to try.
+- **Retrieve.** Adds a table or a record to the context, the text the model reads.
+- **Tune.** Trains an adapter, a small set of added **weights**. Days of work.
+- **Distil.** Tuning whose examples a **larger model** wrote.
 
-> **Order of cost:** try them left to right; each one skipped is a cheaper fix never tested.
+> **Try them left to right:** a skipped one is a cheaper fix never tested.
 
-#### [day1#behaviour-not-knowledge] Tuning changes behaviour more than knowledge
+#### [day1#behaviour-not-knowledge] What does tuning teach well, and what badly?
 
-*What tuning is good at*
+*The third lever*
 
-- **Tuning teaches well.**
-  - a format, exactly and every time
+- **Teaches well.**
+  - a format, a house style
   - which tool to choose
-  - when to stop and hand over to a person
-  - a register, a language, a house style
-- **Tuning teaches badly.**
-  - facts that change: a code table, a fee, a deadline
-  - facts seen once in the training set
-  - anything you must be able to correct tomorrow
+  - when to hand over to a person
+- **Teaches badly.**
+  - facts that change: a code table, a fee
+  - anything you must correct tomorrow
 
-A fact in the weights cannot be edited, cited or dated. A fact in the context can.
+**Tuning changes behaviour more than knowledge.** A fact in the weights cannot be edited or dated; in the context it can.
 
-#### [day1#narrow-tasks] Small models suit narrow tasks, not multi-step work
+#### [day1#narrow-tasks] What is the opposite of each task that fits?
 
 *Where a small model belongs*
 
 | A small tuned model fits | It does not fit |
 | --- | --- |
-| One request in, one structured answer out | A plan of several steps that depend on each other |
-| A fixed set of tools and fields | Tools it has never seen |
-| Thousands of similar requests | Rare requests that each need judgement |
+| One request in, one structured answer out | A plan of steps that depend on each other |
+| Thousands of similar requests | Rare requests that need judgement |
 | An answer a program can check | An answer only an expert can check |
 
-> **The assistant is on the left.** One request, one of five tools, fields a schema can verify. The rare and the odd go to the registry desk through `escalate_to_staff`.
+> **The assistant is on the left.** Odd requests go to staff through `escalate_to_staff`.
 
 #### [day1#request-to-call] One request in, exactly one tool call out
 
@@ -121,23 +134,25 @@ A fact in the weights cannot be edited, cited or dated. A fact in the context ca
 
 - member: We moved our head office to City C5. Please update the record of CR 4064749760. Our partner company holds CR 4071506418; do not change their record.
 - tool call: `{"name": "update_record", "arguments": {"cr_number": "4064749760", "field": "city", "value": "City C5"}}`
-- graded by code: the same tool and the same arguments as the correct call, or it is wrong
+- graded by code: same tool and same arguments, or it is wrong
 
 Five tools: `create_membership`, `renew_membership`, `update_record`, `issue_certificate`, `escalate_to_staff`.
 
-#### [day1#three-failure-classes] Three classes, because three different levers fix them
+#### [day1#three-failure-classes] Three wrong answers: what went wrong in each?
 
 *Sorting failures*
 
-| Class | What you see | Example in the assistant's answers |
+| In the assistant's answers | What went wrong | Class |
 | --- | --- | --- |
-| **Knowledge** | Right call, wrong fact the model was never given | `"activity_code": "4711"` for information technology |
-| **Format** | No call that parses, or one the interface rejects | a sentence, a code fence, a Python dictionary, digits left as ٤٠… |
-| **Behaviour** | A valid call that is the wrong decision | renews with an invented number where it should escalate |
+| Activity code `"4711"` for information technology | Right call, wrong fact | **Knowledge** |
+| A sentence, a code fence, digits left as ٤٠… | No call that parses, or one the registry rejects | **Format** |
+| Renews with an invented registration number | A valid call, the wrong decision | **Behaviour** |
 
-#### [day1#larger-model-instrument] The larger model is an instrument: it shows what capability can fix
+Three classes, because three different levers fix them.
 
-*Why run a larger model you will not deploy*
+#### [day1#larger-model-instrument] Why run a larger model that you may not deploy?
+
+*The same 100 requests, two models*
 
 | Item | Value |
 | --- | --- |
@@ -145,14 +160,14 @@ Five tools: `create_membership`, `renew_membership`, `update_record`, `issue_cer
 | Larger model, right | 63 |
 | Larger model, knowledge failures | 23 |
 
-Lab 1.1, 100 requests, instructions version 0. Stand-in run.
+100 requests, first instructions. Stand-in run.
 
-- Where the larger model **also fails**, capability is not the problem: give the model the fact
-- Where it **succeeds**, the behaviour exists and can be taught to the small model
+- Where it **also fails**, capability is not the problem: give the model the fact
+- Where it **succeeds**, the behaviour can be taught to the small model
 
-#### [day1#class-to-lever] The decision table assigns each class to a lever, with counts
+#### [day1#class-to-lever] The decision table gives each class a lever, with counts
 
-*The evidence for outcome 1*
+*Failures in 100 requests*
 
 | Class | Small | Larger | Approach |
 | --- | --- | --- | --- |
@@ -160,18 +175,18 @@ Lab 1.1, 100 requests, instructions version 0. Stand-in run.
 | Format | 37 | 9 | Prompting first; tuning for what remains |
 | Behaviour | 26 | 5 | Tuning, or distillation from the larger model |
 
-> **Read the knowledge row twice.** The rule sorts format first, so the small model's knowledge failures hide behind its format failures. Fix the format and they appear.
+> **Read the knowledge row twice.** Sorting tests format first, so a broken format hides a wrong code.
 
 #### [day1#check-failure-class] Which lever?
 
 *Checkpoint*
 
-**Question:** The assistant writes valid calls, but for "building materials" it answers with activity code `G-46`. The larger model, with the same instructions, makes the same mistake. What do you try first?
+**Question:** The assistant writes valid calls, but for "building materials" it answers with activity code `G-46`. The larger model makes the same mistake. What do you try first?
 
 - A. Tune the small model on examples that contain the codes
 - B. Replace the small model with a larger one
 - C. Put the chamber's code table in the context
-- D. Add a stricter output schema
+- D. Enforce a stricter output format
 
 #### [day1#lab-1-1] Sort the failures
 
@@ -199,23 +214,26 @@ Run the small model and the larger reference model on 100 requests, grade every 
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#weak-baseline-flatters] A weak prompt flatters tuning
+#### [day1#weak-baseline-flatters] "Tuning took our model from 27 to 85 right in 100"
 
-*The most common false result in fine-tuning*
+*A report from a colleague*
 
-- "Our tuned model went from 27 to 85" compares a week of work with **one careless sentence**
-- Half of that gain may be available in an afternoon, with no training at all
-- The honest comparison is against the **best prompt you could write**
+- The 27 came from **one careless sentence**; the 85 from a week of work
+- Half of that gain may need no training: a weak prompt flatters tuning
 
-- **What the baseline is for.** The number the adapter must beat on Day 4. If it cannot, the project ends here, cheaply.
+- **The baseline.** The score of the **best prompt you could write** on the same model. If the adapter cannot beat it, the project ends, cheaply.
 
 #### [day1#one-change-at-a-time] One change at a time, each scored on the same 100 requests
 
-*Method*
+*Building the baseline*
 
-**v0** one sentence → **v1** schema hints → **v2** the code table → **v3** the rules → **v4** four examples
+1. **v0** one sentence
+2. **v1** + the schema: a call's fields and the values each may take
+3. **v2** + the code table
+4. **v3** + the rules
+5. **v4** + four examples
 
-> **Each change targets a class.** Schema hints: format. The table: knowledge. Rules and examples: behaviour, as far as words can reach it.
+> **Each change targets a class.** Schema: format. Table: knowledge. Rules and examples: behaviour.
 
 #### [day1#schema-hint] A schema hint tells the model what a call looks like
 
@@ -231,46 +249,45 @@ cr_number is 10 Western digits (convert Arabic-Indic digits). company_name is co
 
 The wrapper · The interface · How to write each field
 
-#### [day1#examples-from-validation] Examples come from validation requests, never from the test set
+#### [day1#examples-from-validation] Which set may the four examples come from?
 
 *Version 4*
 
-- **Validation set.** 120 requests. The source of the four examples, and of every choice on Day 3.
-- **The 100 requests.** Analysis and the baseline score. An example taken from here is an answer shown in advance.
-- **Test set.** 400 requests from companies no other set contains. Opened on Day 4, once.
+- **The 100 requests.** Give the baseline its score. **No:** that shows an answer in advance.
+- **Test set.** 400 requests from other companies. **No:** opened on Day 4, once.
+- **Validation set.** 120 other requests. **Yes:** for every choice.
 
 > **No personal data in an example:** it is sent with every request.
 
-#### [day1#prompt-scores] Words alone took the small model from 27 to 67 in 100
+#### [day1#prompt-scores] How far do words alone take the small model?
 
-*Lab 1.2 · stand-in run*
+*Right answers in 100 · stand-in run*
 
 | Item | Value |
 | --- | --- |
 | v0 · one sentence | 27 |
-| v1 · schema hints | 35 |
+| v1 · schema | 35 |
 | v2 · code table | 50 |
 | v3 · rules | 52 |
 | v4 · four examples | 67 |
 | Larger model, v4 | 94 |
 
-#### [day1#interval-on-100] A score on 100 requests carries an interval of about ±10 points
+#### [day1#interval-on-100] How far could the true rate be from 67?
 
-*How sure is 67 out of 100*
+*67 right out of 100*
 
-**57 to 75** 95% Wilson interval for 67 right out of 100
+**57 to 75** the 95% confidence interval: the range of true rates that fit 67 of 100
 
-- v2 scored 50 and v3 scored 52: two requests apart, well inside the noise
-- The interval answers "what would another hundred requests give?"
-- It does not compare two versions: the versions ran on the **same** requests, and Day 4 uses that pairing
+- v2 scored 50 and v3 52: well inside the noise
+- They answered the **same** requests: Day 4 uses that to compare two systems
 
-#### [day1#frozen-baseline] A baseline is three things that never change again
+#### [day1#frozen-baseline] Three things are frozen. What breaks if one moves?
 
 *What "frozen" means*
 
-- **The instructions.** Identified by a hash of their text and examples. One edited sentence is a new baseline.
-- **The set.** The same file of requests, by name and by content.
-- **The score.** Right answers, n, and the interval. Recorded with the model's name and the day.
+- **The instructions.** One edit makes a new baseline. A hash, a fingerprint of the text, shows it.
+- **The set.** On other requests, the two scores no longer compare.
+- **The score.** A changed score changes every gain measured against it.
 
 ```json
 // file: artifacts/1.2/baseline.json
@@ -279,15 +296,13 @@ The wrapper · The interface · How to write each field
  "set": "data/requests_100.jsonl"}
 ```
 
-#### [day1#what-remains] What the best prompt leaves behind is behaviour
+#### [day1#what-remains] Which class of failure is left?
 
-*The case for tuning, stated honestly*
+*Best prompt 67 · larger model, same words, 94*
 
-- The schema is there, the table is there, the rules are written
-- The model still takes the partner's number, still renews where it should escalate
-- The larger model, same words: **94**. Room above the baseline: **27 requests in 100**
-
-> **Now tuning has a target.** Not "make it better": remove the behaviour failures that 33 requests in 100 still show, and reach towards 94.
+- The model still takes the partner's number, and renews where it should escalate: **behaviour**
+- **Now tuning has a target.** Not "make it better": remove the behaviour failures and reach towards 94
+- Had little been left, the right decision would be to stop and **ship the prompt**
 
 #### [day1#check-baseline] Better than what?
 
@@ -295,10 +310,10 @@ The wrapper · The interface · How to write each field
 
 **Question:** A colleague reports: "Our adapter scores 84 on the 100 requests; the prompted model scored 27." The 27 is version 0. What does the report show?
 
-- A. Less than it claims: the adapter must be compared with the frozen baseline, 67
+- A. Less than it claims: compare the adapter with the frozen baseline, 67
 - B. That tuning gained 57 points
-- C. Nothing, because 100 requests are too few to measure anything
-- D. That the adapter should be compared with the larger model only
+- C. Nothing: 100 requests are too few to measure anything
+- D. That only the larger model is a fair comparison
 
 #### [day1#lab-1-2] Freeze the baseline
 
@@ -327,69 +342,73 @@ Score five versions of the instructions on the same 100 requests, one change at 
 
 Course map: Day 1 of 4, session 3 of 4
 
-#### [day1#second-task-desks] Before the assistant calls a tool, every request goes to one of five desks
+#### [day1#second-task-desks] First, every request goes to one of five desks
 
 *The chamber's second task*
 
 | Desk | What reaches it |
 | --- | --- |
-| **membership** | A company asks to join the chamber |
-| **renewals** | A member extends its membership by one, two or three years |
+| **membership** | A company asks to join |
+| **renewals** | A member extends its membership |
 | **records** | A member changes its city or its activity |
-| **certificates** | A membership certificate or a certificate of origin |
-| **other** | Anything the registry does not handle: visas, complaints, the exhibition hall |
+| **certificates** | A certificate of membership or origin |
+| **other** | Anything else: visas, complaints |
 
 > **Routing is classification:** one label of five, in English, Modern Standard Arabic (MSA) or Gulf dialect.
 
-#### [day1#three-ways-to-route] Count words, ask a model, or fine-tune an encoder
+#### [day1#three-ways-to-route] What does each way to choose the desk need?
 
 *Three candidates, one test set*
 
-- **Classical baseline.** Word counts and a linear classifier. **Needs labels.** Milliseconds on a processor.
+- **Classical baseline.** Word counts, a linear classifier. **Needs labels.** Runs on a processor.
 - **Prompted small model.** A paragraph describes the desks. **Needs no labels.** Runs on the accelerator.
-- **Fine-tuned encoder.** A pretrained encoder plus a small head. **Needs a few hundred labels.** Runs on a processor.
+- **Fine-tuned encoder.** A small model that turns text into numbers. **Needs a few hundred labels.** Runs on a processor.
 
-> **Build the cheapest first:** every other candidate must beat it on the same test requests.
+> **Build the cheapest first:** the others must beat it.
 
 #### [day1#encoder-recall] An encoder reads the whole request at once
 
-*Recap from AE-202, then one step further*
+*The third candidate*
 
 - Every token looks at every other token, both ways
 - The output is **one vector per token**, not a next word
-- Pretraining hides 15% of the tokens and predicts them: it needs **text, not labels**
+- Pretraining hides some tokens and predicts them: it needs **text, not labels**
 
-- **The course encoder.** 2 layers, 64 numbers per token, 186,048 parameters. It read **12,000 unlabelled requests** of earlier years, in all three varieties.
+- **The course encoder.** 186,048 parameters. It read **12,000 unlabelled requests**.
 
-#### [day1#classification-head] A head turns one vector per request into five scores
+More depth: AE-202.
+
+#### [day1#classification-head] How do many token vectors become one desk?
 
 *From token vectors to a desk*
 
 1. **Tokens** the request, padded
 2. **Encoder** one vector per token
 3. **Mean** of the real tokens only
-4. **Linear** 64 → 5 scores
+4. **Classification head** a layer: 64 numbers in, 5 scores out
 
 ```python
-# file: Lab 1.3, task 2
+# file: Lab 1.3
 mask = ids != 0                                   # padding is id 0
 h = self.encoder(ids, mask)                       # (batch, tokens, 64)
 pooled = (h * mask[..., None]).sum(1) / mask.sum(1, keepdim=True)
 return self.head(self.drop(pooled))               # (batch, 5): one score per desk
 ```
 
-#### [day1#fine-tune-together] Fine-tuning trains the head and the encoder together, gently
+#### [day1#fine-tune-together] Fine-tuning trains the head and the encoder together
 
-*Lab 1.3 · task 2*
+*369 labelled requests*
 
-- **Every weight trains:** the head from scratch, the encoder from its pretrained values
-- **A small learning rate:** 0.001 here, about 0.00002 for a published encoder
-- **Hide 15% of the input tokens** each epoch, so that a few labels are not learnt word by word
-- **Keep the best validation epoch.** The test set is read once, at the end
+- **Every weight trains**: the head from scratch, the encoder from its pretrained values
+- A small learning rate, the size of each training step: large steps erase what pretraining gave
+- **Hide 15% of the input tokens**, so that labels are not learnt by heart
+- Score each epoch, one pass over the labels, on validation; **keep the best**
 
-#### [day1#macro-f1-by-variety] Only the encoder clears 0.85 on every variety
+#### [day1#macro-f1-by-variety] Which approach clears 0.85 on every variety?
 
-*Measured: Lab 1.3, 294 test requests*
+*294 test requests*
+
+Macro F1 averages the F1 of each desk: from 0 to 1, lower for each request the desk misses or gets by mistake. Small desks count fully.
 
 | Approach | All | English | MSA | Gulf | New phrasing |
 | --- | --- | --- | --- | --- | --- |
@@ -397,20 +416,22 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
 | Prompted small model (stand-in) | 0.908 | 0.930 | 0.947 | 0.836 | 0.928 |
 | Fine-tuned encoder | 0.951 | 0.943 | 0.912 | 0.991 | 0.893 |
 
-Macro F1 averages the F1 of each desk, so the small "other" desk counts fully. Half the test requests use phrasings no label uses.
+**Only the encoder.**
 
-#### [day1#archive-advantage] The encoder read 12,000 requests without labels; the baseline knows 369
+#### [day1#archive-advantage] What can each approach do with that word?
 
-*Why the encoder holds up*
+*A member writes a word that no label contains*
 
-- **The baseline.** Has weights only for words in the 369 labelled requests. A new word has **no weight**.
-- **The encoder.** Learnt from the archive which words appear in the same places, in **all three varieties**, before any label.
+- **The baseline.** Knows only the words of 369 labelled requests. A new word has **no weight**.
+- **The encoder.** Learnt from the unlabelled requests which words appear in the same places.
 
-> **Measured:** Gulf dialect (40 labels) 0.991 against 0.942; new phrasings 0.893 against 0.823. Both gaps are near the noise.
+> **Measured** on new phrasings: 0.893 against 0.823, a gap near the noise.
 
-#### [day1#latency-and-cost] The encoder is slower than the baseline, and far faster than the prompted model
+#### [day1#latency-and-cost] What does each answer cost, in time and money?
 
-*Measured: Lab 1.3, one request at a time*
+*One request at a time*
+
+p95, the 95th percentile: 95 of 100 answers arrive within this time. p50: the middle value.
 
 | Approach | p50 ms | p95 ms | Requests per second | SAR per 1,000 |
 | --- | --- | --- | --- | --- |
@@ -418,39 +439,38 @@ Macro F1 averages the F1 of each desk, so the small "other" desk counts fully. H
 | Fine-tuned encoder (processor) | 3.6 | 5.2 | 1,318 | 0.0001 |
 | Prompted small model (accelerator) | 320 | 610 | 6 | 0.36 |
 
-p50, p95: median and 95th-percentile time for one request. Cost per 1,000 at full load = SAR per hour ÷ requests per hour × 1,000. A machine reserved all month is paid even when idle.
+Cost at full load. A machine reserved all month is paid even when idle.
 
-#### [day1#rule-before-numbers] Choose by a rule written before the numbers
+#### [day1#rule-before-numbers] Quality, then speed, then cost. Why does cost come last?
 
-*Lab 1.3 · task 5*
+*The chamber's rule*
 
 1. **1 · Quality** macro F1 ≥ 0.85 on every variety
 2. **2 · Latency** p95 ≤ 150 ms
 3. **3 · Cost** the cheapest of what is left
 
-> **Here:** the baseline misses the floor in English, the prompted model in Gulf dialect and on latency. Only the encoder passes.
+> **Cheap and below the floor is wrong, not cheap.** Write the rule before the numbers; here only the encoder passes.
 
-#### [day1#when-each-wins] Each approach wins somewhere
+#### [day1#when-each-wins] Each approach wins somewhere. When?
 
-*The same three, other tasks*
+*Other tasks*
 
 | Approach | It wins when |
 | --- | --- |
-| Classical baseline | Labels exist, the words are stable, and a decision must be fast, cheap or easy to explain |
-| Prompted model | There are no labels yet, the list of classes changes often, or volume is low |
-| Fine-tuned encoder | The classes are fixed, a few hundred labels exist, volume is high and latency is tight |
+| Classical baseline | Labels exist and words are stable; fast, cheap, easy to explain |
+| Prompted model | No labels yet, classes that change often, or low volume |
+| Fine-tuned encoder | Fixed classes, labels, high volume and tight latency |
 
 > **Not permanent:** start prompted; fine-tune once labels exist.
 
 #### [day1#licence-one-line] Every model you adapt carries a licence: record one line for it
 
-*Recap from AE-207, before any training*
+*Before any training*
 
-- Three permissions in the text: to **adapt**, to **deploy**, to **distribute**
-- The teacher of Day 2 too: may its outputs train another model?
-- Record model, licence, clause and date read; counsel decides open questions
+- Three permissions: to **adapt**, to **deploy**, to **distribute**
+- Record the model, licence, clause and date read; counsel decides open questions
 
-> **Lab 4.4's decision memo carries this line.**
+More depth: AE-207.
 
 #### [day1#check-route-choice] Which approach meets the rule?
 
@@ -490,59 +510,59 @@ Route 294 test requests to five desks three ways: score a supplied classical bas
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#cost-recall] At the chamber's volume the hosted model is far cheaper than an owned accelerator
+#### [day1#cost-recall] Rent by the token, or own the machine?
 
-*In brief; AE-312 teaches the method*
+*Two options, 40,000 requests a month*
 
-| Option | SAR per 1,000 requests | Where a request is processed |
+| Option | Where a request is processed | SAR per 1,000 requests |
 | --- | --- | --- |
-| Large hosted model, prompted | 0.51 | The provider's servers |
-| Tuned small model, own accelerator | 141.38 | The chamber's own servers |
+| Large hosted model, prompted | The provider's servers | 0.51 |
+| Tuned small model, own accelerator | The chamber's own servers | 141.38 |
 
-> **Do not soften this.** The machine costs SAR 5,655 a month; it matches the hosted price only at about 11 million requests a month, 276 times the chamber's volume.
+> **The machine costs SAR 5,655 a month**, busy or idle.
 
-#### [day1#tokens-per-request] A prompted request is mostly instructions
+More depth: AE-312.
 
-*Lab 1.4 · measured on the 100 requests*
+#### [day1#tokens-per-request] How much of a prompted request is the member's own text?
 
-- **618** input tokens, prompted: instructions, table, rules, examples and the request
+*Measured on the 100 requests*
+
+- **618** input tokens, prompted
 - **30** input tokens, tuned: the request alone
 - **32** output tokens: one tool call
 
-Counts are the lab's rough estimate (four characters of English, two and a half of Arabic to a token). A provider's own count replaces them.
+#### [day1#token-saving] How many shorter requests pay that back?
 
-#### [day1#token-saving] The shorter request saves money only where tokens are paid
-
-*Lab 1.4 · task 2*
+*Tuning once costs SAR 13,260*
 
 - **0.210** SAR per 1,000, small model prompted
 - **0.033** SAR per 1,000, same model tuned
-- **75 million** requests before that saving repays SAR 13,260 of tuning
+- **75 million** requests to repay the tuning
 
-> **That is 1,879 months at the chamber's volume.** On its own accelerator a token costs nothing extra: the shorter request buys capacity.
+> **1,879 months at the chamber's volume.** On its own accelerator, a shorter request buys capacity, not money.
 
-#### [day1#tuning-amortised] Tuning is paid once per version: spread it over the requests that version serves
+#### [day1#tuning-amortised] What does tuning add to every 1,000 requests?
 
-*Lab 1.4 · task 3 and stretch*
+*SAR 13,260 for each new version*
 
 | A new adapter version every | Requests it serves | Tuning, SAR per 1,000 | Share of serving |
 | --- | --- | --- | --- |
 | 1 month | 40,000 | 331.50 | 234% |
 | 3 months | 120,000 | 110.50 | 78% |
 | 6 months | 240,000 | 55.25 | 39% |
-| 12 months | 480,000 | 27.62 | 20% |
+| 12 months | 480,000 | 27.63 | 20% |
 
-> **Tuning is paid back in quality, not in tokens.** Each version pays the SAR 13,260 again, mostly for the engineer's 60 hours.
+> **Tuning is paid back in quality, not in tokens.**
 
-#### [day1#placement-decides] Cost argues for the hosted model; placement rules it out
+#### [day1#placement-decides] Cost argues for a model the chamber may not use
 
 *What actually decides*
 
-- A request names an owner, a mobile number, sometimes an identity number: **personal data**
-- The chamber classifies registration requests as **Restricted**
-- Its requirement: they are processed on its **own servers**
+- A request names an owner and a mobile number: **personal data**
+- It is **Restricted**: it stays on the chamber's **own servers**
+- Data placement, where a request is processed, rules the hosted model out
 
-- **The honest sentence for the memo.** "The chamber pays about SAR 197 per thousand requests, machine and tuning, to keep members' data on its own servers. This is the premium, and this is why it is worth paying."
+- **The honest sentence for the memo.** "The chamber pays about SAR 197 per thousand requests, machine and tuning, to keep members' data on its own servers."
 
 #### [day1#check-amortise] What does one version add?
 
@@ -573,15 +593,15 @@ Measure what a tuned model no longer sends with each request, price that saving,
 
 *Day 1*
 
-- **Sort before you train.** Knowledge goes to the context, format to the prompt first, behaviour to tuning or distillation. With counts.
-- **Freeze a strong baseline.** The adapter is compared with the best prompt on the same model, never with the first one.
-- **Choose by a rule.** A quality floor on every variety, a latency budget, then cost, and the price of the choice stated.
+- **Sort before you train.** Knowledge: the context. Format: the prompt first. Behaviour: tuning or distillation.
+- **Freeze a strong baseline.** The best prompt on the same model.
+- **Choose by a rule.** A quality floor on every variety, a latency budget, then cost.
 
 #### [day1#next] Day 2 · Data for tuning
 
 *Tomorrow*
 
-500 pilot traces, the registry desk's corrections and a larger model's labels become one clean tuning set.
+A pilot's requests, the desk's corrections and a larger model's labels become one clean tuning set.
 
-- Guided self-study before tomorrow: read your model's chat template on its model card, and find where a tool call goes
-- Keep today's files in `labs/artifacts/`; tomorrow starts from supplied files anyway
+- Before tomorrow: open your model's card and find the exact text it expects for a tool call
+- Tomorrow starts from supplied files

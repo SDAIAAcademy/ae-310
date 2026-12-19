@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-310/index.html"
@@ -234,4 +234,4 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 SDAIA Academy · AI Engineering Track · Model Adaptation: Fine-Tuning, Distillation and Small Models
 
-Course version 2027.2.0 · engine 1.1.1 · built 2026-12-15 · commit 74a533e
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-19 · commit 1dd8732
