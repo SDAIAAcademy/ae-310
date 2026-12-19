@@ -261,7 +261,7 @@ def escalations(rows):
 
 print(f"escalation examples: {escalations(raw)} of {len(raw)} before ({escalations(raw) / len(raw):.0%}), {escalations(masked)} of {len(masked)} after ({escalations(masked) / len(masked):.0%})")
 print("Requests with no registration number are short and alike, so deduplication removes more of them than of anything else.")
-print("Cleaning changed the mix of the set. Whether the model still learns to escalate is a question for Day 4, by slice.")
+print("Cleaning changed the mix of the set. Whether the model still learns to escalate is a question for Day 3, by slice.")
 
 # %% [markdown]
 # ## Check yourself
