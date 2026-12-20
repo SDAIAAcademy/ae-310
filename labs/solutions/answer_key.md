@@ -16,7 +16,7 @@ For trainers. Every problem below was put into the case on purpose by `prepare_d
 | Lab | What is planted | Where it shows | Count |
 |---|---|---|---|
 | 2.1 | Abandoned traces with no label | `status == "abandoned"` | 35 of 500 |
-| 2.1 | Corrections the tool interface rejects: a number one digit short, a city in Arabic, Arabic-Indic digits | `data/corrections.jsonl` | 12 of 123 |
+| 2.1 | Corrections the tool interface rejects: the reason "no number", which is not on the list (6), Arabic-Indic digits (4), a number one digit short (2) | `data/corrections.jsonl` | 12 of 123 |
 | 2.1 | Accepted traces whose call is wrong | answer key in `data/reference/d2_1_examples.json` (`wrong_labels_left`) | 8 of 342; the stretch rule finds 2 (R-0058, R-0179) |
 | 2.2 | Teacher errors of two kinds: detectable (prose, an invented number, a wrong escalation) and undetectable (the partner's number, the wrong tool, the wrong years) | `data/reference/outputs/teacher_pool.jsonl` | 15 wrong of 300; schema rejects 6, rules 1; 8 wrong labels kept among 293 (2.7%) |
 | 2.2 | An audit that finds nothing | `data/reference/audit_30.jsonl` | 0 of 30; 95% upper bound 11.4% |
@@ -24,7 +24,7 @@ For trainers. Every problem below was put into the case on purpose by `prepare_d
 | 2.3 | A tokeniser without the `@` sign | the round-trip cell | an unmasked e-mail address decodes with an unknown-token marker |
 | 2.4 | Near-duplicates: the same request sent again with a greeting | `data/reference/examples_raw.jsonl` | 67 removed of 746 at threshold 0.9 |
 | 2.4 | Test requests that reappear in the pilot traces | 23 planted in the 500 traces | 18 reach this step with a registration number and are removed |
-| 2.4 | Template collisions: short requests with no number that also occur in the test set | | 31 kept and reported |
+| 2.4 | Template collisions: short requests with no number that nearly match a test request; five of them are planted copies | | 31 kept and reported |
 | 2.4 | Personal data in free text | | 248 mobile numbers, 192 names, 71 identity numbers, 56 e-mail addresses; 0 after masking |
 
 ## Days 3 and 4

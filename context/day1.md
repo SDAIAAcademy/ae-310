@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -181,7 +181,7 @@ Three classes, because three different levers fix them.
 
 *Checkpoint*
 
-**Question:** The assistant writes valid calls, but for "building materials" it answers with activity code `G-46`. The larger model makes the same mistake. What do you try first?
+**Question:** The assistant's calls parse, but for "building materials" it answers with activity code `G-46`. The larger model makes the same mistake. What do you try first?
 
 - A. Tune the small model on examples that contain the codes
 - B. Replace the small model with a larger one
@@ -291,7 +291,7 @@ The wrapper · The interface · How to write each field
 
 ```json
 // file: artifacts/1.2/baseline.json
-{"prompt_sha256": "bdf86a63…", "n": 100, "correct": 67,
+{"prompt_sha256": "6eab7010…", "n": 100, "correct": 67,
  "accuracy": 0.67, "interval": [0.573, 0.754],
  "set": "data/requests_100.jsonl"}
 ```
@@ -422,7 +422,7 @@ Macro F1 averages the F1 of each desk: from 0 to 1, lower for each request the d
 
 *A member writes a word that no label contains*
 
-- **The baseline.** Knows only the words of 369 labelled requests. A new word has **no weight**.
+- **The baseline.** Knows only the words of 369 labelled requests. A new word has **little or no weight**.
 - **The encoder.** Learnt from the unlabelled requests which words appear in the same places.
 
 > **Measured** on new phrasings: 0.893 against 0.823, a gap near the noise.

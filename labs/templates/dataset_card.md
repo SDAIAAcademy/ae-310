@@ -23,7 +23,8 @@ Languages: {arabic} Arabic, {english} English.
 - {leaks} leaks from the test set: a near-copy of a test request about the same registration number.
 
 **What was kept and counted.** {collisions} template collisions: short requests with no registration
-number whose text also occurs in the test set.
+number whose text nearly matches a test request. A few may be real copies: without a number the rule
+cannot tell.
 
 **Personal data.** Found and masked before training: {personal_data}. Names are found from the
 registry's list of owners only. A second scan after masking found 0. The same masking function runs

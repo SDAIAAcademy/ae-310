@@ -6,13 +6,13 @@
     "code": "AE-310",
     "title": "Model Adaptation: Fine-Tuning, Distillation and Small Models",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.3.1"
   },
   "questions": [
     {
       "id": "check-failure-class-q1",
       "type": "single",
-      "prompt": "The assistant writes valid calls, but for \"building materials\" it answers with activity code G-46. The larger model makes the same mistake. What do you try first?",
+      "prompt": "The assistant's calls parse, but for \"building materials\" it answers with activity code G-46. The larger model makes the same mistake. What do you try first?",
       "options": [
         "Tune the small model on examples that contain the codes",
         "Replace the small model with a larger one",
@@ -27,7 +27,7 @@
         "Treats a missing fact as a missing skill: no example set makes the model know a table that changes every year",
         "Assumes capability is the problem, although the larger model fails in the same way",
         "",
-        "Fixes the form of an answer whose form is already valid: a stricter format cannot supply the right code"
+        "Fixes the form of an answer whose form is already right: a stricter format cannot supply the right code"
       ],
       "lo": [
         "LO1"
@@ -164,7 +164,7 @@
       "prompt": "A corrected trace has the desk's call {\"name\": \"update_record\", \"arguments\": {\"cr_number\": \"4031582699\", \"field\": \"city\", \"value\": \"مدينة C3\"}}. The interface lists cities in English. What do you do with it?",
       "options": [
         "Keep it: a human correction is always right",
-        "Change the value to \"City C3\" and keep it as a correction",
+        "Change the value to \"City C3\" and keep it as the desk's own correction, with no note",
         "Drop it and count it, or send it back to the desk",
         "Replace it with the assistant's original output"
       ],
@@ -1731,7 +1731,7 @@
         "The larger model is slower than the student",
         "The student uses a different tokeniser",
         "The larger model costs money for each request, and budgets are fixed",
-        "The requests are classified Restricted and may not be sent to it"
+        "The requests are classified Restricted and may not be sent to it in any form"
       ],
       "correct": [
         3
@@ -2659,7 +2659,7 @@
     {
       "id": "q-data-16",
       "type": "single",
-      "prompt": "Before tuning, a team compares its 3,000 training examples with its 400-request test set, using a near-duplicate rule on word 5-grams, and the check reports 46 matches. In 31 of them the training request is identical to a test request except for the member number; in the other 15 the two requests share only the standard form text that the portal appends to every message, and every field differs. How should the team treat these matches?",
+      "prompt": "Before tuning, a team compares its 3,000 training examples with its 400-request test set, using a near-duplicate rule on word 5-grams, and the check reports 46 matches. In 31 of them the test request was made by copying the training request and changing only the member number; in the other 15 the two requests share only the standard form text that the portal appends to every message, and every field differs. How should the team treat these matches?",
       "options": [
         "Drop the 15 form-text matches from tuning, and keep the 31, since each has a different member number",
         "Remove the 46 matching requests from the test set, so that the tuning set stays whole",

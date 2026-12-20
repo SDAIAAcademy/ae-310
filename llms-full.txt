@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -198,7 +198,7 @@ Three classes, because three different levers fix them.
 
 *Checkpoint*
 
-**Question:** The assistant writes valid calls, but for "building materials" it answers with activity code `G-46`. The larger model makes the same mistake. What do you try first?
+**Question:** The assistant's calls parse, but for "building materials" it answers with activity code `G-46`. The larger model makes the same mistake. What do you try first?
 
 - A. Tune the small model on examples that contain the codes
 - B. Replace the small model with a larger one
@@ -308,7 +308,7 @@ The wrapper · The interface · How to write each field
 
 ```json
 // file: artifacts/1.2/baseline.json
-{"prompt_sha256": "bdf86a63…", "n": 100, "correct": 67,
+{"prompt_sha256": "6eab7010…", "n": 100, "correct": 67,
  "accuracy": 0.67, "interval": [0.573, 0.754],
  "set": "data/requests_100.jsonl"}
 ```
@@ -439,7 +439,7 @@ Macro F1 averages the F1 of each desk: from 0 to 1, lower for each request the d
 
 *A member writes a word that no label contains*
 
-- **The baseline.** Knows only the words of 369 labelled requests. A new word has **no weight**.
+- **The baseline.** Knows only the words of 369 labelled requests. A new word has **little or no weight**.
 - **The encoder.** Learnt from the unlabelled requests which words appear in the same places.
 
 > **Measured** on new phrasings: 0.893 against 0.823, a gap near the noise.
@@ -681,12 +681,12 @@ Course map: Day 2 of 4, session 1 of 4
 
 *The raw material*
 
-- request: نريد التجديد لمدة سنة واحدة. سجلنا التجاري 4067281583.
-- The assistant: `{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 2}}`
+- request: نريد التجديد لمدة سنتين. سجلنا التجاري 4063487462.
+- The assistant: `{"name": "renew_membership", "arguments": {"cr_number": "4063487462", "years": 1}}`
 - registry desk: status: corrected
-- correction: `{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 1}}`
+- correction: `{"name": "renew_membership", "arguments": {"cr_number": "4063487462", "years": 2}}`
 
-Together, these lines are a trace. The request asks for one year (سنة واحدة), so the correction is the label.
+Together, these lines are a trace. The request asks for two years (سنتين), so the correction is the label.
 
 #### [day2#three-statuses] Accepted, corrected, abandoned: what can each trace teach?
 
@@ -716,9 +716,9 @@ Together, these lines are a trace. The request asks for one year (سنة واح�
 
 | What the desk typed | What the registry says |
 | --- | --- |
-| `"cr_number": "403158269"` | No: nine digits, not ten |
-| `"city": "مدينة C9"` | No: the interface takes "City C9" |
-| `"cr_number": "٤٠٥٠٥٢٢٦٨٧"` | No: not Western digits |
+| `"cr_number": "407197755"` | No: nine digits, not ten |
+| `"reason": "no number"` | No: the listed reason is "missing_cr" |
+| `"cr_number": "٤٠٤٣٥٨٠٩٤٣"` | No: not Western digits |
 
 > **Validate every label against the tool interface.** 12 of the 123 corrections are rejected.
 
@@ -745,13 +745,13 @@ for trace in traces:
 
 ```json
 // file: examples_traces.jsonl
-{"id": "R-0412", "source": "correction", "lang": "ar",
+{"id": "R-0143", "source": "correction", "lang": "ar",
  "messages": [
-  {"role": "user", "content": "نريد التجديد لمدة سنة واحدة. سجلنا التجاري 4067281583."},
+  {"role": "user", "content": "نريد التجديد لمدة سنتين. سجلنا التجاري 4063487462."},
   {"role": "assistant", "content": "",
    "tool_calls": [{"type": "function", "function": {
        "name": "renew_membership",
-       "arguments": {"cr_number": "4067281583", "years": 1}}}]}]}
+       "arguments": {"cr_number": "4063487462", "years": 2}}}]}]}
 ```
 
 Store messages, not finished text: the model's own rules turn them into text (Session 3). `source` stays with every row.
@@ -776,7 +776,7 @@ These counts open the dataset card, the page that says what is in a set, what wa
 **Question:** A corrected trace has the desk's call `{"name": "update_record", "arguments": {"cr_number": "4031582699", "field": "city", "value": "مدينة C3"}}`. The interface lists cities in English. What do you do with it?
 
 - A. Keep it: a human correction is always right
-- B. Change the value to "City C3" and keep it as a correction
+- B. Change the value to "City C3" and keep it as the desk's own correction, with no note
 - C. Drop it and count it, or send it back to the desk
 - D. Replace it with the assistant's original output
 

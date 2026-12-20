@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -69,12 +69,12 @@ Course map: Day 2 of 4, session 1 of 4
 
 *The raw material*
 
-- request: نريد التجديد لمدة سنة واحدة. سجلنا التجاري 4067281583.
-- The assistant: `{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 2}}`
+- request: نريد التجديد لمدة سنتين. سجلنا التجاري 4063487462.
+- The assistant: `{"name": "renew_membership", "arguments": {"cr_number": "4063487462", "years": 1}}`
 - registry desk: status: corrected
-- correction: `{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 1}}`
+- correction: `{"name": "renew_membership", "arguments": {"cr_number": "4063487462", "years": 2}}`
 
-Together, these lines are a trace. The request asks for one year (سنة واحدة), so the correction is the label.
+Together, these lines are a trace. The request asks for two years (سنتين), so the correction is the label.
 
 #### [day2#three-statuses] Accepted, corrected, abandoned: what can each trace teach?
 
@@ -104,9 +104,9 @@ Together, these lines are a trace. The request asks for one year (سنة واح�
 
 | What the desk typed | What the registry says |
 | --- | --- |
-| `"cr_number": "403158269"` | No: nine digits, not ten |
-| `"city": "مدينة C9"` | No: the interface takes "City C9" |
-| `"cr_number": "٤٠٥٠٥٢٢٦٨٧"` | No: not Western digits |
+| `"cr_number": "407197755"` | No: nine digits, not ten |
+| `"reason": "no number"` | No: the listed reason is "missing_cr" |
+| `"cr_number": "٤٠٤٣٥٨٠٩٤٣"` | No: not Western digits |
 
 > **Validate every label against the tool interface.** 12 of the 123 corrections are rejected.
 
@@ -133,13 +133,13 @@ for trace in traces:
 
 ```json
 // file: examples_traces.jsonl
-{"id": "R-0412", "source": "correction", "lang": "ar",
+{"id": "R-0143", "source": "correction", "lang": "ar",
  "messages": [
-  {"role": "user", "content": "نريد التجديد لمدة سنة واحدة. سجلنا التجاري 4067281583."},
+  {"role": "user", "content": "نريد التجديد لمدة سنتين. سجلنا التجاري 4063487462."},
   {"role": "assistant", "content": "",
    "tool_calls": [{"type": "function", "function": {
        "name": "renew_membership",
-       "arguments": {"cr_number": "4067281583", "years": 1}}}]}]}
+       "arguments": {"cr_number": "4063487462", "years": 2}}}]}]}
 ```
 
 Store messages, not finished text: the model's own rules turn them into text (Session 3). `source` stays with every row.
@@ -164,7 +164,7 @@ These counts open the dataset card, the page that says what is in a set, what wa
 **Question:** A corrected trace has the desk's call `{"name": "update_record", "arguments": {"cr_number": "4031582699", "field": "city", "value": "مدينة C3"}}`. The interface lists cities in English. What do you do with it?
 
 - A. Keep it: a human correction is always right
-- B. Change the value to "City C3" and keep it as a correction
+- B. Change the value to "City C3" and keep it as the desk's own correction, with no note
 - C. Drop it and count it, or send it back to the desk
 - D. Replace it with the assistant's original output
 
