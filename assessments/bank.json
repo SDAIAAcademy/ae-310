@@ -1120,7 +1120,7 @@
         "The larger model is slower than the student",
         "The student uses a different tokeniser",
         "The larger model costs money for each request, and budgets are fixed",
-        "The requests are classified Restricted and may not be sent to it"
+        "The requests are classified Restricted and may not be sent to it in any form"
       ],
       "correct": [
         3
@@ -2018,7 +2018,7 @@
     {
       "id": "q-data-16",
       "type": "single",
-      "prompt": "Before tuning, a team compares its 3,000 training examples with its 400-request test set, using a near-duplicate rule on word 5-grams, and the check reports 46 matches. In 31 of them the training request is identical to a test request except for the member number; in the other 15 the two requests share only the standard form text that the portal appends to every message, and every field differs. How should the team treat these matches?",
+      "prompt": "Before tuning, a team compares its 3,000 training examples with its 400-request test set, using a near-duplicate rule on word 5-grams, and the check reports 46 matches. In 31 of them the test request was made by copying the training request and changing only the member number; in the other 15 the two requests share only the standard form text that the portal appends to every message, and every field differs. How should the team treat these matches?",
       "options": [
         "Drop the 15 form-text matches from tuning, and keep the 31, since each has a different member number",
         "Remove the 46 matching requests from the test set, so that the tuning set stays whole",

@@ -203,8 +203,9 @@ print("validation requests right:", bad["val"]["right"], "of", bad["val"]["of"])
 #
 # <details><summary>Answers</summary>
 #
-# 1. Only the small matrices `A` and `B` move, `B` starts at zero, and the base is frozen: the update
-#    is low-rank and scaled, so a step that size cannot disturb what the base knows.
+# 1. Only the small matrices `A` and `B` move, `B` starts at zero, and the base is frozen: the
+#    run stays stable at a step that size. The base's weights stay intact, but the behaviour of base plus
+#    adapter can still change outside the task. Lab 4.2 measures that.
 # 2. Stop earlier (fewer steps), then look at the data: a set with many near-copies makes memorising
 #    easy. More rank would make it worse.
 # 3. The name and revision of the base, the precision it was loaded in, the tuning set, the settings,

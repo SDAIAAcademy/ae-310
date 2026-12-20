@@ -288,8 +288,8 @@ assert chosen is None or chosen in scores
 # ## Checkpoint
 #
 # 1. The encoder's validation macro F1 peaked at an early epoch and then moved sideways. What do you ship?
-# 2. The encoder beats the baseline most in Gulf dialect, which has only 40 labels. What did the encoder
-#    have that the baseline did not?
+# 2. In Gulf dialect, which has only 40 labels, the encoder scores 0.991 and the baseline 0.942. What did
+#    the encoder have that the baseline did not?
 # 3. A sixth desk opens next month, with no labelled requests yet. Which of the three approaches can route
 #    to it on the first day, and what does that cost?
 #

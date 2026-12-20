@@ -166,12 +166,12 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which lever?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The assistant writes valid calls, but for "building materials" it answers with activity code <code>G-46</code>. The larger model makes the same mistake. What do you try first?</p>
+    <p class="lead">The assistant's calls parse, but for "building materials" it answers with activity code <code>G-46</code>. The larger model makes the same mistake. What do you try first?</p>
     <div class="opts">
       <div class="opt" data-why="Treats a missing fact as a missing skill: no example set makes the model know a table that changes every year">Tune the small model on examples that contain the codes</div>
       <div class="opt" data-why="Assumes capability is the problem, although the larger model fails in the same way">Replace the small model with a larger one</div>
       <div class="opt" data-ok>Put the chamber's code table in the context</div>
-      <div class="opt" data-why="Fixes the form of an answer whose form is already valid: a stricter format cannot supply the right code">Enforce a stricter output format</div>
+      <div class="opt" data-why="Fixes the form of an answer whose form is already right: a stricter format cannot supply the right code">Enforce a stricter output format</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Both models fail, so capability is not the cause. The table is a fact, and it changes: it belongs in the context.</div>
   </div>
@@ -275,7 +275,7 @@
     <div class="card c-cyan"><h4>The set</h4><p class="small mb0 frag">On other requests, the two scores no longer compare.</p></div>
     <div class="card c-coral"><h4>The score</h4><p class="small mb0 frag">A changed score changes every gain measured against it.</p></div>
   </div>
-  <pre class="code s mt frag" data-file="artifacts/1.2/baseline.json"><code class="language-json">{"prompt_sha256": "bdf86a63…", "n": 100, "correct": 67,
+  <pre class="code s mt frag" data-file="artifacts/1.2/baseline.json"><code class="language-json">{"prompt_sha256": "6eab7010…", "n": 100, "correct": 67,
  "accuracy": 0.67, "interval": [0.573, 0.754],
  "set": "data/requests_100.jsonl"}</code></pre>
   <aside class="notes"><p>On Day 4 the adapter is compared with this baseline. For each card, ask what goes wrong in that comparison if this one thing has moved. Press 1: the instructions and their examples; one edited sentence is a new baseline. Press 2: the set, the same file of requests. Press 3: the score, recorded with n, the interval, the model's name and the day. Press 4: the file that holds all three.</p><p>The file is small and it ends arguments. When someone asks on Day 4 what the adapter is better than, this is the answer. In the capstone the baseline file is committed before any training log, and the timestamps show it.</p></aside>
@@ -406,11 +406,11 @@ return self.head(self.drop(pooled))               # (batch, 5): one score per de
   <div class="kicker">A member writes a word that no label contains</div>
   <h2>What can each approach do with that word?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4>The baseline</h4><p class="small mb0">Knows only the words of 369 labelled requests. A new word has <b>no weight</b>.</p></div>
+    <div class="card c-teal frag"><h4>The baseline</h4><p class="small mb0">Knows only the words of 369 labelled requests. A new word has <b>little or no weight</b>.</p></div>
     <div class="card c-coral frag"><h4>The encoder</h4><p class="small mb0">Learnt from the unlabelled requests which words appear in the same places.</p></div>
   </div>
   <div class="callout note mt small frag"><b>Measured</b> on new phrasings: 0.893 against 0.823, a gap near the noise.</div>
-  <aside class="notes"><p>Ask the heading's question for the baseline first. Press 1: nothing. Ask it for the encoder. Press 2: it has probably met the word. Press 3: what that was worth, stated with its uncertainty. Gulf dialect, with 40 labels, shows the same: 0.991 against 0.942, also near the noise.</p><p>The archive must be lawful to use for training: the chamber's own requests, processed on its own servers, under the purpose it told members. The archive never contains a test request; the lab's generator checks it. If your archive is small or from another domain, the encoder's advantage shrinks. Continuing the pretraining of a published model on your own text is a topic of AE-406.</p><p>Sources: Gururangan et al., Don't Stop Pretraining (2020).</p></aside>
+  <aside class="notes"><p>Ask the heading's question for the baseline first. Press 1: little or nothing; it also counts three-letter pieces of words, so a new word can share a piece with a known one. Ask it for the encoder. Press 2: it has probably met the word. Press 3: what that was worth, stated with its uncertainty. Gulf dialect, with 40 labels, shows the same: 0.991 against 0.942, also near the noise.</p><p>The archive must be lawful to use for training: the chamber's own requests, processed on its own servers, under the purpose it told members. The archive never contains a test request; the lab's generator checks it. If your archive is small or from another domain, the encoder's advantage shrinks. Continuing the pretraining of a published model on your own text is a topic of AE-406.</p><p>Sources: Gururangan et al., Don't Stop Pretraining (2020).</p></aside>
 </section>
 
 <section class="slide" id="latency-and-cost" data-label="Time and money" data-lo="LO7">

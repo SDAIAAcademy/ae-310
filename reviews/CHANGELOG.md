@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+Corrections after a check of every figure against the labs' full-mode runs. No answer key, data or computation changed.
+
+- Fixed (day 1): `frozen-baseline` shows the hash that Lab 1.2 prints. `archive-advantage` says that a new word has little or no weight in the baseline, which also counts pieces of words.
+- Fixed (day 2): `trace-anatomy` and `chat-format-example` show a real pilot trace, R-0143. `corrections-have-errors` and Lab 2.1 name the three faults that are in the data: a reason that is not on the list, Arabic-Indic digits and a missing digit.
+- Fixed (day 2): the notes of `tool-call-formats-differ` say where each format was read. The notes of `leak-or-collision` and `overlap-report`, Lab 2.4 and the dataset card say what the overlap rule cannot see: five planted copies are among the 31 collisions, and requests about different numbers are never compared.
+- Fixed (day 3): the notes of `narrow-tuning-forgets` no longer say that the published comparison is at matched task scores. Lab 3.1 says that an adapter can change behaviour although the base is frozen.
+- Fixed (day 4): 33 requests for personal data were not refused; most, not all, were answered with a tool call (`refusal-check`, Lab 4.4).
+- Fixed (labs): wording in Labs 1.1, 1.3, 1.4, 2.3 and 4.3 that its own output contradicted, and a pointer in Lab 4.1 to a guide section that does not exist.
+- Changed: wording in `check-failure-class`, `check-traces`, `q-data-16` and `q-distil-03`, so that only the key can be defended.
+
 ## 2027.3.0 (2026-12-20)
 
 Pacing revision: the course now stands on its own, names each term only after the problem it solves, and reveals its points step by step.

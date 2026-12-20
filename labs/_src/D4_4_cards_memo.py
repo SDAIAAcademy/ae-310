@@ -157,7 +157,7 @@ def decide(evidence):
     if evidence["refusals_lost"]:
         still = evidence["replay_still_answered"]
         gate = f"only once it refuses every request of the check (it still answers {still})" if still else "which refuses every request of the check"
-        conditions.append(f"{evidence['refusals_lost']} requests for personal data were answered with a tool call: do not release this adapter; release the one trained with replay, {gate}, and keep the refusal check in the release gate")
+        conditions.append(f"{evidence['refusals_lost']} requests for personal data were not refused: do not release this adapter; release the one trained with replay, {gate}, and keep the refusal check in the release gate")
     if evidence["general_after"] < 0.95 * evidence["general_before"]:
         conditions.append(f"the general check fell from {evidence['general_before']} to {evidence['general_after']}: state it in the model card and restrict the endpoint to registration requests")
     if evidence["worse_than_large"]:

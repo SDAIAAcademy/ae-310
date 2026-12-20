@@ -130,9 +130,10 @@ print("  removed:", text_of(d)[:110])
 # - a **leak**: a tuning row that nearly copies a test request **about the same registration number**.
 #   This is a test case that got into the training data. Remove it.
 # - a **template collision**: a short request with no number, such as "We need a membership
-#   certificate as soon as possible", which different members write in the same words. It names no
-#   member, it will keep arriving in production, and removing it would delete a whole kind of request.
-#   Keep it, and report the count.
+#   certificate as soon as possible", which different members write in nearly the same words. It will
+#   keep arriving in production, and removing it would delete a whole kind of request. Keep it, and
+#   report the count. The rule is coarse: without a number it cannot tell a real copy of a test request
+#   from a common sentence, so a few real copies are kept and counted here too.
 #
 # ✏️ **Exercise** · Complete `overlap`: return `(clean, leaks, collisions)`, where `leaks` are the rows
 # removed and `collisions` is the number of rows kept although their text overlaps a test request.
@@ -266,14 +267,15 @@ print("Cleaning changed the mix of the set. Whether the model still learns to es
 # %% [markdown]
 # ## Check yourself
 #
-# 1. Why are template collisions kept, although their text is in the test set?
+# 1. Why are template collisions kept, although they nearly match a test request?
 # 2. The leaks were found among the traces. How did test requests get there?
 # 3. What is the weakest claim in "personal data left after masking: 0"?
 #
 # <details><summary>Answers</summary>
 #
-# 1. They carry no member's content and are how real members write. Removing them would delete a kind of
-#    request from training; the report states how many there are, so a reader can judge.
+# 1. Most carry no member's content and are how real members write. Removing them would delete a kind of
+#    request from training. A few are real copies that the rule cannot tell apart without a number; the
+#    report states how many rows were kept this way, so a reader can judge.
 # 2. The test set was drawn from the same service as the pilot. A member who wrote during the test
 #    period wrote again during the pilot. Splitting by company prevents it only if the split is applied
 #    to every source.

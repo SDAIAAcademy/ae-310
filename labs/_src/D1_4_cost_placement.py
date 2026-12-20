@@ -84,7 +84,7 @@ except NotImplementedError:
     prompted_in = Q.tokens(prompts.FROZEN) + Q.tokens(examples_text) + tuned_in
     print("tokens_per_request is not written yet: using the reference result")
 print(f"prompted request: {prompted_in:6.0f} input tokens   tuned request: {tuned_in:4.0f} input tokens   answer: {out_tokens:3.0f} output tokens")
-print(f"The instructions are {prompted_in / tuned_in:.0f} times the request.")
+print(f"The prompted input is {prompted_in / tuned_in:.0f} times the request alone.")
 
 # %% [markdown]
 # ## 2 · What the shorter request saves where tokens are paid (6')

@@ -134,8 +134,8 @@ for t, call, errors in rejected[:5]:
 assert len(kept) == REF["examples"] and len(rejected) == REF["dropped"]["correction rejected by the interface"], (len(kept), len(rejected))
 
 # %% [markdown]
-# 👀 **Look at** the rejected labels. Every one is a correction: a registration number one digit short, a
-# city typed in Arabic, digits left in Arabic-Indic form. The desk knew what it meant; the registry would
+# 👀 **Look at** the rejected labels. Every one is a correction: a reason that is not on the interface's
+# list ("no number"), digits left in Arabic-Indic form, a registration number one digit short. The desk knew what it meant; the registry would
 # not. A model trained on these would learn to make the same mistakes with confidence.
 
 # %% [markdown]

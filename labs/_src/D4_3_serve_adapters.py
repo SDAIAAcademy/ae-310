@@ -72,7 +72,7 @@ else:
     print("The lab continues with the course's own measurements.")
 
 # %% [markdown]
-# 👀 **Look at** the list. One base, loaded once; each adapter is a few thousand parameters beside it.
+# 👀 **Look at** the list. One base, loaded once; each adapter is about sixteen thousand parameters beside it.
 #
 # ✏️ **Exercise** · Complete `ask`: send one request to the server for the adapter `model` and return
 # the JSON of the answer. The body is that of a chat completion: `{"model": ..., "messages": [{"role":

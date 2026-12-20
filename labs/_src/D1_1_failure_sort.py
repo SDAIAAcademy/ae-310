@@ -168,7 +168,7 @@ print("larger:", dict(classes_large))
 def choose_approach():
     # BEGIN SOLUTION
     return {
-        "knowledge": ("retrieval", "The larger model fails it as often as the small one: the code table must be given, in context or by retrieval."),
+        "knowledge": ("retrieval", "The larger model fails it too, 23 times in the supplied run: the code table must be given, in context or by retrieval."),
         "format": ("prompting", "The larger model rarely fails it with the same instructions: try schema hints and examples first, tune for what remains."),
         "behaviour": ("distillation", "The larger model gets it right where the small one does not: teach the small model that behaviour, by tuning on corrections or on the larger model's calls."),
     }
@@ -208,7 +208,7 @@ print("behaviour failures of the small model by language:", dict(by_lang) or "wr
 # %% [markdown]
 # ## Check yourself
 #
-# 1. The larger model fails the knowledge class as often as the small one. What does that rule out?
+# 1. The larger model fails the knowledge class too. What does that rule out?
 # 2. Why is "the model answered in a code fence" a format failure and not a behaviour failure?
 # 3. A colleague proposes tuning on the code table. What happens next January?
 #

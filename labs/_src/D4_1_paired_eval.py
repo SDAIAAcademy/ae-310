@@ -15,8 +15,7 @@
 # **Reference state.** `data/requests_test.jsonl` and the three sets of outputs in
 # `data/reference/outputs/`: `base_test.jsonl`, `tuned_test.jsonl` (both produced by the course model on
 # a processor) and `large_test.jsonl` (the larger model; a scripted stand-in in the course's own run,
-# see the lab guide). No model runs in this lab: the outputs are data. If you trained on the hub tier,
-# the stretch of the lab guide shows how to write your own outputs in this format.
+# see the lab guide). No model runs in this lab: the outputs are data.
 #
 # **Tasks**
 # - [ ] 1 · Grade the three sets of outputs (4')

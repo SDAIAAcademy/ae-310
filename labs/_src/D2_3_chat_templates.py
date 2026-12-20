@@ -162,7 +162,7 @@ print("Can it read the template's?                          ", C.parse_call(full
 # ## 4 · Fault 3: a loss on the whole conversation (6')
 #
 # The hand-written renderer returns `labels = ids`: the loss is taken on every token, the member's
-# request included. Most of the training signal then goes into predicting what members write, which is
+# request included. About a third of the training signal then goes into predicting what members write, which is
 # not the task, and in a real project means the adapter is trained to reproduce members' text.
 #
 # The fix is a **label mask**: `-100` on every token of the prompt (PyTorch's loss ignores it), the real

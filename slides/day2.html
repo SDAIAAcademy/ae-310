@@ -44,12 +44,12 @@
   <div class="kicker">The raw material</div>
   <h2>What does each pilot request leave behind?</h2>
   <div class="trace s">
-    <div class="ev user"><b>request</b>نريد التجديد لمدة سنة واحدة. سجلنا التجاري 4067281583.</div>
-    <div class="ev call"><b>The assistant</b><code>{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 2}}</code></div>
+    <div class="ev user"><b>request</b>نريد التجديد لمدة سنتين. سجلنا التجاري 4063487462.</div>
+    <div class="ev call"><b>The assistant</b><code>{"name": "renew_membership", "arguments": {"cr_number": "4063487462", "years": 1}}</code></div>
     <div class="ev guard frag" data-frag="a"><b>registry desk</b>status: corrected</div>
-    <div class="ev result frag" data-frag="a"><b>correction</b><code>{"name": "renew_membership", "arguments": {"cr_number": "4067281583", "years": 1}}</code></div>
+    <div class="ev result frag" data-frag="a"><b>correction</b><code>{"name": "renew_membership", "arguments": {"cr_number": "4063487462", "years": 2}}</code></div>
   </div>
-  <p class="small mt frag" data-frag="b">Together, these lines are a <dfn>trace</dfn>. The request asks for one year (سنة واحدة), so the correction is the label.</p>
+  <p class="small mt frag" data-frag="b">Together, these lines are a <dfn>trace</dfn>. The request asks for two years (سنتين), so the correction is the label.</p>
   <aside class="notes"><p>Ask someone to read the request aloud and say whether the call is right. Press 1: what the desk did. Then ask which of the four lines you would train on. Press 2: the name of the whole record, and the label: train on the request and the correction.</p><p>The assistant's own wrong answer is never a training target, but it tells you which behaviour to look for in other traces.</p></aside>
 </section>
 
@@ -85,12 +85,12 @@
   <h2>What would the registry refuse in these three values?</h2>
   <table class="t small">
     <tr><th>What the desk typed</th><th>What the registry says</th></tr>
-    <tr><td><code>"cr_number": "403158269"</code></td><td class="frag" data-frag="a">No: nine digits, not ten</td></tr>
-    <tr><td><code>"city": "مدينة C9"</code></td><td class="frag" data-frag="b">No: the interface takes "City C9"</td></tr>
-    <tr><td><code>"cr_number": "٤٠٥٠٥٢٢٦٨٧"</code></td><td class="frag" data-frag="c">No: not Western digits</td></tr>
+    <tr><td><code>"cr_number": "407197755"</code></td><td class="frag" data-frag="a">No: nine digits, not ten</td></tr>
+    <tr><td><code>"reason": "no number"</code></td><td class="frag" data-frag="b">No: the listed reason is "missing_cr"</td></tr>
+    <tr><td><code>"cr_number": "٤٠٤٣٥٨٠٩٤٣"</code></td><td class="frag" data-frag="c">No: not Western digits</td></tr>
   </table>
   <div class="callout tip mt small frag" data-frag="d"><b>Validate every label against the tool interface.</b> 12 of the 123 corrections are rejected.</div>
-  <aside class="notes"><p>For each row, ask what is wrong with the value. Press 1: the first. Press 2: the second. Press 3: the third. Press 4: the rule, and how many it rejects.</p><p>A correction is typed by a person at a busy desk. The desk knew what it meant in every one of the twelve. Do not repair them silently: a repair is your guess entering the training set without a source. Send them back, or drop them and count them. The lab asserts that the count is twelve.</p></aside>
+  <aside class="notes"><p>For each row, ask what is wrong with the value. Press 1: the first. Press 2: the second. Press 3: the third. Press 4: the rule, and how many it rejects: two like the first, six like the second, four like the third.</p><p>A correction is typed by a person at a busy desk. The desk knew what it meant in every one of the twelve. Do not repair them silently: a repair is your guess entering the training set without a source. Send them back, or drop them and count them. The lab asserts that the count is twelve.</p></aside>
 </section>
 
 <section class="slide" id="validate-labels" data-label="Validate" data-lo="LO2">
@@ -111,13 +111,13 @@
 <section class="slide" id="chat-format-example" data-label="Chat format" data-lo="LO2">
   <div class="kicker">From trace to example</div>
   <h2>A tuning example is a short conversation with a tool call</h2>
-  <pre class="code s" data-file="examples_traces.jsonl"><code class="language-json">{"id": "R-0412", "source": "correction", "lang": "ar",
+  <pre class="code s" data-file="examples_traces.jsonl"><code class="language-json">{"id": "R-0143", "source": "correction", "lang": "ar",
  "messages": [
-  {"role": "user", "content": "نريد التجديد لمدة سنة واحدة. سجلنا التجاري 4067281583."},
+  {"role": "user", "content": "نريد التجديد لمدة سنتين. سجلنا التجاري 4063487462."},
   {"role": "assistant", "content": "",
    "tool_calls": [{"type": "function", "function": {
        "name": "renew_membership",
-       "arguments": {"cr_number": "4067281583", "years": 1}}}]}]}</code></pre>
+       "arguments": {"cr_number": "4063487462", "years": 2}}}]}]}</code></pre>
   <p class="small mt frag">Store messages, not finished text: the model's own rules turn them into text (Session 3). <code>source</code> stays with every row.</p>
   <aside class="notes"><p>Read the example: the member's request, then the assistant's turn with the corrected call of the first slide. Press 1: what to store, and why the source stays.</p><p>This is the structure that libraries take and a server receives; Lab 2.1 writes it in task 4. Keeping the source on every row costs nothing now and pays three times: the counts of the set, the corrections-only adapter of Lab 3.4, and the question of which source taught the model something, on Day 4.</p><p>Sources: Transformers documentation, chat templates.</p></aside>
 </section>
@@ -142,7 +142,7 @@
     <p class="lead">A corrected trace has the desk's call <code>{"name": "update_record", "arguments": {"cr_number": "4031582699", "field": "city", "value": "مدينة C3"}}</code>. The interface lists cities in English. What do you do with it?</p>
     <div class="opts">
       <div class="opt" data-why="Trusts a person's label over the tool it must call: the model would learn a value the registry refuses">Keep it: a human correction is always right</div>
-      <div class="opt" data-why="Puts your own guess into the set under the desk's name, with no record of the change">Change the value to "City C3" and keep it as a correction</div>
+      <div class="opt" data-why="Puts your own guess into the set under the desk's name, with no record of the change">Change the value to "City C3" and keep it as the desk's own correction, with no note</div>
       <div class="opt" data-ok>Drop it and count it, or send it back to the desk</div>
       <div class="opt" data-why="Uses the model's wrong answer as a training target">Replace it with the assistant's original output</div>
     </div>
@@ -330,7 +330,7 @@ Paris
     </div>
   </div>
   <p class="small mt frag" data-frag="b">Change the base model and the set must be written again. Store messages, never finished strings.</p>
-  <aside class="notes"><p>Read the first form. Press 1: the second family's form of the same call. Press 2: what follows for your data.</p><p>Both forms are from the models' own cards, read on 15 November 2026. The same tags, different content: a parser written for one silently fails on the other. This is why yesterday's examples were stored as messages with tool_calls.</p><p>Sources: Qwen3-0.6B model card; LFM3-1.7B model card.</p></aside>
+  <aside class="notes"><p>Read the first form. Press 1: the second family's form of the same call. Press 2: what follows for your data.</p><p>The LFM3 form is on its model card, read on 15 November 2026. The Qwen3 form is in the chat template of its tokeniser, which the stretch of Lab 2.3 prints. The same tags, different content: a parser written for one silently fails on the other. This is why the examples of Session 1 were stored as messages with tool_calls.</p><p>Sources: the chat template in the files of Qwen3-0.6B; LFM3-1.7B model card.</p></aside>
 </section>
 
 <section class="slide" id="three-faults" data-label="Three faults" data-lo="LO2">
@@ -441,7 +441,7 @@ labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
     <tr><td>"We need a membership certificate as soon as possible."</td><td class="frag" data-frag="b"><b>A <dfn>template collision</dfn>:</b> a short text that many members write alike</td><td class="frag" data-frag="b">31 kept, and counted</td></tr>
   </table>
   <p class="small mt frag" data-frag="c">Removing the second would delete a whole kind of request from training.</p>
-  <aside class="notes"><p>Take a vote. Press 1: the first is the leak, and it goes. Ask what to do with the second. Press 2: it stays. Press 3: why.</p><p>The split by company was applied to the test set and not to the pilot traces: members of test-set companies wrote again during the pilot. 23 near-copies were planted in the 500 traces; 18 reach this step with a registration number and are removed, the others have no number or were dropped earlier. The distinction between leak and collision is a judgement: state it in the report and let the reader decide whether 31 collisions worry them.</p></aside>
+  <aside class="notes"><p>Take a vote. Press 1: the first is the leak, and it goes. Ask what to do with the second. Press 2: it stays. Press 3: why.</p><p>The split by company was applied to the test set and not to the pilot traces: members of test-set companies wrote again during the pilot. 23 near-copies were planted in the 500 traces; 18 reach this step with a registration number and are removed. The other five have no number, so the rule cannot tell them from common requests: they are kept, among the 31. The distinction between leak and collision is a judgement: state it in the report and let the reader decide whether 31 collisions worry them.</p></aside>
 </section>
 
 <section class="slide" id="personal-data-scan" data-label="Personal data" data-lo="LO2">
@@ -506,7 +506,7 @@ labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
     <tr class="hl"><td>Tuning set: 295 traces, 92 corrections, 274 teacher; 336 Arabic, 325 English</td><td class="num">661</td></tr>
   </table>
   <p class="small mt">Rule: containment of three-word runs at 0.9 or more, within the same registration number.</p>
-  <aside class="notes"><p>A page to read together, from top to bottom: every number was explained in this session. It states the rule, so that a reader can disagree with it.</p><p>This table is artifacts/2.4/overlap_report.json. The supplied data/tuning/train.jsonl is exactly these 661 rows, and the lab asserts that a participant's cleaned set equals it. Tomorrow every lab trains on that file.</p></aside>
+  <aside class="notes"><p>A page to read together, from top to bottom: every number was explained in this session. It states the rule, so that a reader can disagree with it. One limit to say aloud: the rule never compares two requests about different numbers. About 70 of the 661 rows equal a test request in everything but the number and the masked contact details, because members use the same sentences. A stricter rule would remove them.</p><p>This table is artifacts/2.4/overlap_report.json. The supplied data/tuning/train.jsonl is exactly these 661 rows, and the lab asserts that a participant's cleaned set equals it. Tomorrow every lab trains on that file.</p></aside>
 </section>
 
 <section class="slide" id="check-overlap" data-label="Checkpoint · remove or keep" data-lo="LO2">
