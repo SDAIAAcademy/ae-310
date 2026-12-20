@@ -6,7 +6,7 @@ The course promises only what it has. No topic, lab, dataset, outcome or answer 
 
 - Removed: the supervised entry and exit checks, which had no paper. Their 20% of the marks goes to the other two parts in proportion: the capstone rubric is now 75% (was 60%) and the live defence 25% (was 20%). The points inside the rubric are unchanged, and so is passing: 70% overall and at least 60% on the capstone rubric.
 - Changed: the AI policy names Lab 1.1 as the one place where assistants are off.
-- Replaced: "guided pre-work", which had no file, with a short list in the README of what to revise before Day 1. The notes of the last Day 1 slide now say "tonight's task".
+- Replaced: "guided pre-work", which had no file, with a short list in the README of what to revise before Day 1. The notes of the last Day 1 slide now say "tonight's task", and a Day 2 note says "last night's task".
 
 ## 2027.3.1 (2026-12-20)
 
