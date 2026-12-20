@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-310",
   "code": "AE-310",
-  "version": "2027.3.1",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Model Adaptation: Fine-Tuning, Distillation and Small Models",
@@ -135,7 +135,7 @@
     "summary": "The case organisation is a fictional regional chamber of commerce whose members send registration requests in Arabic and English: new memberships, renewals, record changes and certificates. The requests must stay on the chamber's own servers, and its registration assistant, on a small open-weight model, fails at field extraction and registry tool calls when it is only prompted. Participants sort the failures, freeze a prompted baseline, build a tuning set from 500 pilot traces, staff corrections and filtered teacher outputs, train low-rank adapters on 16-bit and 4-bit bases, distil a larger model's tool-call behaviour, evaluate with paired statistics by language, check for regressions, and serve two adapters on one quantised base under load. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
-  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task",
   "hours": {
     "instruction": 6,
     "lab": 7,

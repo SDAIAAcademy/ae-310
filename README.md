@@ -9,7 +9,7 @@ Decide when a small model is worth adapting, then tune, distil, evaluate and ser
 
 Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, fine-tune a small encoder to route requests and weigh it against a classical baseline and a prompted model, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. Post-training at scale is AE-406.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 **Course page:** https://sdaiaacademy.github.io/ae-310/
 <!-- /academy:title -->
@@ -46,11 +46,13 @@ The people of the case, by role: the director of member services (who signs the 
 
 ## How the course is organised
 
+**Before Day 1.** Revise four topics: fine-tuning a pretrained model with a training loop or a training library, comparing two systems on an evaluation set with a paired test, structured output and tool calls from a language model, and serving a model behind an endpoint. Run [`labs/00_setup_check.ipynb`](labs/00_setup_check.ipynb) once. The practice questions on the course page are a self-check: they are not supervised and carry no marks.
+
 Each teaching day has four sessions of about 50 minutes: 20 to 25 minutes of concepts, a checkpoint, then a 25-minute lab. Every lab starts from supplied files, adapters or run logs, so no lab depends on an earlier one, and every lab has a complete solution.
 
 Days 1 and 2 call two free hosted open-weight models, a small one and a larger one. Days 3 and 4 train and serve: on any processor with the course's own small model (about one million parameters, shipped in the repository), or on a free notebook GPU with a small open-weight model from the Hub, which is downloaded into the notebook runtime and never onto a laptop. `labs/README.md` says what each lab needs and what the course authors could and could not run.
 
-**AI policy.** Assistants are off in the supervised entry and exit checks and in Lab 1.1, the first failure analysis. In the other labs an assistant may explain a library call or an error; it does not write the data pipeline. In the capstone assistants are allowed in full, and the work is defended live.
+**AI policy.** Assistants are off in Lab 1.1, the first failure analysis. In the other labs an assistant may explain a library call or an error; it does not write the data pipeline. In the capstone assistants are allowed in full, and the work is defended live.
 
 **Responsible use.** The registration requests are synthetic but shaped like Restricted data: Lab 2.4 scans the tuning set for personal data and masks it, Day 1 records the licence of each model adapted, Lab 1.3 sets a quality floor for every language variety, and Day 4 reports Arabic and English slices and refusal behaviour after tuning, so that a regression is visible before release.
 
@@ -85,7 +87,7 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 **Submission:** A public repository link. The repository holds the adaptation decision, the tuning data with its dataset card and overlap report, the training and evaluation run logs with timestamps, the adapter, the evaluation against the base and a larger prompted model, the load-test report with cost per thousand requests, and the one-page decision memo. In the ten-minute defence the participant re-runs the paired comparison and explains one regression the assessor selects.
 
-**Assessment.** Supervised entry and exit checks without AI assistance, on adaptation choices, data faults and memory arithmetic (20%). The capstone repository on a five-criterion rubric: adaptation decision 15, data quality 25, training 15, evaluation 30, serving and cost 15 (60%). The live defence of the decision memo (20%). Passing needs 70% overall and at least 60% on the capstone rubric. The repository holds training and evaluation run logs with timestamps; in the defence the participant runs the paired comparison again and explains one regression the assessor selects.
+**Assessment.** The capstone repository on a five-criterion rubric: adaptation decision 15, data quality 25, training 15, evaluation 30, serving and cost 15 (75%). The live defence of the decision memo (25%). Passing needs 70% overall and at least 60% on the capstone rubric. The repository holds training and evaluation run logs with timestamps; in the defence the participant runs the paired comparison again and explains one regression the assessor selects.
 
 ## Prerequisites
 
