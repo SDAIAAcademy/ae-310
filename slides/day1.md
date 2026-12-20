@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"

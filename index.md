@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.3.1"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-310/index.html"
@@ -19,7 +19,7 @@ Participants decide when adapting a model is worth it and then do it well. For a
 
 **Who it is for:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 ## The case study
 
@@ -234,4 +234,4 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 SDAIA Academy · AI Engineering Track · Model Adaptation: Fine-Tuning, Distillation and Small Models
 
-Course version 2027.3.1 · engine 1.1.2 · built 2026-12-20 · commit 99aad96
+Course version 2027.4.0 · engine 1.1.2 · built 2026-12-20 · commit 63d02eb
