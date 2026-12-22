@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:47:36Z",
-    "version": "2027.4.0",
-    "commit": "63d02eb"
+    "at": "2026-12-22T12:49:25Z",
+    "version": "2027.5.0",
+    "commit": "0d9c4d2"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 194,
-    "words": 13223,
+    "words": 13249,
     "notes": 174,
     "notes_ratio": 0.9,
     "activities": 19,
@@ -42,7 +42,7 @@
       "columns": 68,
       "images": 0,
       "drawings": 16,
-      "fragments": 488
+      "fragments": 489
     },
     "minutes": 800
   },
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: an adapted small model and its defence",
       "slides": 11,
-      "words": 491,
+      "words": 517,
       "notes": 11,
       "notes_ratio": 1,
       "activities": 0,
@@ -912,7 +912,7 @@
         "columns": 3,
         "images": 0,
         "drawings": 0,
-        "fragments": 8
+        "fragments": 9
       },
       "minutes": null,
       "sessions": []

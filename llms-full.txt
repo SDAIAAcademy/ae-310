@@ -1,7 +1,7 @@
 ---
 course: "Model Adaptation: Fine-Tuning, Distillation and Small Models"
 code: "AE-310"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -2322,7 +2322,8 @@ Run the paired comparison once from a clean clone, and open the memo on this scr
 
 *After the course*
 
-- **The follow-up task:** run your paired comparison again on requests collected after today and add the result to the repository
+- **Follow-up task, within four weeks:** run your paired comparison again on at least 30 requests collected after today, with personal data removed
+- **Send the trainer** the link to the commit: the new result with its interval, and one sentence on whether your decision memo still holds
 - **Your project stays yours:** keep it reproducible, and act on the regression you were asked about
 - **Next Academy course:** AE-406, Post-Training Open Models on Domain Data, on training at scale
 
