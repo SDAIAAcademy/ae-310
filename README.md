@@ -89,6 +89,8 @@ An adapted small model for a task of the participant's choice, submitted as a pu
 
 **Assessment.** The capstone repository on a five-criterion rubric: adaptation decision 15, data quality 25, training 15, evaluation 30, serving and cost 15 (75%). The live defence of the decision memo (25%). Passing needs 70% overall and at least 60% on the capstone rubric. The repository holds training and evaluation run logs with timestamps; in the defence the participant runs the paired comparison again and explains one regression the assessor selects.
 
+**Follow-up task.** Within four weeks of the capstone day, run your paired comparison again on at least 30 requests collected after the course, with personal data removed. Add the result with its interval to the repository, next to the first one, and one sentence on whether your decision memo still holds. Send the trainer the link to the commit.
+
 ## Prerequisites
 
 - AE-202 Deep Learning and Generative AI Fundamentals

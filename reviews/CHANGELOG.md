@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.5.0 (2026-12-22)
+
+- Changed: the tracked follow-up task now says what to hand in, to whom and by when: a second paired comparison on at least 30 new requests, sent to the trainer within four weeks of the capstone day. It is in the README and on the closing slide. No topic, lab, dataset, outcome or answer changes.
+
 ## 2027.4.0 (2026-12-20)
 
 The course promises only what it has. No topic, lab, dataset, outcome or answer changes.
