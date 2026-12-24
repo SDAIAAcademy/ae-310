@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.5.1 (2026-12-24)
+
+No outcome, slide id, lab, data or question changed.
+
+- Capstone notes: the deadline of the follow-up task is the one on the slide. The notes no longer ask you to confirm it.
+
 ## 2027.5.0 (2026-12-22)
 
 - Changed: the tracked follow-up task now says what to hand in, to whom and by when: a second paired comparison on at least 30 new requests, sent to the trainer within four weeks of the capstone day. It is in the README and on the closing slide. No topic, lab, dataset, outcome or answer changes.
