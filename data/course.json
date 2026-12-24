@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T12:49:25Z",
-    "version": "2027.5.0",
-    "commit": "0d9c4d2"
+    "at": "2026-12-24T07:29:07Z",
+    "version": "2027.5.1",
+    "commit": "4f82b19"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-310",
     "code": "AE-310",
-    "version": "2027.5.0",
+    "version": "2027.5.1",
     "title": "Model Adaptation: Fine-Tuning, Distillation and Small Models",
     "tagline": "Decide when a small model is worth adapting, then tune, distil, evaluate and serve it with numbers you can defend",
     "description": "Participants decide when adapting a model is worth it and then do it well. For a fictional chamber of commerce whose bilingual registration requests must stay on its own servers, a prompted small open-weight model fails at field extraction and tool calls. They sort the failures, set a stronger prompted baseline, fine-tune a small encoder to route requests and weigh it against a classical baseline and a prompted model, build a tuning set from traces, staff corrections and filtered teacher outputs, train low-rank adapters, distil a larger model's tool-call behaviour, evaluate against the base and a larger prompted model, and serve the result quantised with several adapters. Post-training at scale is AE-406.",
